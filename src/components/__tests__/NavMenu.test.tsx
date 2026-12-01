@@ -35,13 +35,14 @@ describe("/", () => {
       .map((a) => a.getAttribute("href"));
     for (const { links } of NAV_GROUPS)
       for (const { href } of links) expect(hrefs).toContain(href);
-    // the five exams are one click away
+    // the six exams are one click away
     for (const h of [
       "/quiz",
       "/claude-quiz",
       "/parcial",
       "/resistencia-quiz",
       "/parcial-materiales",
+      "/simulacro-parcial",
     ])
       expect(hrefs).toContain(h);
     // the 2D simulator card sits in the Tools section

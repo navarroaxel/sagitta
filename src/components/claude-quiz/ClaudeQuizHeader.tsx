@@ -14,13 +14,6 @@ export function ClaudeQuizHeader() {
       >
         {t("quiz.back")}
       </Link>
-      <span className="text-stone-300 dark:text-stone-600">|</span>
-      <Link
-        href="/quiz"
-        className="text-sm text-stone-500 transition-colors hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
-      >
-        {t("claudeQuiz.back")}
-      </Link>
       <NavMenu />
     </header>
   );

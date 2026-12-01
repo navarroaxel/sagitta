@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import Frame3DCanvas, { View3DOptions } from "@/components/Frame3DCanvas";
 import FullscreenFigure from "@/components/FullscreenFigure";
 import Model3DEditor from "@/components/Model3DEditor";
@@ -105,9 +104,6 @@ export default function Frame3DPage() {
       <header className="z-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
         <h1 className="text-sm font-semibold tracking-tight sm:text-base">{t("f3d.title")}</h1>
         <NavMenu />
-        <Link href="/frame2d" className="text-sm text-sky-700 hover:underline dark:text-sky-400">
-          {t("f3d.back_2d")}
-        </Link>
         <div className="hidden flex-1 sm:block" />
         <select
           aria-label={t("preset.examples")}

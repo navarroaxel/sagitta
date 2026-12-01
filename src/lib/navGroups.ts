@@ -36,6 +36,7 @@ export const NAV_GROUPS: {
       { href: "/parcial", labelKey: "quiz.more.parcial" },
       { href: "/resistencia-quiz", labelKey: "quiz.more.materials" },
       { href: "/parcial-materiales", labelKey: "quiz.more.pt" },
+      { href: "/simulacro-parcial", labelKey: "quiz.more.sim" },
     ],
   },
   {

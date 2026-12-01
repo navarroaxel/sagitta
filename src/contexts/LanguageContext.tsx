@@ -226,7 +226,6 @@ const EN = {
 
   "f3d.title": "3D Frame Simulator",
   "f3d.link": "3D frames",
-  "f3d.back_2d": "← 2D simulator",
   "f3d.reset": "Reset",
   "f3d.peak": "Largest |σ|: bar {member} ({profile}), {pct} % of σ adm — {where}",
   "f3d.peak.node_fixed": "at the fixed support {node}",
@@ -640,7 +639,10 @@ const EN = {
   "pt.marked": "answered",
   "pt.correct": "correct",
   "pt.reset": "Reset",
-  "claudeQuiz.back": "← Back to /quiz",
+  "quiz.more.sim": "2nd partial mock — multiple choice",
+  "sim.title": "2nd partial mock — multiple choice (25 Q)",
+  "sim.intro":
+    "25 new questions built like the professor's form (same order of topics, 4 options, theory only: definitions, formulas and concepts), in Spanish, with immediate grading and the reason for each answer. Written by us from the guides, so it is a practice, not the real exam.",
   "claudeQuiz.filter.all": "All",
   "claudeQuiz.filter.unanswered": "Unanswered only",
   "claudeQuiz.empty": "No questions match this filter.",
@@ -2615,7 +2617,6 @@ const ES: Record<TranslationKey, string> = {
 
   "f3d.title": "Simulador de Pórticos 3D",
   "f3d.link": "Pórticos 3D",
-  "f3d.back_2d": "← Simulador 2D",
   "f3d.reset": "Reiniciar",
   "f3d.peak": "|σ| máximo: barra {member} ({profile}), {pct} % de σ adm — {where}",
   "f3d.peak.node_fixed": "en el empotramiento {node}",
@@ -3031,7 +3032,10 @@ const ES: Record<TranslationKey, string> = {
   "pt.marked": "respondidas",
   "pt.correct": "correctas",
   "pt.reset": "Reiniciar",
-  "claudeQuiz.back": "← Volver a /quiz",
+  "quiz.more.sim": "Simulacro 2.º parcial — múltiple choice",
+  "sim.title": "Simulacro 2.º parcial — múltiple choice (25 preguntas)",
+  "sim.intro":
+    "25 preguntas nuevas armadas como el form del profe (mismo orden de temas, 4 opciones, solo teoría: definiciones, fórmulas y conceptos), con corrección inmediata y el porqué de cada respuesta. Las escribimos nosotros a partir de las guías: es una práctica, no el examen real.",
   "claudeQuiz.filter.all": "Todos",
   "claudeQuiz.filter.unanswered": "Solo sin responder",
   "claudeQuiz.empty": "Ningún resultado coincide con este filtro.",
