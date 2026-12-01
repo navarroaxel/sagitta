@@ -643,7 +643,7 @@ const EN = {
   "quiz.more.sim": "2nd partial mock — multiple choice (25 Q)",
   "sim.title": "2nd partial mock — multiple choice (25 Q)",
   "sim.intro":
-    "25 new questions built like the professor's form (same order of topics, 4 options, definitions and short calculations), in Spanish, with immediate grading and the reason for each answer. Written by us from the guides, so it is a practice, not the real exam.",
+    "25 new questions built like the professor's form (same order of topics, 4 options, theory only: definitions, formulas and concepts), in Spanish, with immediate grading and the reason for each answer. Written by us from the guides, so it is a practice, not the real exam.",
   "claudeQuiz.back": "← Back to /quiz",
   "claudeQuiz.filter.all": "All",
   "claudeQuiz.filter.unanswered": "Unanswered only",
@@ -3038,7 +3038,7 @@ const ES: Record<TranslationKey, string> = {
   "quiz.more.sim": "Simulacro 2.º parcial — múltiple choice (25 preguntas)",
   "sim.title": "Simulacro 2.º parcial — múltiple choice (25 preguntas)",
   "sim.intro":
-    "25 preguntas nuevas armadas como el form del profe (mismo orden de temas, 4 opciones, definiciones y cuentas cortas), con corrección inmediata y el porqué de cada respuesta. Las escribimos nosotros a partir de las guías: es una práctica, no el examen real.",
+    "25 preguntas nuevas armadas como el form del profe (mismo orden de temas, 4 opciones, solo teoría: definiciones, fórmulas y conceptos), con corrección inmediata y el porqué de cada respuesta. Las escribimos nosotros a partir de las guías: es una práctica, no el examen real.",
   "claudeQuiz.back": "← Volver a /quiz",
   "claudeQuiz.filter.all": "Todos",
   "claudeQuiz.filter.unanswered": "Solo sin responder",

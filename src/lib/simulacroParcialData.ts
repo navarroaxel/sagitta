@@ -40,7 +40,7 @@ const RAW: [string, string, [string, string, string], string][] = [
     "σ = E·ε con ε adimensional implica que E tiene las unidades de σ (kg/cm², MPa). Para el acero E ≈ 2,1·10⁶ kg/cm².",
   ],
   [
-    "En una barra traccionada, en una sección transversal alejada de los extremos, las tensiones son:",
+    "En una barra traccionada por una fuerza centrada (que pasa por el baricentro), en una sección transversal alejada de los extremos, las tensiones son:",
     "Solo normales σ, uniformes en toda la sección (τ = 0).",
     [
       "Normales σ que varían linealmente desde el baricentro hasta los bordes.",
@@ -164,7 +164,7 @@ const RAW: [string, string, [string, string, string], string][] = [
     "En flexión oblicua la tensión es lineal y nula sobre una recta que pasa por el baricentro, pero esa recta está inclinada respecto de la normal a la línea de fuerzas (salvo secciones con J_x = J_y, como el círculo).",
   ],
   [
-    "En una sección en T sometida a flexión, las tensiones máximas de tracción y de compresión:",
+    "En una sección en T sometida a flexión normal (línea de fuerzas a lo largo del alma, eje neutro horizontal), las tensiones máximas de tracción y de compresión:",
     "son distintas, porque el eje neutro pasa por el baricentro y este no está a mitad de la altura.",
     [
       "son siempre iguales, porque el momento flector es el mismo en toda la sección.",
@@ -271,7 +271,7 @@ const RAW: [string, string, [string, string, string], string][] = [
       "la resistencia del material a ser rayado o penetrado por otro cuerpo.",
       "la capacidad de sufrir grandes deformaciones plásticas antes de romperse.",
     ],
-    "Resiliencia = energía elástica por unidad de volumen, U = ½·σ_E²/E. La tenacidad es hasta la rotura, la dureza es el rayado y la ductilidad es la deformación plástica.",
+    "Resiliencia = energía elástica por unidad de volumen, el área bajo el diagrama hasta σ_E (U = ½·σ_E²/E si se toma recto ese tramo). La tenacidad es hasta la rotura, la dureza es el rayado y la ductilidad es la deformación plástica.",
   ],
 ];
 
