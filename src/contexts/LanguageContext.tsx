@@ -1735,7 +1735,7 @@ const EN = {
   "mat.s4.p1":
     "Safety factor: the elasticity stress divided by a number ν gives the working or admissible stress:",
   "mat.s4.e1":
-    "σ_adm = σ_E / ν        ν = 2 – 4",
+    "σ_adm = σ_E / ν        2 < ν < 4",
   "mat.s5.kicker":
     "05 — The diagram",
   "mat.s5.title":
@@ -1859,7 +1859,7 @@ const EN = {
   "rs.t.safety":
     "Safety factor",
   "rs.u.safety":
-    "Admissible stress, ν ≈ 2–4",
+    "Admissible stress, 2 < ν < 4",
   "rs.t.torsion":
     "Torsion (circular)",
   "rs.u.torsion":
@@ -4127,7 +4127,7 @@ const ES: Record<TranslationKey, string> = {
   "mat.s4.p1":
     "Coeficiente de seguridad: la tensión de elasticidad dividida por un número ν da la tensión de trabajo o admisible:",
   "mat.s4.e1":
-    "σ_adm = σ_E / ν        ν = 2 – 4",
+    "σ_adm = σ_E / ν        2 < ν < 4",
   "mat.s5.kicker":
     "05 — El diagrama",
   "mat.s5.title":
@@ -4251,7 +4251,7 @@ const ES: Record<TranslationKey, string> = {
   "rs.t.safety":
     "Coeficiente de seguridad",
   "rs.u.safety":
-    "Tensión admisible, ν ≈ 2–4",
+    "Tensión admisible, 2 < ν < 4",
   "rs.t.torsion":
     "Torsión (circular)",
   "rs.u.torsion":

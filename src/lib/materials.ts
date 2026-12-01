@@ -10,7 +10,7 @@ export function youngModulus(sigmaP: number, epsilonP: number): number {
   return sigmaP / epsilonP;
 }
 
-/** Admissible (working) stress: σ_adm = σ_E / ν, with the safety factor ν = 2…4. */
+/** Admissible (working) stress: σ_adm = σ_E / ν, with the safety factor 2 < ν < 4. */
 export function admissibleStress(sigmaE: number, nu: number): number {
   return sigmaE / nu;
 }
