@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import NavMenu from "@/components/NavMenu";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { TranslationKey } from "@/contexts/LanguageContext";
 import { NAV_GROUPS } from "@/lib/navGroups";
@@ -17,9 +16,6 @@ export default function HomePage() {
   const { t } = useLanguage();
   return (
     <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-      <header className="z-10 flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
-        <NavMenu />
-      </header>
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
         <h1 className="text-2xl font-semibold tracking-tight">
           {t("home.title")}
