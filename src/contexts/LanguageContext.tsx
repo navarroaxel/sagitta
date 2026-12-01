@@ -2188,6 +2188,15 @@ const EN = {
     "Tools",
   "nav.study":
     "Study",
+  "nav.exams":
+    "Exams",
+  "nav.contents": "Contents",
+  "explore.title": "All pages",
+  "explore.simulator": "2D frame simulator",
+  "explore.guides.desc": "Step-by-step study guides, one per topic of the course.",
+  "explore.exams.desc": "Practice exams and quizzes, graded instantly with the reason for each answer.",
+  "explore.tools.desc": "Simulators and the profile table.",
+  "explore.study.desc": "Summary, glossary and theory questions for the exam.",
   "def.f.cpuro":
     "Two plates joined by a rivet and pulled apart by P: the rivet is cut along the plane between the plates (Q = P) and the stress is taken as uniform over its cross-section A, τ = Q / A.",
   "def.f.corte":
@@ -4560,6 +4569,15 @@ const ES: Record<TranslationKey, string> = {
     "Herramientas",
   "nav.study":
     "Estudio",
+  "nav.exams":
+    "Exámenes",
+  "nav.contents": "Contenido",
+  "explore.title": "Todas las páginas",
+  "explore.simulator": "Simulador de pórticos 2D",
+  "explore.guides.desc": "Guías de estudio paso a paso, una por tema de la materia.",
+  "explore.exams.desc": "Exámenes y quizzes de práctica, con corrección inmediata y el porqué de cada respuesta.",
+  "explore.tools.desc": "Simuladores y tabla de perfiles.",
+  "explore.study.desc": "Resumen, glosario y preguntas de teoría para el examen.",
   "def.f.cpuro":
     "Dos chapas unidas por un remache y estiradas por P: el remache se corta por el plano entre las chapas (Q = P) y la tensión se toma uniforme sobre su sección A, τ = Q / A.",
   "def.f.corte":
