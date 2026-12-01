@@ -18,13 +18,6 @@ export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       <header className="z-10 flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
-        <Link
-          href="/frame2d"
-          className="text-sm text-stone-500 transition-colors hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
-        >
-          {t("quiz.back")}
-        </Link>
-        <span className="text-stone-300 dark:text-stone-600">|</span>
         <NavMenu />
       </header>
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
