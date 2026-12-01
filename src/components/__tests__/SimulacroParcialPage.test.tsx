@@ -79,4 +79,9 @@ describe("/simulacro-parcial", () => {
     expect(container.textContent).not.toMatch(/[A-Za-zσ]_[A-Za-z0-9]/);
     expect(container.querySelectorAll("sub").length).toBeGreaterThan(5);
   });
+
+  test("has no 'back to /quiz' link in the header", () => {
+    setup();
+    expect(screen.queryByText(/Back to \/quiz/)).toBeNull();
+  });
 });
