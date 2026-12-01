@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import NavMenu from "@/components/NavMenu";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { TranslationKey } from "@/contexts/LanguageContext";
-import { legacyShareRedirect } from "@/lib/legacyRoutes";
 import { NAV_GROUPS } from "@/lib/navGroups";
 
 const HOME_RESOURCES: TranslationKey[] = [
@@ -17,11 +15,6 @@ const HOME_RESOURCES: TranslationKey[] = [
 
 export default function HomePage() {
   const { t } = useLanguage();
-  // Share links made when the simulator was at "/" keep working.
-  useEffect(() => {
-    const to = legacyShareRedirect(window.location.search);
-    if (to) window.location.replace(to);
-  }, []);
   return (
     <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       <header className="z-10 flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
