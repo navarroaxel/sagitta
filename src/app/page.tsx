@@ -13,10 +13,31 @@ const HOME_RESOURCES: TranslationKey[] = [
 ];
 
 export default function HomePage() {
-  const { t } = useLanguage();
+  const { t, language, toggle } = useLanguage();
   return (
     <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
+        <div
+          role="group"
+          aria-label={t("settings.language")}
+          className="float-right ml-3 inline-flex overflow-hidden rounded border border-stone-200 text-sm dark:border-stone-600"
+        >
+          {(["es", "en"] as const).map((l) => (
+            <button
+              key={l}
+              type="button"
+              aria-pressed={language === l}
+              onClick={() => language !== l && toggle()}
+              className={`px-2.5 py-1 font-medium uppercase transition-colors ${
+                language === l
+                  ? "bg-teal-700 text-white dark:bg-teal-600"
+                  : "bg-white text-stone-700 hover:bg-stone-100 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
+              }`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
         <h1 className="text-2xl font-semibold tracking-tight">
           {t("home.title")}
         </h1>
