@@ -226,7 +226,6 @@ const EN = {
 
   "f3d.title": "3D Frame Simulator",
   "f3d.link": "3D frames",
-  "f3d.back_2d": "← 2D simulator",
   "f3d.reset": "Reset",
   "f3d.peak": "Largest |σ|: bar {member} ({profile}), {pct} % of σ adm — {where}",
   "f3d.peak.node_fixed": "at the fixed support {node}",
@@ -2618,7 +2617,6 @@ const ES: Record<TranslationKey, string> = {
 
   "f3d.title": "Simulador de Pórticos 3D",
   "f3d.link": "Pórticos 3D",
-  "f3d.back_2d": "← Simulador 2D",
   "f3d.reset": "Reiniciar",
   "f3d.peak": "|σ| máximo: barra {member} ({profile}), {pct} % de σ adm — {where}",
   "f3d.peak.node_fixed": "en el empotramiento {node}",
