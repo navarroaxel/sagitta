@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-// One button in every page header: it goes to the /explorar index (all pages, grouped), instead of a dropdown.
+// One button in every page header: it goes to the home page (/) (all pages, grouped), instead of a dropdown.
 export default function NavMenu() {
   const { t } = useLanguage();
   const pathname = usePathname();
-  const here = pathname === "/explorar";
+  const here = pathname === "/";
   return (
     <Link
-      href="/explorar"
+      href="/"
       aria-current={here ? "page" : undefined}
       className="flex items-center gap-1.5 rounded border border-stone-200 bg-stone-100 px-2.5 py-1.5 text-sm text-stone-700 transition-colors hover:bg-stone-200 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
     >

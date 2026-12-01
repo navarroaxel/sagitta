@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Frame Diagram Simulator",
+  title: "Sagitta — Estabilidad, UTN FRBA",
   description:
-    "Interactive 2D frame internal force diagram simulator (N, Q, M)",
+    "Study platform for Estabilidad (UTN FRBA): 2D and 3D frame simulators, study guides, practice exams and a glossary.",
 };
 
 // Runs before React hydrates so the page paints with the right theme on

@@ -2191,6 +2191,17 @@ const EN = {
   "nav.exams":
     "Exams",
   "nav.contents": "Contents",
+  "home.title": "Sagitta",
+  "home.intro":
+    "A study platform for the Estabilidad course at UTN FRBA. Everything runs in your browser. It has:",
+  "home.r.sim":
+    "Interactive simulators: 2D frames (N, Q, M diagrams) and 3D frames (stresses on a section).",
+  "home.r.guides":
+    "Step-by-step study guides, one for each topic of the course.",
+  "home.r.exams":
+    "Practice exams and quizzes, graded instantly with the reason for each answer.",
+  "home.r.study":
+    "A summary, a glossary and the theory questions of the exams.",
   "explore.title": "All pages",
   "explore.simulator": "2D frame simulator",
   "explore.guides.desc": "Step-by-step study guides, one per topic of the course.",
@@ -4572,6 +4583,17 @@ const ES: Record<TranslationKey, string> = {
   "nav.exams":
     "Exámenes",
   "nav.contents": "Contenido",
+  "home.title": "Sagitta",
+  "home.intro":
+    "Una plataforma de estudio para Estabilidad, UTN FRBA. Todo funciona en tu navegador. Tiene:",
+  "home.r.sim":
+    "Simuladores interactivos: pórticos 2D (diagramas N, Q, M) y pórticos 3D (tensiones en una sección).",
+  "home.r.guides":
+    "Guías de estudio paso a paso, una por cada tema de la materia.",
+  "home.r.exams":
+    "Exámenes y quizzes de práctica, con corrección inmediata y el porqué de cada respuesta.",
+  "home.r.study":
+    "Un resumen, un glosario y las preguntas de teoría de los exámenes.",
   "explore.title": "Todas las páginas",
   "explore.simulator": "Simulador de pórticos 2D",
   "explore.guides.desc": "Guías de estudio paso a paso, una por tema de la materia.",
