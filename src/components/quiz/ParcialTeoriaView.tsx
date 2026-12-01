@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { Sub } from "@/components/Sub";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { PARCIAL_TEORIA_QUESTIONS } from "@/lib/parcialTeoriaData";
+import {
+  PARCIAL_TEORIA_QUESTIONS,
+  type ParcialTeoriaQuestion,
+} from "@/lib/parcialTeoriaData";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -24,15 +27,17 @@ const STYLE = {
 // The questions of the course's theory form, graded at once: the first option
 // picked is final (as in the other quizzes) and the right one is revealed with
 // the reason. The key is ours (see parcialTeoriaData.ts), not the form's.
-export function ParcialTeoriaView() {
+export function ParcialTeoriaView({
+  questions = PARCIAL_TEORIA_QUESTIONS,
+}: {
+  questions?: ParcialTeoriaQuestion[];
+}) {
   const { t } = useLanguage();
   const [answers, setAnswers] = useState<(number | null)[]>(
-    PARCIAL_TEORIA_QUESTIONS.map(() => null),
+    questions.map(() => null),
   );
   const answered = answers.filter((a) => a !== null).length;
-  const correct = answers.filter(
-    (a, i) => a === PARCIAL_TEORIA_QUESTIONS[i].correct,
-  ).length;
+  const correct = answers.filter((a, i) => a === questions[i].correct).length;
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-3 p-4">
@@ -41,19 +46,19 @@ export function ParcialTeoriaView() {
           aria-live="polite"
           className="text-sm text-stone-600 dark:text-stone-300"
         >
-          {answered} / {PARCIAL_TEORIA_QUESTIONS.length} {t("pt.marked")} ·{" "}
-          {correct} {t("pt.correct")}
+          {answered} / {questions.length} {t("pt.marked")} · {correct}{" "}
+          {t("pt.correct")}
         </p>
         <button
           type="button"
-          onClick={() => setAnswers(PARCIAL_TEORIA_QUESTIONS.map(() => null))}
+          onClick={() => setAnswers(questions.map(() => null))}
           className="rounded border border-stone-200 bg-stone-100 px-3 py-1.5 text-sm text-stone-800 transition-colors hover:bg-stone-200 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
         >
           {t("pt.reset")}
         </button>
       </div>
 
-      {PARCIAL_TEORIA_QUESTIONS.map((q, i) => {
+      {questions.map((q, i) => {
         const answer = answers[i];
         const graded = answer !== null;
         const ok = answer === q.correct;
@@ -73,7 +78,7 @@ export function ParcialTeoriaView() {
               <span className="mr-2 rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-500 dark:bg-stone-800 dark:text-stone-400">
                 {i + 1}
               </span>
-              {q.statement}
+              <Sub>{q.statement}</Sub>
             </p>
             <div className="mt-3 flex flex-col gap-2">
               {q.options.map((label, j) => {
@@ -103,7 +108,7 @@ export function ParcialTeoriaView() {
                     className={`${BASE} ${STYLE[state]}`}
                   >
                     <span className="mr-2 font-semibold">{LETTERS[j]})</span>
-                    {label}
+                    <Sub>{label}</Sub>
                   </button>
                 );
               })}
