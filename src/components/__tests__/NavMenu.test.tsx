@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import NavMenu from "@/components/NavMenu";
@@ -44,6 +44,15 @@ describe("/", () => {
       "/parcial-materiales",
     ])
       expect(hrefs).toContain(h);
+    // the 2D simulator card sits in the Tools section
+    const tools = screen
+      .getByRole("heading", { name: "Tools" })
+      .closest("section")!;
+    expect(
+      within(tools)
+        .getAllByRole("link")
+        .map((a) => a.getAttribute("href")),
+    ).toContain("/frame2d");
   });
 
   test("opens with an intro: what the platform is and which resources it has", () => {
