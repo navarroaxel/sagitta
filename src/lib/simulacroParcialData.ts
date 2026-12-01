@@ -30,7 +30,7 @@ function q(
 const RAW: [string, string, [string, string, string], string][] = [
   // — Axial (1–3)
   [
-    "En la ley de Hooke σ = E·ε, el módulo de elasticidad longitudinal E se expresa en unidades de:",
+    "En la zona elástica del diagrama σ–ε, el módulo de elasticidad longitudinal E (de la ley de Hooke) se expresa en unidades de:",
     "tensión (por ejemplo kg/cm²), porque ε es adimensional.",
     [
       "longitud (por ejemplo cm), porque ε mide un alargamiento.",
@@ -227,14 +227,14 @@ const RAW: [string, string, [string, string, string], string][] = [
   ],
   // — Buckling (21–22)
   [
-    "Según la fórmula de Euler F_k = π²·E·J_min/(c·l)², la carga crítica de pandeo es inversamente proporcional a:",
+    "La carga crítica de pandeo de Euler F_k de una barra comprimida es inversamente proporcional a:",
     "el cuadrado de la longitud de pandeo (c·l)².",
     [
       "la longitud de pandeo c·l, sin elevar al cuadrado.",
       "el módulo de elasticidad E del material.",
       "el momento de inercia mínimo J_min de la sección.",
     ],
-    "F_k ∝ 1/(c·l)²: al duplicar la longitud de pandeo la carga crítica baja a la cuarta parte. Es directamente proporcional a E y a J_min.",
+    "F_k = π²·E·J_min/(c·l)² ∝ 1/(c·l)²: al duplicar la longitud de pandeo la carga crítica baja a la cuarta parte. Es directamente proporcional a E y a J_min.",
   ],
   [
     "La longitud de pandeo l_0 = c·l de una columna empotrada en un extremo y articulada en el otro tiene el coeficiente:",
