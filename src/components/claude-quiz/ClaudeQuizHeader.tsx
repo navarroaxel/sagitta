@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import NavMenu from "@/components/NavMenu";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function ClaudeQuizHeader() {
@@ -20,6 +21,7 @@ export function ClaudeQuizHeader() {
       >
         {t("claudeQuiz.back")}
       </Link>
+      <NavMenu />
     </header>
   );
 }
