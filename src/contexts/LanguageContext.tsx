@@ -311,7 +311,7 @@ const EN = {
   "f3d.cut.forces": "Forces at the cut",
   "f3d.cut.corner": "Corner",
   "learn.link": "Learn the method",
-  "learn.back": "← Simulator",
+  "learn.back": "← Home",
   "learn.title": "Tangent Method (Mohr's Theorems)",
   "learn.step": "Step",
   "learn.of": "of",
@@ -347,7 +347,7 @@ const EN = {
     "The tangential deviation of B from the tangent at A equals the first moment of the M/EI area about B. With both theorems we can find rotations and deflections at any point in the structure.",
 
   "quiz.link": "Quiz",
-  "quiz.back": "← Simulator",
+  "quiz.back": "← Home",
   "prof.link": "Steel profiles",
   "ecc.link": "Eccentric load",
   "cut.link": "Section cut guide",
@@ -614,7 +614,7 @@ const EN = {
   "quiz.more.title": "More theory exams",
   "quiz.more.claude": "Estabilidad — Theory (1st partial), 49 Q",
   "quiz.more.parcial": "Estabilidad — 1st partial (Jul 7, 2026)",
-  "parcial.back": "← Simulator",
+  "parcial.back": "← Home",
   "parcial.title": "True/False Exam — Stability (partial)",
 
   "claudeQuiz.link": "Estabilidad theory",
@@ -2191,6 +2191,17 @@ const EN = {
   "nav.exams":
     "Exams",
   "nav.contents": "Contents",
+  "home.title": "Sagitta",
+  "home.intro":
+    "A study platform for the Estabilidad course at UTN FRBA. Everything runs in your browser. It has:",
+  "home.r.sim":
+    "Interactive simulators: 2D frames (N, Q, M diagrams) and 3D frames (stresses on a section).",
+  "home.r.guides":
+    "Step-by-step study guides, one for each topic of the course.",
+  "home.r.exams":
+    "Practice exams and quizzes, graded instantly with the reason for each answer.",
+  "home.r.study":
+    "A summary, a glossary and the theory questions of the exams.",
   "explore.title": "All pages",
   "explore.simulator": "2D frame simulator",
   "explore.guides.desc": "Step-by-step study guides, one per topic of the course.",
@@ -2689,7 +2700,7 @@ const ES: Record<TranslationKey, string> = {
   "f3d.cut.forces": "Esfuerzos en el corte",
   "f3d.cut.corner": "Esquina",
   "learn.link": "Aprendé el método",
-  "learn.back": "← Simulador",
+  "learn.back": "← Inicio",
   "learn.title": "Método de las Tangentes (Teoremas de Mohr)",
   "learn.step": "Paso",
   "learn.of": "de",
@@ -2725,7 +2736,7 @@ const ES: Record<TranslationKey, string> = {
     "La desviación tangencial del punto B respecto a la tangente trazada en A es igual al momento estático del área M/EI respecto a B. Con ambos teoremas podemos hallar giros y flechas en cualquier punto de la estructura.",
 
   "quiz.link": "Quiz",
-  "quiz.back": "← Simulador",
+  "quiz.back": "← Inicio",
   "prof.link": "Perfiles de acero",
   "ecc.link": "Carga excéntrica",
   "cut.link": "Guía del corte de sección",
@@ -2994,7 +3005,7 @@ const ES: Record<TranslationKey, string> = {
   "quiz.more.title": "Más exámenes teóricos",
   "quiz.more.claude": "Estabilidad — Teoría (1.º parcial), 49 preguntas",
   "quiz.more.parcial": "Estabilidad — 1.º parcial (7/7/2026)",
-  "parcial.back": "← Simulador",
+  "parcial.back": "← Inicio",
   "parcial.title": "Parcial V/F — Estabilidad",
 
   "claudeQuiz.link": "Teoría de Estabilidad",
@@ -4572,6 +4583,17 @@ const ES: Record<TranslationKey, string> = {
   "nav.exams":
     "Exámenes",
   "nav.contents": "Contenido",
+  "home.title": "Sagitta",
+  "home.intro":
+    "Una plataforma de estudio para Estabilidad, UTN FRBA. Todo funciona en tu navegador. Tiene:",
+  "home.r.sim":
+    "Simuladores interactivos: pórticos 2D (diagramas N, Q, M) y pórticos 3D (tensiones en una sección).",
+  "home.r.guides":
+    "Guías de estudio paso a paso, una por cada tema de la materia.",
+  "home.r.exams":
+    "Exámenes y quizzes de práctica, con corrección inmediata y el porqué de cada respuesta.",
+  "home.r.study":
+    "Un resumen, un glosario y las preguntas de teoría de los exámenes.",
   "explore.title": "Todas las páginas",
   "explore.simulator": "Simulador de pórticos 2D",
   "explore.guides.desc": "Guías de estudio paso a paso, una por tema de la materia.",

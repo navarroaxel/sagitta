@@ -1,8 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import NavMenu from "@/components/NavMenu";
-import ExplorarPage from "@/app/explorar/page";
+import HomePage from "@/app/page";
 import { NAV_GROUPS } from "@/lib/navGroups";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/flecha" }));
@@ -15,16 +15,16 @@ describe("NavMenu", () => {
       </LanguageProvider>,
     );
     const link = screen.getByRole("link", { name: "Contents" });
-    expect(link.getAttribute("href")).toBe("/explorar");
+    expect(link.getAttribute("href")).toBe("/");
     expect(screen.queryByRole("button")).toBeNull();
   });
 });
 
-describe("/explorar", () => {
+describe("/", () => {
   test("lists every page under Guides, Exams, Tools and Study", () => {
     render(
       <LanguageProvider>
-        <ExplorarPage />
+        <HomePage />
       </LanguageProvider>,
     );
     expect(
@@ -44,5 +44,27 @@ describe("/explorar", () => {
       "/parcial-materiales",
     ])
       expect(hrefs).toContain(h);
+    // the 2D simulator card sits in the Tools section
+    const tools = screen
+      .getByRole("heading", { name: "Tools" })
+      .closest("section")!;
+    expect(
+      within(tools)
+        .getAllByRole("link")
+        .map((a) => a.getAttribute("href")),
+    ).toContain("/frame2d");
+  });
+
+  test("opens with an intro: what the platform is and which resources it has", () => {
+    render(
+      <LanguageProvider>
+        <HomePage />
+      </LanguageProvider>,
+    );
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Sagitta",
+    );
+    expect(screen.getByText(/Estabilidad course at UTN FRBA/)).toBeTruthy();
+    expect(screen.getByText(/Interactive simulators/)).toBeTruthy();
   });
 });

@@ -2,7 +2,7 @@ import type { TranslationKey } from "@/contexts/LanguageContext";
 
 export type NavLink = { href: string; labelKey: TranslationKey };
 
-// Every page of the site, in four groups. Used by the /explorar index page.
+// Every page of the site, in four groups. Used by the home page (/).
 export const NAV_GROUPS: {
   headingKey: TranslationKey;
   descKey: TranslationKey;
@@ -42,7 +42,7 @@ export const NAV_GROUPS: {
     headingKey: "nav.tools",
     descKey: "explore.tools.desc",
     links: [
-      { href: "/", labelKey: "explore.simulator" },
+      { href: "/frame2d", labelKey: "explore.simulator" },
       { href: "/frame3d", labelKey: "f3d.link" },
       { href: "/perfiles", labelKey: "prof.link" },
     ],

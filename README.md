@@ -52,7 +52,8 @@ npm run lint       # ESLint
 src/
   app/
     layout.tsx          # root layout + metadata
-    page.tsx            # 'use client' — hosts the whole simulator
+    page.tsx            # home: intro + index of every page
+    frame2d/page.tsx    # /frame2d — hosts the whole 2D simulator
     learn/page.tsx      # /learn — Tangent Method (Mohr) guide
     esfuerzos-caracteristicos/page.tsx  # /esfuerzos-caracteristicos — internal forces guide
     globals.css
