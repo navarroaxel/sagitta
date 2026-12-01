@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import NavMenu from "@/components/NavMenu";
@@ -66,5 +66,21 @@ describe("/", () => {
     );
     expect(screen.getByText(/Estabilidad course at UTN FRBA/)).toBeTruthy();
     expect(screen.getByText(/Interactive simulators/)).toBeTruthy();
+  });
+
+  test("has a quick ES / EN switch on the right", () => {
+    render(
+      <LanguageProvider>
+        <HomePage />
+      </LanguageProvider>,
+    );
+    const en = screen.getByRole("button", { name: "en" });
+    const es = screen.getByRole("button", { name: "es" });
+    expect(en.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(es);
+    expect(es.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText(/plataforma de estudio/i)).toBeTruthy();
+    fireEvent.click(en);
+    expect(en.getAttribute("aria-pressed")).toBe("true");
   });
 });
