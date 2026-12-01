@@ -30,14 +30,14 @@ function q(
 const RAW: [string, string, [string, string, string], string][] = [
   // — Axial (1–3)
   [
-    "Una barra prismática traccionada por una fuerza N tiene un alargamiento Δl. Si se duplican a la vez su longitud l y su área A (con el mismo N y el mismo material), el alargamiento:",
-    "Permanece igual, porque l y A aparecen como cociente.",
+    "En la ley de Hooke σ = E·ε, el módulo de elasticidad longitudinal E se expresa en unidades de:",
+    "tensión (por ejemplo kg/cm²), porque ε es adimensional.",
     [
-      "Se duplica, porque la barra es el doble de larga.",
-      "Se reduce a la mitad, porque la sección es el doble de grande.",
-      "Se cuadruplica, porque cambian dos dimensiones a la vez.",
+      "longitud (por ejemplo cm), porque ε mide un alargamiento.",
+      "fuerza (por ejemplo kg), porque E equivale a la carga aplicada.",
+      "ninguna, es adimensional como la deformación específica ε.",
     ],
-    "Δl = N·l/(A·E): al duplicar l y A el cociente l/A no cambia, así que Δl tampoco.",
+    "σ = E·ε con ε adimensional implica que E tiene las unidades de σ (kg/cm², MPa). Para el acero E ≈ 2,1·10⁶ kg/cm².",
   ],
   [
     "En una barra traccionada, en una sección transversal alejada de los extremos, las tensiones son:",
@@ -50,10 +50,14 @@ const RAW: [string, string, [string, string, string], string][] = [
     "Con las hipótesis de la tracción (secciones planas, Saint-Venant) σ = N/A es uniforme y no hay corte: τ = 0.",
   ],
   [
-    "Una barra soporta una tracción N = 12 000 kg y la tensión admisible del material es σ_adm = 1 200 kg/cm². El área mínima de la sección es:",
-    "10 cm²",
-    ["100 cm²", "1 cm²", "0,1 cm²"],
-    "σ = N/A ≤ σ_adm → A ≥ N/σ_adm = 12 000/1 200 = 10 cm².",
+    "La deformación específica longitudinal ε de una barra traccionada de longitud inicial l y alargamiento Δl se define como:",
+    "ε = Δl / l, un número sin unidades.",
+    [
+      "ε = Δl · l, con unidades de longitud al cuadrado.",
+      "ε = l / Δl, con unidades de longitud.",
+      "ε = Δl / A, con unidades de longitud sobre área.",
+    ],
+    "ε = Δl/l es el alargamiento por unidad de longitud (adimensional); en el rango elástico σ = E·ε.",
   ],
   // — Plane areas (4–9)
   [
@@ -83,10 +87,14 @@ const RAW: [string, string, [string, string, string], string][] = [
     "Es la integral de y² dA entre −h/2 y +h/2. La b·h³/3 es la inercia respecto a la base y la b·h²/6 es el módulo resistente W.",
   ],
   [
-    "Un rectángulo de 10 cm de base y 20 cm de altura tiene J = 6 667 cm⁴ respecto a su eje baricéntrico paralelo a la base. Su momento de inercia respecto a la base (Steiner) es:",
-    "26 667 cm⁴",
-    ["6 667 cm⁴", "20 000 cm⁴", "86 667 cm⁴"],
-    "J = J_G + A·d² = 6 667 + 200·10² = 26 667 cm⁴ (coincide con b·h³/3). Sin Steiner quedaría solo 6 667; con d = 20 daría 86 667.",
+    "Entre todos los ejes paralelos a una dirección dada, el momento de inercia de una superficie es mínimo respecto del eje:",
+    "baricéntrico, y respecto de cualquier otro paralelo vale J_G + A·d².",
+    [
+      "de simetría, aunque no pase por el baricentro.",
+      "que pasa por el borde de la figura, y crece al acercarse al baricentro.",
+      "más alejado del baricentro, porque ahí el brazo es mayor.",
+    ],
+    "Por Steiner J = J_G + A·d² con A·d² ≥ 0: el mínimo es para d = 0, es decir, el eje baricéntrico.",
   ],
   [
     "Si una figura plana tiene un eje de simetría, el producto de inercia J_xy respecto a ese eje y a otro perpendicular a él es:",
@@ -130,10 +138,10 @@ const RAW: [string, string, [string, string, string], string][] = [
     "σ = M·y/J_x crece con y: cero en el eje neutro (y = 0) y máxima en las fibras más alejadas. La parabólica es la τ del corte.",
   ],
   [
-    "Una sección rectangular de 10 cm de base y 20 cm de altura soporta un momento flector M = 4 000 kg·m en flexión normal (la altura en el sentido de las cargas). La tensión normal máxima es:",
-    "600 kg/cm²",
-    ["1 200 kg/cm²", "300 kg/cm²", "60 kg/cm²"],
-    "W = b·h²/6 = 10·20²/6 = 667 cm³ y σ = M/W = 400 000 kg·cm / 667 cm³ = 600 kg/cm². Con b y h intercambiados daría 1 200.",
+    "El módulo resistente W_x de una sección rectangular de base b y altura h, en flexión normal con la altura en el sentido de las cargas, vale:",
+    "W_x = b·h² / 6",
+    ["W_x = b·h³ / 12", "W_x = b·h² / 2", "W_x = b²·h / 6"],
+    "W_x = J_x/v = (b·h³/12)/(h/2) = b·h²/6 (en cm³). La b·h³/12 es J_x, no W_x.",
   ],
   [
     "Para una misma área, una viga rectangular resiste más momento flector si se coloca:",
@@ -177,10 +185,14 @@ const RAW: [string, string, [string, string, string], string][] = [
     "S = A′·y′ del área de un lado de la fibra donde se calcula τ; el de la sección completa es nulo (el eje neutro es baricéntrico).",
   ],
   [
-    "Una sección rectangular de 10 cm de base y 20 cm de altura soporta un esfuerzo de corte Q = 6 000 kg. La tensión tangencial máxima es:",
-    "45 kg/cm²",
-    ["30 kg/cm²", "60 kg/cm²", "90 kg/cm²"],
-    "τ_max = 3·Q/(2·b·h) = 3·6 000/(2·10·20) = 45 kg/cm² (1,5 veces la media Q/A = 30).",
+    "En una sección rectangular sometida a corte, la tensión tangencial máxima τ_max, comparada con la tensión media Q/A, vale:",
+    "1,5 veces la media, es decir, τ_max = 3·Q / (2·A).",
+    [
+      "igual a la media, porque τ es uniforme en la sección.",
+      "el doble de la media, es decir, τ_max = 2·Q / A.",
+      "la mitad de la media, es decir, τ_max = Q / (2·A).",
+    ],
+    "La distribución es parabólica y su máximo, en el eje neutro, vale 3Q/(2bh) = 1,5·Q/A. Una τ uniforme Q/A es solo la hipótesis simplificada.",
   ],
   [
     "En una viga formada por dos tablones apilados sin unir, al flexionar uno desliza sobre el otro. Si se los pega, el deslizamiento se impide mediante:",
@@ -204,10 +216,14 @@ const RAW: [string, string, [string, string, string], string][] = [
   ],
   // — Deflection (20)
   [
-    "En una viga simplemente apoyada con carga uniforme q, si se duplica la luz l (con el mismo q, E y J), la flecha máxima:",
-    "se multiplica por 16.",
-    ["se duplica.", "se multiplica por 4.", "se multiplica por 8."],
-    "f = 5·q·l⁴/(384·E·J) crece con l⁴: al duplicar l, f se multiplica por 2⁴ = 16.",
+    "La flecha máxima de una viga simplemente apoyada con carga uniforme q, a igual E y J, depende de la luz l según:",
+    "f = 5·q·l⁴ / (384·E·J): crece con la cuarta potencia de la luz.",
+    [
+      "f = q·l² / (8·E·J): crece con el cuadrado de la luz.",
+      "f = 5·q·l³ / (48·E·J): crece con el cubo de la luz.",
+      "f = q·l / (384·E·J): crece linealmente con la luz.",
+    ],
+    "Para carga uniforme f = 5·q·l⁴/(384·E·J) (para una carga puntual centrada sería l³). Por eso la luz es lo que más influye en la flecha.",
   ],
   // — Buckling (21–22)
   [
@@ -221,10 +237,10 @@ const RAW: [string, string, [string, string, string], string][] = [
     "F_k ∝ 1/(c·l)²: al duplicar la longitud de pandeo la carga crítica baja a la cuarta parte. Es directamente proporcional a E y a J_min.",
   ],
   [
-    "Dos columnas iguales, una articulada en ambos extremos (c = 1) y otra empotrada en la base y libre en el extremo (c = 2). La carga crítica de la segunda respecto a la primera es:",
-    "la cuarta parte.",
-    ["la mitad.", "el doble.", "el cuádruple."],
-    "F_k ∝ 1/c²: con c = 2 resulta 1/4 de la carga de la columna articulada-articulada.",
+    "La longitud de pandeo l_0 = c·l de una columna empotrada en un extremo y articulada en el otro tiene el coeficiente:",
+    "c = 0,7",
+    ["c = 0,5", "c = 1,0", "c = 2,0"],
+    "c = 2 (empotrada–libre), 1 (articulada–articulada), 0,7 (empotrada–articulada) y 0,5 (empotrada–empotrada).",
   ],
   // — Material properties (23–25)
   [
@@ -238,10 +254,14 @@ const RAW: [string, string, [string, string, string], string][] = [
     "Hasta σ_P el diagrama es una recta (pendiente E); σ_E, algo mayor, es el límite elástico (deformación recuperable).",
   ],
   [
-    "Un acero tiene límite elástico σ_E = 2 400 kg/cm² y se adopta un coeficiente de seguridad ν = 3. La tensión admisible σ_adm = σ_E/ν es:",
-    "800 kg/cm²",
-    ["7 200 kg/cm²", "2 400 kg/cm²", "1 200 kg/cm²"],
-    "σ_adm = 2 400/3 = 800 kg/cm². Multiplicar por ν (7 200) sería suponer que el material resiste más de lo que realmente puede.",
+    "La tensión admisible σ_adm de un material, según el coeficiente de seguridad ν, se obtiene:",
+    "dividiendo el límite elástico σ_E por el coeficiente de seguridad ν.",
+    [
+      "multiplicando el límite elástico σ_E por el coeficiente de seguridad ν.",
+      "dividiendo la tensión de rotura por la deformación específica ε.",
+      "sumando el coeficiente de seguridad ν al límite elástico σ_E.",
+    ],
+    "σ_adm = σ_E/ν con ν > 1: la tensión de trabajo queda por debajo del límite elástico, en la zona recta del diagrama.",
   ],
   [
     "La resiliencia de un material es:",

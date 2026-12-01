@@ -41,15 +41,20 @@ describe("/simulacro-parcial", () => {
     }
   });
 
-  test("the key of the hand-checkable questions", () => {
+  test("it is theory only, like the professor's form: no calculation with numbers", () => {
+    // no statement gives data to compute with (no "kg", "cm" or "= <number>")
+    for (const q of Q)
+      expect(q.statement).not.toMatch(/\d+\s*(kg|cm|mm|m\b|MPa)|=\s*\d/);
+  });
+
+  test("the key of the checkable questions", () => {
     const right = (n: number) => Q[n - 1].options[Q[n - 1].correct];
-    expect(right(3)).toBe("10 cm²"); // 12 000 / 1 200
-    expect(right(7)).toBe("26 667 cm⁴"); // 6 667 + 200·10²
-    expect(right(12)).toBe("600 kg/cm²"); // 400 000 / (10·20²/6)
-    expect(right(17)).toBe("45 kg/cm²"); // 3·6 000 / (2·10·20)
-    expect(right(20)).toBe("se multiplica por 16."); // l⁴
-    expect(right(22)).toBe("la cuarta parte."); // 1/c²
-    expect(right(24)).toBe("800 kg/cm²"); // 2 400 / 3
+    expect(right(3)).toMatch(/^ε = Δl \/ l/);
+    expect(right(12)).toBe("W_x = b·h² / 6");
+    expect(right(17)).toMatch(/^1,5 veces/);
+    expect(right(20)).toMatch(/l⁴/);
+    expect(right(22)).toBe("c = 0,7");
+    expect(right(24)).toMatch(/^dividiendo el límite elástico/);
   });
 
   test("a right option is graded correct and counted", () => {
