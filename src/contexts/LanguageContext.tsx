@@ -16,7 +16,7 @@ const STORE_EVENT = "sagitta:language-change";
 const EN = {
   "language.switch_aria": "Switch to Spanish",
 
-  "app.title": "Frame Diagram Simulator",
+  "app.title": "Internal Force Diagrams",
   "app.reset": "Reset",
   "app.export_svg": "Export SVG",
   "tb.history": "History",
@@ -230,7 +230,7 @@ const EN = {
 
   "nav.guides": "Guides",
 
-  "f3d.title": "3D Frame Simulator",
+  "f3d.title": "3D Internal Forces",
   "f3d.link": "3D frames",
   "f3d.reset": "Reset",
   "f3d.peak": "Largest |σ|: bar {member} ({profile}), {pct} % of σ adm — {where}",
@@ -2424,7 +2424,7 @@ export type TranslationKey = keyof typeof EN;
 const ES: Record<TranslationKey, string> = {
   "language.switch_aria": "Cambiar a inglés",
 
-  "app.title": "Simulador de Diagramas de Marco",
+  "app.title": "Diagramas de Esfuerzos Característicos",
   "app.reset": "Reiniciar",
   "app.export_svg": "Exportar SVG",
   "tb.history": "Historial",
@@ -2638,7 +2638,7 @@ const ES: Record<TranslationKey, string> = {
 
   "nav.guides": "Guías",
 
-  "f3d.title": "Simulador de Pórticos 3D",
+  "f3d.title": "Esfuerzos Característicos 3D",
   "f3d.link": "Pórticos 3D",
   "f3d.reset": "Reiniciar",
   "f3d.peak": "|σ| máximo: barra {member} ({profile}), {pct} % de σ adm — {where}",
