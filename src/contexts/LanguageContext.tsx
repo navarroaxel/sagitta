@@ -327,7 +327,6 @@ const EN = {
   "f3d.cut.forces": "Forces at the cut",
   "f3d.cut.corner": "Corner",
   "learn.link": "Tangent Method: sketch N, Q, M diagrams by hand",
-  "learn.back": "← Home",
   "learn.title": "Tangent Method (Mohr's Theorems)",
   "learn.step": "Step",
   "learn.of": "of",
@@ -363,7 +362,6 @@ const EN = {
     "The tangential deviation of B from the tangent at A equals the first moment of the M/EI area about B. With both theorems we can find rotations and deflections at any point in the structure.",
 
   "quiz.link": "Quiz",
-  "quiz.back": "← Home",
   "prof.link": "Steel profiles",
   "ecc.link": "Compound bending: eccentric load",
   "cut.link": "Section Cut",
@@ -630,7 +628,6 @@ const EN = {
   "quiz.more.title": "More theory exams",
   "quiz.more.claude": "1st partial practice — Statics",
   "quiz.more.parcial": "Estabilidad — 1st partial (Jul 7, 2026)",
-  "parcial.back": "← Home",
   "parcial.title": "True/False Exam — Stability (partial)",
 
   "claudeQuiz.link": "Estabilidad theory",
@@ -2212,7 +2209,7 @@ const EN = {
   "nav.contents": "Contents",
   "home.title": "Sagitta",
   "home.intro":
-    "A study platform for the Estabilidad course at UTN FRBA. Everything runs in your browser. It has:",
+    "A study platform for the Estabilidad course at UTN FRBA.",
   "home.r.sim":
     "Simulators with internal force diagrams: 2D Frames and Trusses (N, Q, M diagrams) and 3D (stresses on a section).",
   "home.r.guides":
@@ -2735,7 +2732,6 @@ const ES: Record<TranslationKey, string> = {
   "f3d.cut.forces": "Esfuerzos en el corte",
   "f3d.cut.corner": "Esquina",
   "learn.link": "Método de las Tangentes: trazar diagramas N, Q, M a mano",
-  "learn.back": "← Inicio",
   "learn.title": "Método de las Tangentes (Teoremas de Mohr)",
   "learn.step": "Paso",
   "learn.of": "de",
@@ -2771,7 +2767,6 @@ const ES: Record<TranslationKey, string> = {
     "La desviación tangencial del punto B respecto a la tangente trazada en A es igual al momento estático del área M/EI respecto a B. Con ambos teoremas podemos hallar giros y flechas en cualquier punto de la estructura.",
 
   "quiz.link": "Quiz",
-  "quiz.back": "← Inicio",
   "prof.link": "Perfiles de acero",
   "ecc.link": "Flexión compuesta: carga excéntrica",
   "cut.link": "Corte de Sección",
@@ -3040,7 +3035,6 @@ const ES: Record<TranslationKey, string> = {
   "quiz.more.title": "Más exámenes teóricos",
   "quiz.more.claude": "Práctica 1.º parcial — Estática",
   "quiz.more.parcial": "Estabilidad — 1.º parcial (7/7/2026)",
-  "parcial.back": "← Inicio",
   "parcial.title": "Parcial V/F — Estabilidad",
 
   "claudeQuiz.link": "Teoría de Estabilidad",
@@ -4623,7 +4617,7 @@ const ES: Record<TranslationKey, string> = {
   "nav.contents": "Contenido",
   "home.title": "Sagitta",
   "home.intro":
-    "Una plataforma de estudio para Estabilidad, UTN FRBA. Todo funciona en tu navegador. Tiene:",
+    "Una plataforma de estudio para Estabilidad, UTN FRBA.",
   "home.r.sim":
     "Simuladores con Diagramas de Esfuerzos Característicos: Pórticos y Reticulados 2D (diagramas N, Q, M) y 3D (tensiones en una sección).",
   "home.r.guides":

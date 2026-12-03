@@ -14,7 +14,6 @@ import DiagramControls from "@/components/DiagramControls";
 import PresetMenu from "@/components/PresetMenu";
 import NavMenu from "@/components/NavMenu";
 import { SettingsPanel } from "@/components/SettingsPanel";
-import { GitHubLink } from "@/components/GitHubLink";
 import { Footer } from "@/components/Footer";
 import FullscreenFigure from "@/components/FullscreenFigure";
 import Popover from "@/components/toolbar/Popover";
@@ -183,10 +182,10 @@ export default function Home() {
     <div className="flex h-screen flex-col overflow-hidden bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       {/* Top toolbar */}
       <header className="z-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
+        <NavMenu />
         <h1 className="text-sm font-semibold tracking-tight text-stone-800 sm:text-base dark:text-stone-100">
           {t("app.title")}
         </h1>
-        <NavMenu />
         <div className="hidden flex-1 sm:block" />
         <PresetMenu
           onLoad={(m) => {
@@ -204,7 +203,6 @@ export default function Home() {
           <ExportItems onSVG={handleExportSVG} onPNG={handleExportPNG} />
         </Popover>
         <ShareButton onClick={handleShare} copied={shareCopied} />
-        <GitHubLink />
         <SettingsPanel />
       </header>
 
