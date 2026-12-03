@@ -1903,7 +1903,7 @@ const EN = {
   "cas.s4.kicker":
     "RETIC",
   "cas.s4.title":
-    "A truss drawn while you load it",
+    "Interactive Truss",
   "cas.s4.p1":
     "The structure appears on the graph screen as you enter it: nodes, bars, supports and loaded nodes are chosen on the drawing with the arrow keys. The result is a table of the force in each bar, with T for tension and C for compression, and a mark on the bars that need checking.",
   "cas.s4.f1":
@@ -4397,7 +4397,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s4.kicker":
     "RETIC",
   "cas.s4.title":
-    "Un reticulado dibujado mientras lo cargás",
+    "Reticulado Interactivo",
   "cas.s4.p1":
     "La estructura aparece en la pantalla gráfica a medida que la ingresás: nudos, barras, apoyos y nudos cargados se eligen sobre el dibujo con las flechas. El resultado es una tabla con la fuerza de cada barra, con T para tracción y C para compresión, y una marca en las barras que hay que verificar.",
   "cas.s4.f1":
