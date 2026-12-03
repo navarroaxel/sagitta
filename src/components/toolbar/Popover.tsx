@@ -1,0 +1,64 @@
+"use client";
+import React, { useEffect, useId, useRef, useState } from "react";
+
+// A toolbar button that opens a small panel under it. Closes on Esc, on a click outside and on
+// focus leaving it. The panel stays mounted (only `hidden`) so its controls keep their labels and state.
+export default function Popover({
+  label,
+  children,
+  align = "left",
+  testId,
+}: {
+  label: React.ReactNode;
+  children: React.ReactNode;
+  align?: "left" | "right";
+  testId?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const id = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node))
+        setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative" data-testid={testId}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center gap-1 rounded border border-stone-300 bg-white px-2 py-1 text-sm text-stone-700 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-700"
+      >
+        {label}
+        <span aria-hidden className="text-[10px]">
+          ▾
+        </span>
+      </button>
+      <div
+        id={id}
+        hidden={!open}
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("button")) setOpen(false); // picking an action closes the menu
+        }}
+        className={`absolute top-full z-30 mt-1 flex min-w-48 flex-col gap-1.5 rounded border border-stone-300 bg-white p-2 text-sm shadow-lg dark:border-stone-600 dark:bg-stone-900 ${align === "right" ? "right-0" : "left-0"}`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}

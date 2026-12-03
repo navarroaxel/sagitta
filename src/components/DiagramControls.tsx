@@ -5,6 +5,7 @@ import { ViewOptions } from "./FrameCanvas";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useColors } from "@/contexts/ColorContext";
 import { usePrefs, setPref } from "@/contexts/PrefsContext";
+import Popover from "./toolbar/Popover";
 
 interface Props {
   opts: ViewOptions;
@@ -83,92 +84,67 @@ export default function DiagramControls({ opts, onChange }: Props) {
         );
       })}
       <span className="h-4 w-px bg-stone-300 dark:bg-stone-600" />
-      <label className="flex cursor-pointer items-center gap-1 text-stone-600 dark:text-stone-300">
-        <input
-          type="checkbox"
-          checked={opts.showReactions}
-          onChange={() => toggle("showReactions")}
-        />
-        {t("controls.reactions")}
-      </label>
-      <label className="flex cursor-pointer items-center gap-1 text-stone-600 dark:text-stone-300">
-        <input
-          type="checkbox"
-          checked={opts.showLoads}
-          onChange={() => toggle("showLoads")}
-        />
-        {t("controls.loads")}
-      </label>
-      <label className="flex cursor-pointer items-center gap-1 text-stone-600 dark:text-stone-300">
-        <input
-          type="checkbox"
-          checked={opts.showValues}
-          onChange={() => toggle("showValues")}
-        />
-        {t("controls.values")}
-      </label>
-      <label className="flex cursor-pointer items-center gap-1 text-stone-600 dark:text-stone-300">
-        <input
-          type="checkbox"
-          checked={opts.showGrid}
-          onChange={() => toggle("showGrid")}
-        />
-        {t("controls.grid")}
-      </label>
-      <label className="flex cursor-pointer items-center gap-1 text-stone-600 dark:text-stone-300">
-        <input
-          type="checkbox"
-          checked={opts.showMemberLabels}
-          onChange={() => toggle("showMemberLabels")}
-        />
-        {t("controls.member_labels")}
-      </label>
-      <label className="flex cursor-pointer items-center gap-1 text-stone-600 dark:text-stone-300">
-        <input
-          type="checkbox"
-          checked={prefs.showDimensions}
-          onChange={() => setPref("showDimensions", !prefs.showDimensions)}
-        />
-        {t("controls.dimensions")}
-      </label>
 
-      <span className="h-4 w-px bg-stone-300 dark:bg-stone-600" />
-
-      {/* Scale sliders */}
-      <SectionLabel>{t("controls.scale")}</SectionLabel>
-      <ScaleSlider
-        label={
-          <span className="font-mono font-bold" style={{ color: colors.loads }}>
-            {t("controls.loads")}
-          </span>
-        }
-        value={opts.scaleLoads}
-        min={0.1}
-        max={5}
-        step={0.05}
-        accentColor={colors.loads}
-        onChange={(v) => set("scaleLoads", v)}
-      />
-      {(["N", "Q", "M"] as const).map((d) => {
-        const key = `scale${d}` as keyof ViewOptions;
-        const color = d === "N" ? colors.tension : d === "Q" ? colors.shear : colors.moment;
-        return (
-          <ScaleSlider
-            key={d}
-            label={
-              <span className="w-4 font-mono font-bold" style={{ color }}>
-                {d}
-              </span>
-            }
-            value={opts[key] as number}
-            min={0.1}
-            max={3}
-            step={0.05}
-            accentColor={color}
-            onChange={(v) => set(key, v)}
+      <Popover label={t("tb.view")} testId="view-menu">
+        {(
+          [
+            ["showReactions", "controls.reactions"],
+            ["showLoads", "controls.loads"],
+            ["showValues", "controls.values"],
+            ["showGrid", "controls.grid"],
+            ["showMemberLabels", "controls.member_labels"],
+          ] as const
+        ).map(([k, label]) => (
+          <label key={k} className="flex cursor-pointer items-center gap-2 text-stone-700 dark:text-stone-200">
+            <input type="checkbox" checked={opts[k]} onChange={() => toggle(k)} />
+            {t(label)}
+          </label>
+        ))}
+        <label className="flex cursor-pointer items-center gap-2 text-stone-700 dark:text-stone-200">
+          <input
+            type="checkbox"
+            checked={prefs.showDimensions}
+            onChange={() => setPref("showDimensions", !prefs.showDimensions)}
           />
-        );
-      })}
+          {t("controls.dimensions")}
+        </label>
+      </Popover>
+
+      <Popover label={t("tb.scale")} testId="scale-menu">
+        <ScaleSlider
+          label={
+            <span className="w-12 font-mono font-bold" style={{ color: colors.loads }}>
+              {t("controls.loads")}
+            </span>
+          }
+          value={opts.scaleLoads}
+          min={0.1}
+          max={5}
+          step={0.05}
+          accentColor={colors.loads}
+          onChange={(v) => set("scaleLoads", v)}
+        />
+        {(["N", "Q", "M"] as const).map((d) => {
+          const key = `scale${d}` as keyof ViewOptions;
+          const color = d === "N" ? colors.tension : d === "Q" ? colors.shear : colors.moment;
+          return (
+            <ScaleSlider
+              key={d}
+              label={
+                <span className="w-12 font-mono font-bold" style={{ color }}>
+                  {d}
+                </span>
+              }
+              value={opts[key] as number}
+              min={0.1}
+              max={3}
+              step={0.05}
+              accentColor={color}
+              onChange={(v) => set(key, v)}
+            />
+          );
+        })}
+      </Popover>
     </div>
   );
 }
