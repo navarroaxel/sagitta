@@ -4629,13 +4629,13 @@ const ES: Record<TranslationKey, string> = {
   "home.r.guides":
     "Guías de estudio paso a paso, una por cada tema de la materia.",
   "home.r.exams":
-    "Exámenes y quizzes de práctica, con corrección inmediata y el porqué de cada respuesta.",
+    "Exámenes y quizzes de práctica, con corrección inmediata y respuestas justificadas.",
   "home.r.study":
     "Un resumen, un glosario y las preguntas de teoría de los exámenes.",
   "explore.title": "Todas las páginas",
   "explore.simulator": "Diagramas de Esfuerzos Característicos",
   "explore.guides.desc": "Guías de estudio paso a paso, una por tema de la materia.",
-  "explore.exams.desc": "Exámenes y quizzes de práctica, con corrección inmediata y el porqué de cada respuesta.",
+  "explore.exams.desc": "Exámenes y quizzes de práctica, con corrección inmediata y respuestas justificadas.",
   "explore.tools.desc": "Simuladores y tabla de perfiles.",
   "explore.study.desc": "Resumen, glosario y preguntas de teoría para el examen.",
   "def.f.cpuro":
