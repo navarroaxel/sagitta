@@ -5,7 +5,7 @@ import { Projection3D } from "@/lib/projection3d";
 import { Diagram3D } from "@/lib/results3d";
 import { udlSpan } from "@/lib/solver3d";
 import { StressResult } from "@/lib/stress3d";
-import { useColors } from "@/contexts/ColorContext";
+import { useColors, type Colors } from "@/contexts/ColorContext";
 import { ValueLabel } from "@/components/canvas/ValueLabel";
 import { courseFrame } from "@/lib/localFrame";
 import { unit2, P2 } from "./arrows3d";
@@ -24,6 +24,19 @@ const AXIS: Record<DiagramKind, { axis: "x" | "y"; side: 1 | -1 }> = {
   My: { axis: "x", side: 1 },
   S: { axis: "y", side: 1 },
 };
+
+// the colour each diagram is drawn in (also used by the toolbar's letters, so they match)
+export function diagramColor(colors: Colors, diagram: DiagramKind): string {
+  return diagram === "S"
+    ? colors.compression
+    : diagram === "N"
+      ? colors.tension
+      : diagram === "Qx" || diagram === "Qy"
+        ? colors.shear
+        : diagram === "T"
+          ? colors.loads
+          : colors.moment;
+}
 
 export function Diagram3DLayer({
   model,
@@ -45,15 +58,7 @@ export function Diagram3DLayer({
   const colors = useColors();
   const nodeById = new Map(model.nodes.map((n) => [n.id, n]));
   const isStress = diagram === "S";
-  const color = isStress
-    ? colors.compression
-    : diagram === "N"
-      ? colors.tension
-      : diagram === "Qx" || diagram === "Qy"
-        ? colors.shear
-        : diagram === "T"
-          ? colors.loads
-          : colors.moment;
+  const color = diagramColor(colors, diagram);
   const unit = isStress
     ? `${model.unit}/cm²`
     : diagram === "T" || diagram[0] === "M"

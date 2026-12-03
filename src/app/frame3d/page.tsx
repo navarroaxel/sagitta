@@ -13,6 +13,8 @@ import { ExportItems, ShareButton, UndoRedo, useUndoKeys } from "@/components/to
 import { useUndoable } from "@/lib/useUndoable";
 import { exportSVG, exportPNG } from "@/lib/exportSvg";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useColors } from "@/contexts/ColorContext";
+import { diagramColor } from "@/components/canvas3d/Diagram3DLayer";
 import { resolveFaces } from "@/lib/autoFace";
 import { computeStress } from "@/lib/stress3d";
 import SectionCut, { CutState, resolveCut } from "@/components/SectionCut";
@@ -28,6 +30,7 @@ const btn =
 
 export default function Frame3DPage() {
   const { t } = useLanguage();
+  const colors = useColors();
   const history = useUndoable<FrameModel3D>(DEFAULT);
   const { value: model, set: setModel, reset: restoreModel } = history;
   useUndoKeys(history.undo, history.redo);
@@ -158,21 +161,23 @@ export default function Frame3DPage() {
           {t("f3d.diagram_none")}
         </label>
         {DIAGRAMS_3D.map((d: Diagram3D) => (
-          <label key={d} className="flex items-center gap-1 font-mono font-bold">
+          <label key={d} className="flex items-center gap-1 font-mono font-bold" style={{ color: diagramColor(colors, d) }}>
             <input
               type="radio"
               name="diagram"
               checked={opts.diagram === d}
+              style={{ accentColor: diagramColor(colors, d) }}
               onChange={() => setOpts((o) => ({ ...o, diagram: d }))}
             />
             {d}
           </label>
         ))}
-        <label className="flex items-center gap-1 font-mono font-bold text-red-700 dark:text-red-400">
+        <label className="flex items-center gap-1 font-mono font-bold" style={{ color: diagramColor(colors, "S") }}>
           <input
             type="radio"
             name="diagram"
             checked={opts.diagram === "S"}
+            style={{ accentColor: diagramColor(colors, "S") }}
             onChange={() => setOpts((o) => ({ ...o, diagram: "S" }))}
           />
           σ

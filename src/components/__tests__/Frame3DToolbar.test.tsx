@@ -2,10 +2,31 @@ import { render as rtlRender, screen, fireEvent, within } from "@testing-library
 import type { ReactElement } from "react";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Frame3DPage from "@/app/frame3d/page";
+import { DEFAULT_COLORS } from "@/contexts/ColorContext";
 
 const render = (ui: ReactElement) => rtlRender(<LanguageProvider>{ui}</LanguageProvider>);
 
 describe("/frame3d toolbar", () => {
+  test("the diagram letters carry the colour their diagram is drawn in", () => {
+    render(<Frame3DPage />);
+    const colorOf = (letter: string) => {
+      const radio = screen.getAllByRole("radio").find((r) => r.parentElement?.textContent?.trim() === letter)!;
+      return (radio.parentElement as HTMLElement).style.color;
+    };
+    const c = DEFAULT_COLORS;
+    const css = (hex: string) => {
+      const el = document.createElement("span");
+      el.style.color = hex;
+      return el.style.color;
+    };
+    expect(colorOf("N")).toBe(css(c.tension));
+    expect(colorOf("Qx")).toBe(css(c.shear));
+    expect(colorOf("Qy")).toBe(css(c.shear));
+    expect(colorOf("T")).toBe(css(c.loads));
+    expect(colorOf("Mx")).toBe(css(c.moment));
+    expect(colorOf("σ")).toBe(css(c.compression));
+  });
+
   test("undo brings back the previous preset (same object, so the select shows it again) and redo returns", () => {
     render(<Frame3DPage />);
     const select = screen.getByRole("combobox", { name: "Examples ▾" }) as HTMLSelectElement;
