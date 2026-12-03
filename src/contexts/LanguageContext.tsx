@@ -231,7 +231,7 @@ const EN = {
   "nav.guides": "Guides",
 
   "f3d.title": "3D Internal Forces",
-  "f3d.link": "3D frames",
+  "f3d.link": "3D Internal Forces",
   "f3d.reset": "Reset",
   "f3d.peak": "Largest |σ|: bar {member} ({profile}), {pct} % of σ adm — {where}",
   "f3d.peak.node_fixed": "at the fixed support {node}",
@@ -2214,7 +2214,7 @@ const EN = {
   "home.intro":
     "A study platform for the Estabilidad course at UTN FRBA. Everything runs in your browser. It has:",
   "home.r.sim":
-    "Interactive simulators: 2D frames (N, Q, M diagrams) and 3D frames (stresses on a section).",
+    "Simulators with internal force diagrams: 2D Frames and Trusses (N, Q, M diagrams) and 3D (stresses on a section).",
   "home.r.guides":
     "Step-by-step study guides, one for each topic of the course.",
   "home.r.exams":
@@ -2222,7 +2222,7 @@ const EN = {
   "home.r.study":
     "A summary, a glossary and the theory questions of the exams.",
   "explore.title": "All pages",
-  "explore.simulator": "2D frame simulator",
+  "explore.simulator": "Internal Force Diagrams",
   "explore.guides.desc": "Step-by-step study guides, one per topic of the course.",
   "explore.exams.desc": "Practice exams and quizzes, graded instantly with the reason for each answer.",
   "explore.tools.desc": "Simulators and the profile table.",
@@ -2639,7 +2639,7 @@ const ES: Record<TranslationKey, string> = {
   "nav.guides": "Guías",
 
   "f3d.title": "Esfuerzos Característicos 3D",
-  "f3d.link": "Pórticos 3D",
+  "f3d.link": "Esfuerzos Característicos 3D",
   "f3d.reset": "Reiniciar",
   "f3d.peak": "|σ| máximo: barra {member} ({profile}), {pct} % de σ adm — {where}",
   "f3d.peak.node_fixed": "en el empotramiento {node}",
@@ -4625,7 +4625,7 @@ const ES: Record<TranslationKey, string> = {
   "home.intro":
     "Una plataforma de estudio para Estabilidad, UTN FRBA. Todo funciona en tu navegador. Tiene:",
   "home.r.sim":
-    "Simuladores interactivos: pórticos 2D (diagramas N, Q, M) y pórticos 3D (tensiones en una sección).",
+    "Simuladores con Diagramas de Esfuerzos Característicos: Pórticos y Reticulados 2D (diagramas N, Q, M) y 3D (tensiones en una sección).",
   "home.r.guides":
     "Guías de estudio paso a paso, una por cada tema de la materia.",
   "home.r.exams":
@@ -4633,7 +4633,7 @@ const ES: Record<TranslationKey, string> = {
   "home.r.study":
     "Un resumen, un glosario y las preguntas de teoría de los exámenes.",
   "explore.title": "Todas las páginas",
-  "explore.simulator": "Simulador de pórticos 2D",
+  "explore.simulator": "Diagramas de Esfuerzos Característicos",
   "explore.guides.desc": "Guías de estudio paso a paso, una por tema de la materia.",
   "explore.exams.desc": "Exámenes y quizzes de práctica, con corrección inmediata y el porqué de cada respuesta.",
   "explore.tools.desc": "Simuladores y tabla de perfiles.",
