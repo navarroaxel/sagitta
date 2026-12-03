@@ -3,7 +3,7 @@
 // a baseline PERPENDICULAR to the E.N. on which σ is plotted as two triangles (+ / −), the
 // ordinates lying along the parallels themselves. So the whole diagram is tilted with the E.N.
 // Pure, in screen px (y down). Returns null when σ is (practically) uniform.
-import { SIGMA_EPS, SectionCutData, stressAt } from "./sectionCut";
+import { CutView, DEFAULT_VIEW, SIGMA_EPS, SectionCutData, fromView, stressAt, toView } from "./sectionCut";
 
 export interface ResultantEnd {
   corner: [number, number]; // screen position of the extreme corner
@@ -27,11 +27,14 @@ export interface ResultantOptions {
   cy: number;
   s: number; // px per mm of the section drawing
   dist: number; // px from the centroid to the baseline, along the E.N. direction
+  view?: CutView; // orientation of x and y on the screen
 }
 
 export function resultantLayout(d: SectionCutData, o: ResultantOptions): ResultantLayout | null {
   const { cx, cy, s } = o;
-  const f = (X: number, Y: number) => stressAt(d, (X - cx) / (1000 * s), (cy - Y) / (1000 * s));
+  const view = o.view ?? DEFAULT_VIEW;
+  const f = (X: number, Y: number) =>
+    stressAt(d, ...fromView(view, (X - cx) / (1000 * s), (cy - Y) / (1000 * s)));
   const gX = f(cx + 1, cy) - f(cx, cy);
   const gY = f(cx, cy + 1) - f(cx, cy);
   const gn = Math.hypot(gX, gY);
@@ -53,7 +56,10 @@ export function resultantLayout(d: SectionCutData, o: ResultantOptions): Resulta
   const at = (t: number): [number, number] => [q0[0] + u[0] * t, q0[1] + u[1] * t];
   const sigmaAt = (t: number) => gn * t; // q0 lies on the E.N., where σ = 0
 
-  const px = (c: { x: number; y: number }): [number, number] => [cx + c.x * 1000 * s, cy - c.y * 1000 * s];
+  const px = (c: { x: number; y: number }): [number, number] => {
+    const [r, u] = toView(view, c.x, c.y);
+    return [cx + r * 1000 * s, cy - u * 1000 * s];
+  };
   const sorted = [...d.corners].sort((a, b) => a.sigma - b.sigma);
   const loC = sorted[0],
     hiC = sorted[sorted.length - 1];

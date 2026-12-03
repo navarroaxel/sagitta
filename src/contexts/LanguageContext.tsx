@@ -261,6 +261,14 @@ const EN = {
   "f3d.members.profile": "Profile",
   "f3d.members.profile_none": "— (material tab)",
   "f3d.members.rotate": "Rotate 90°",
+  "f3d.face": "Face",
+  "f3d.face.auto": "Auto",
+  "f3d.face.1": "Face 1",
+  "f3d.face.2": "Face 2",
+  "f3d.face.local": "(local)",
+  "f3d.face.disagree":
+    "The larger moment would go against the strong axis on the other face, but the lower |σ|max wins (large N, or the maxima of {M}_x and {M}_y at different sections).",
+  "f3d.face.noconv": "The automatic face did not settle in 3 iterations: the last solution is shown.",
   "f3d.members.rotate_title":
     "The strong axis bends the member in the x-z plane instead of the y-z plane",
   "f3d.material.sigma_adm": "σ adm ({u}/cm²)",
@@ -288,7 +296,11 @@ const EN = {
   "f3d.cut.no_profile":
     "Assign an IPN/IPB profile to a member (members tab) to see its section cut.",
   "f3d.cut.view_note":
-    "Section seen with z into the page: x to the right, y up. The 'Z' diagrams are σ from N, Mx and My; the corner values are their sum. Fillets are not drawn.",
+    "Section seen from outside the face of the part that is kept (z towards the viewer; the axes are drawn on the figure). The 'Z' diagrams are σ from N, Mx and My; the corner values are their sum. Fillets are not drawn.",
+  "f3d.cut.view": "Axes of the cut",
+  "f3d.cut.view_auto": "Auto (by face)",
+  "f3d.cut.view_yx": "y right, x up (as in #9)",
+  "f3d.cut.view_xy": "x left, y up (as in #11)",
   "f3d.cut.neutral": "neutral axis",
   "f3d.cut.reaction": "Reaction at",
   "f3d.cut.point_load": "Load",
@@ -2652,6 +2664,14 @@ const ES: Record<TranslationKey, string> = {
   "f3d.members.profile": "Perfil",
   "f3d.members.profile_none": "— (pestaña material)",
   "f3d.members.rotate": "Girar 90°",
+  "f3d.face": "Cara",
+  "f3d.face.auto": "Auto",
+  "f3d.face.1": "Cara 1",
+  "f3d.face.2": "Cara 2",
+  "f3d.face.local": "(locales)",
+  "f3d.face.disagree":
+    "En la otra cara el momento mayor iría contra el eje fuerte, pero gana la de menor |σ|máx (N grande, o los máximos de {M}_x y {M}_y en secciones distintas).",
+  "f3d.face.noconv": "La cara automática no se estabilizó en 3 iteraciones: se muestra la última solución.",
   "f3d.members.rotate_title":
     "El eje fuerte flexa la barra en el plano x-z en vez del plano y-z",
   "f3d.material.sigma_adm": "σ adm ({u}/cm²)",
@@ -2679,7 +2699,11 @@ const ES: Record<TranslationKey, string> = {
   "f3d.cut.no_profile":
     "Asigná un perfil IPN/IPB a una barra (pestaña barras) para ver su corte de sección.",
   "f3d.cut.view_note":
-    "Sección vista con z entrando al plano: x a la derecha, y arriba. Los diagramas en 'Z' son σ por N, Mx y My; los valores en las esquinas son su suma. No se dibujan los radios de acuerdo.",
+    "Sección vista desde afuera de la cara del trozo que se conserva (z hacia el observador; los ejes están dibujados en la figura). Los diagramas en 'Z' son σ por N, Mx y My; los valores en las esquinas son su suma. No se dibujan los radios de acuerdo.",
+  "f3d.cut.view": "Ejes del corte",
+  "f3d.cut.view_auto": "Auto (según la cara)",
+  "f3d.cut.view_yx": "y derecha, x arriba (como el #9)",
+  "f3d.cut.view_xy": "x izquierda, y arriba (como el #11)",
   "f3d.cut.neutral": "eje neutro",
   "f3d.cut.reaction": "Reacción en",
   "f3d.cut.point_load": "Carga",

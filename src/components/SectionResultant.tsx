@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { SIGMA_EPS, SectionCutData, sectionOutline } from "@/lib/sectionCut";
+import { CutView, DEFAULT_VIEW, SIGMA_EPS, SectionCutData, sectionOutline, toView } from "@/lib/sectionCut";
 import { resultantLayout } from "@/lib/resultantDiagram";
 import FullscreenFigure from "./FullscreenFigure";
 import SignMark from "./SignMark";
@@ -17,7 +17,15 @@ const K_MAX = 60; // px of the largest ordinate
 const EXT = 30; // px the parallels stick out past the extreme corners
 const P = (a: [number, number]) => `${a[0]},${a[1]}`;
 
-export default function SectionResultant({ data, controls }: { data: SectionCutData; controls?: React.ReactNode }) {
+export default function SectionResultant({
+  data,
+  controls,
+  view = DEFAULT_VIEW,
+}: {
+  data: SectionCutData;
+  controls?: React.ReactNode;
+  view?: CutView;
+}) {
   const { t } = useLanguage();
   const colors = useColors();
   const pos = colors.tension,
@@ -25,17 +33,22 @@ export default function SectionResultant({ data, controls }: { data: SectionCutD
   const col = (v: number) => (v >= 0 ? pos : neg);
 
   const p = data.profile;
-  const wMm = data.rotated ? p.h : p.bf,
-    hMm = data.rotated ? p.bf : p.h;
+  const extX = data.rotated ? p.h : p.bf,
+    extY = data.rotated ? p.bf : p.h;
+  const wMm = view === "yx" ? extY : extX,
+    hMm = view === "yx" ? extX : extY;
   const s = 170 / Math.max(wMm, hMm);
   const hw = (wMm / 2) * s,
     hh = (hMm / 2) * s;
   const outline = sectionOutline(p, data.rotated)
-    .map(([x, y]) => `${CX + x * s},${CY - y * s}`)
+    .map(([x, y]) => {
+      const [rr, uu] = toView(view, x, y);
+      return `${CX + rr * s},${CY - uu * s}`;
+    })
     .join(" ");
 
   // the baseline sits clear of the section: the negative ordinates run back along their parallel
-  const l = resultantLayout(data, { cx: CX, cy: CY, s, dist: Math.hypot(hw, hh) + K_MAX + 40 });
+  const l = resultantLayout(data, { cx: CX, cy: CY, s, dist: Math.hypot(hw, hh) + K_MAX + 40, view });
   // everything that gets drawn, to frame the figure around it
   const pts: [number, number][] = [
     [CX - hw, CY - hh - 20],
@@ -231,10 +244,10 @@ export default function SectionResultant({ data, controls }: { data: SectionCutD
         <line x1={CX - hw - 10} y1={CY} x2={CX + hw + 10} y2={CY} stroke="#a8a29e" strokeDasharray="4 3" />
         <line x1={CX} y1={CY - hh - 10} x2={CX} y2={CY + hh + 10} stroke="#a8a29e" strokeDasharray="4 3" />
         <text x={CX + hw + 14} y={CY - 5} fontSize={11} fill={colors.dimensions}>
-          x
+          {view === "yx" ? "y" : "−x"}
         </text>
         <text x={CX + 5} y={CY - hh - 14} fontSize={11} fill={colors.dimensions}>
-          y
+          {view === "yx" ? "x" : "y"}
         </text>
         {body}
       </svg>
