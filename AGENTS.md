@@ -17,7 +17,7 @@ A Next.js 16 + React 19 client-side app that renders structural internal force d
 ```bash
 npm install     # required: installs jsdom + testing-library for the component tests
 npm run dev     # dev server on localhost:3000
-npm test        # full Vitest suite (1156 checks, 2 projects — must stay green)
+npm test        # full Vitest suite (1159 checks, 2 projects — must stay green)
 npm run build   # production build (must stay clean)
 npm run lint    # ESLint
 npx tsc --noEmit  # TypeScript check
@@ -66,6 +66,7 @@ Detail for each area (rules, conventions, test pins) lives in `docs/` — **read
 - **3D simulator (`/frame3d`):** `solver3d.ts`, `sampling3d.ts`, `solve3d.ts`, `localFrame.ts`, `stress3d.ts`, `autoFace.ts`, `sectionCut.ts`, `presets3d.ts`, `share3d.ts`, `components/{Frame3DCanvas,Model3DEditor,Results3DPanel,SectionCut*}.tsx` → `docs/key-files.md`; the section-cut axes rule is in `docs/section-cut.md`.
 - **Guides and quizzes** (`/learn`, `/axil`, `/flexion`, `/torsion`, `/flecha`, `/pandeo`, `/superficies-planas`, `/estado-de-tension`, `/definiciones`, `/resumen`, quizzes…): static bilingual pages, keys per page prefix (`axl.*`, `flx.*`, …); the page list is `src/lib/navGroups.ts` (a new page goes in its group). Per-page notes → `docs/key-files.md`.
 - **Toolbars (both simulators):** `src/components/toolbar/{Popover,ToolbarButtons}.tsx` (View / Scale / Export menus whose panels stay mounted but `hidden`, undo/redo buttons + Ctrl+Z / Ctrl+Shift+Z, share button), `src/lib/useUndoable.ts` + `editKey.ts` (the model's history: `set(v, key)` coalesces a drag or a typing burst into one step, `reset` is for loading a link / saved work and keeps no history; values keep their identity, which the 3D preset select relies on), `src/lib/exportSvg.ts`.
+- **Casio programs page (`/calculadora-casio`, not in the menu yet):** `src/app/calculadora-casio/{page,layout}.tsx`, keys `cas.*`, photos in `public/casio/` (from the `casio-structural-programs` repo's `docs/img/`).
 - **i18n / theme / prefs:** `src/contexts/{LanguageContext,PrefsContext}.tsx`, `ThemeToggle.tsx`.
 - **Tests:** `vitest.config.mts`, two projects (lib = node, components = jsdom) → `docs/testing.md`.
 
