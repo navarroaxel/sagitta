@@ -93,6 +93,11 @@ export default function CasioProgramsPage() {
 
       <Section kicker="cas.s5.kicker" title="cas.s5.title">
         <Para k="cas.s5.p1" />
+        <p className="mb-4">
+          <Link href="/perfiles" className="font-medium text-teal-700 hover:underline dark:text-teal-300">
+            {t("cas.s5.link")}
+          </Link>
+        </p>
         <Photo src="perfiles" caption="cas.s5.f1" />
       </Section>
 
