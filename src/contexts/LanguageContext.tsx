@@ -648,18 +648,18 @@ const EN = {
   "quiz.more.materials": "2nd partial practice — Strength of Materials",
   "mq.title": "Strength of materials — multiple choice (39 Q)",
   "mq.intro":
-    "39 multiple-choice questions on the guides: axial load, bending, shear, state of stress, material properties, plane areas, deflection and buckling — graded instantly, with the reason for each answer.",
+    "39 multiple-choice questions on the guides: axial load, bending, shear, state of stress, material properties, plane areas, deflection and buckling — graded instantly, with justified answers.",
   "quiz.more.pt": "Estabilidad — 2nd partial (Nov 24, 2026)",
   "pt.title": "2nd partial (Nov 24, 2026) — multiple choice (25 Q)",
   "pt.intro":
-    "The 25 questions of the course's multiple-choice theory form, in Spanish as written, with immediate grading and the reason for each answer. The answer key is ours (the form has none): check it against your notes.",
+    "The 25 questions of the course's multiple-choice theory form, in Spanish as written, with immediate grading and justified answers. The answer key is ours (the form has none): check it against your notes.",
   "pt.marked": "answered",
   "pt.correct": "correct",
   "pt.reset": "Reset",
   "quiz.more.sim": "2nd partial mock — multiple choice",
   "sim.title": "2nd partial mock — multiple choice (25 Q)",
   "sim.intro":
-    "25 new questions built like the professor's form (same order of topics, 4 options, theory only: definitions, formulas and concepts), in Spanish, with immediate grading and the reason for each answer. Written by us from the guides, so it is a practice, not the real exam.",
+    "25 new questions built like the professor's form (same order of topics, 4 options, theory only: definitions, formulas and concepts), in Spanish, with immediate grading and justified answers. Written by us from the guides, so it is a practice, not the real exam.",
   "claudeQuiz.filter.all": "All",
   "claudeQuiz.filter.unanswered": "Unanswered only",
   "claudeQuiz.empty": "No questions match this filter.",
@@ -2218,13 +2218,13 @@ const EN = {
   "home.r.guides":
     "Step-by-step study guides, one for each topic of the course.",
   "home.r.exams":
-    "Practice exams and quizzes, graded instantly with the reason for each answer.",
+    "Practice exams and quizzes, graded instantly with justified answers.",
   "home.r.study":
     "A summary, a glossary and the theory questions of the exams.",
   "explore.title": "All pages",
   "explore.simulator": "Internal Force Diagrams",
   "explore.guides.desc": "Step-by-step study guides, one per topic of the course.",
-  "explore.exams.desc": "Practice exams and quizzes, graded instantly with the reason for each answer.",
+  "explore.exams.desc": "Practice exams and quizzes, graded instantly with justified answers.",
   "explore.tools.desc": "Simulators and the profile table.",
   "explore.study.desc": "Summary, glossary and theory questions for the exam.",
   "def.f.cpuro":
@@ -2364,7 +2364,7 @@ const EN = {
   "qt.title":
     "Theory questions",
   "qt.lead":
-    "Questions of the model exams, answered with the reason behind the answer. One at a time, as they come up.",
+    "Questions of the model exams, with justified answers. One at a time, as they come up.",
   "qt.footer":
     "The question is the professor’s; the explanation, the figure and the example are ours (the example is recomputed, it is not in the notes).",
   "qt.stmt.kicker":
@@ -3058,18 +3058,18 @@ const ES: Record<TranslationKey, string> = {
   "quiz.more.materials": "Práctica 2.º parcial — Resistencia de Materiales",
   "mq.title": "Resistencia de materiales — múltiple choice (39 preguntas)",
   "mq.intro":
-    "39 preguntas de opción múltiple sobre las guías: axil, flexión, corte, estado de tensión, propiedades de los materiales, superficies planas, flecha y pandeo, con corrección inmediata y el porqué de cada respuesta.",
+    "39 preguntas de opción múltiple sobre las guías: axil, flexión, corte, estado de tensión, propiedades de los materiales, superficies planas, flecha y pandeo, con corrección inmediata y respuestas justificadas.",
   "quiz.more.pt": "Estabilidad — 2.º parcial (24/11/2026)",
   "pt.title": "2.º parcial (24/11/2026) — múltiple choice (25 preguntas)",
   "pt.intro":
-    "Las 25 preguntas del formulario teórico de la materia, tal como están escritas, con corrección inmediata y el porqué de cada respuesta. La clave es nuestra (el formulario no tiene): contrastala con tus apuntes.",
+    "Las 25 preguntas del formulario teórico de la materia, tal como están escritas, con corrección inmediata y respuestas justificadas. La clave es nuestra (el formulario no tiene): contrastala con tus apuntes.",
   "pt.marked": "respondidas",
   "pt.correct": "correctas",
   "pt.reset": "Reiniciar",
   "quiz.more.sim": "Simulacro 2.º parcial — múltiple choice",
   "sim.title": "Simulacro 2.º parcial — múltiple choice (25 preguntas)",
   "sim.intro":
-    "25 preguntas nuevas armadas como el form del profe (mismo orden de temas, 4 opciones, solo teoría: definiciones, fórmulas y conceptos), con corrección inmediata y el porqué de cada respuesta. Las escribimos nosotros a partir de las guías: es una práctica, no el examen real.",
+    "25 preguntas nuevas armadas como el form del profe (mismo orden de temas, 4 opciones, solo teoría: definiciones, fórmulas y conceptos), con corrección inmediata y respuestas justificadas. Las escribimos nosotros a partir de las guías: es una práctica, no el examen real.",
   "claudeQuiz.filter.all": "Todos",
   "claudeQuiz.filter.unanswered": "Solo sin responder",
   "claudeQuiz.empty": "Ningún resultado coincide con este filtro.",
@@ -4775,7 +4775,7 @@ const ES: Record<TranslationKey, string> = {
   "qt.title":
     "Preguntas de teoría",
   "qt.lead":
-    "Preguntas de los modelos de parcial, respondidas con el porqué de la respuesta. Una por vez, a medida que aparecen.",
+    "Preguntas de los modelos de parcial, con respuestas justificadas. Una por vez, a medida que aparecen.",
   "qt.footer":
     "La pregunta es del profesor; la explicación, la figura y el ejemplo son nuestros (el ejemplo está recalculado, no figura en los apuntes).",
   "qt.stmt.kicker":
