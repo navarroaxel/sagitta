@@ -1871,7 +1871,7 @@ const EN = {
   "cas.p.TRACCION":
     "A truss bar in tension: the area it needs and the lightest IPB.",
   "cas.p.PANDEO":
-    "A truss bar in compression: Euler's {I}_min, the lightest IPB and a warning when σ exceeds σ adm.",
+    "A truss bar in compression: Euler's {I}_min, the lightest IPB and a warning when σ exceeds σ_adm.",
   "cas.p.RETIC":
     "Bar forces of a statically determinate truss, drawn on the graph screen while you load it.",
   "cas.p.PERFILES":
@@ -1893,11 +1893,11 @@ const EN = {
   "cas.s3.title":
     "The section cut on the calculator",
   "cas.s3.p1":
-    "Type {N} (kg, positive in tension), {M}_x and {M}_y (kg·m) and σ adm (0 means 1400). It tries the IPB 100 to 600 from the lightest and stops at the first whose largest |σ| passes. Then a menu shows the data, the face, the two stress diagrams and the resultant cut.",
+    "Type {N} (kg, positive in tension), {M}_x and {M}_y (kg·m) and σ_adm (0 means 1400). It tries the IPB 100 to 600 from the lightest and stops at the first whose largest |σ| passes. Then a menu shows the data, the face, the two stress diagrams and the resultant cut.",
   "cas.s3.p2":
     "It draws as the Estabilidad course (UTN FRBA) does. On face 1 the x axis points left and y up; on face 2, y points right and x up. The face is chosen by the larger moment: |{M}_x| ≥ |{M}_y| gives face 1. The neutral axis roots are given on the section's own x and y. The same rule is in the guide of the section cut.",
   "cas.s3.ex":
-    "The photos are example #11 of the 3D simulator (a 5 m column fixed at its base, q = 3 kN/m along +X and P = 2 kN along +Y) in kg, taking 1 kN as 100 kg: {N} = 0, {M}_x = −3750 and {M}_y = 1000 kg·m, σ adm = 1400 kg/cm². The program picks the IPB 200 on face 1, with σ_max = 1157.89 kg/cm².",
+    "The photos are example #11 of the 3D simulator (a 5 m column fixed at its base, q = 3 kN/m along +X and P = 2 kN along +Y) in kg, taking 1 kN as 100 kg: {N} = 0, {M}_x = −3750 and {M}_y = 1000 kg·m, σ_adm = 1400 kg/cm². The program picks the IPB 200 on face 1, with σ_max = 1157.89 kg/cm².",
   "cas.s3.exlink":
     "Open example #11",
   "cas.s3.guide":
@@ -1913,9 +1913,9 @@ const EN = {
   "cas.sx.title":
     "Eccentric Load",
   "cas.sx.p1":
-    "Choose IPN or IPB, then the profile with the arrow keys (it starts at the 300) and its face. It asks for the load {P} (positive in tension), the eccentricities {e}_x (⟂ web) and {e}_y (∥ web) in cm, and σ adm, in kN or in kg (0 takes 14 kN/cm² or 1600 kg/cm²). It shows what the load reduces to at the centroid ({N} = {P}, {M}_x = {P}·{e}_y, {M}_y = {P}·{e}_x), σ at the four corners, the neutral axis and the largest {P} the profile admits, and draws it.",
+    "Choose IPN or IPB, then the profile with the arrow keys (it starts at the 300) and its face. It asks for the load {P} (positive in tension), the eccentricities {e}_x (⟂ web) and {e}_y (∥ web) in cm, and σ_adm, in kN or in kg (0 takes 14 kN/cm² or 1600 kg/cm²). It shows what the load reduces to at the centroid ({N} = {P}, {M}_x = {P}·{e}_y, {M}_y = {P}·{e}_x), σ at the four corners, the neutral axis and the largest {P} the profile admits, and draws it.",
   "cas.sx.p2":
-    "The example of this site's page is the default one: an IPN 300 with its strong axis along x, {P} = 76 kN in tension, {e}_x = 10 cm, {e}_y = 20 cm and σ adm = 14 kN/cm². It gives {N} = 76 kN, {M}_x = 15.2 kN·m and {M}_y = 7.6 kN·m; σ_max = 13.96 kN/cm² at the corner (x = +6.25, y = +15 cm), 99.7 % of σ adm, and {P}_max = 76.22 kN.",
+    "The example of this site's page is the default one: an IPN 300 with its strong axis along x, {P} = 76 kN in tension, {e}_x = 10 cm, {e}_y = 20 cm and σ_adm = 14 kN/cm². It gives {N} = 76 kN, {M}_x = 15.2 kN·m and {M}_y = 7.6 kN·m; σ_max = 13.96 kN/cm² at the corner (x = +6.25, y = +15 cm), 99.7 % of σ_adm, and {P}_max = 76.22 kN.",
   "cas.s4.kicker":
     "RETIC",
   "cas.s4.title":
@@ -4385,7 +4385,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.p.TRACCION":
     "Una barra de reticulado a tracción: el área que necesita y el IPB más liviano.",
   "cas.p.PANDEO":
-    "Una barra de reticulado a compresión: {I}_min de Euler, el IPB más liviano y un aviso si σ supera σ adm.",
+    "Una barra de reticulado a compresión: {I}_min de Euler, el IPB más liviano y un aviso si σ supera σ_adm.",
   "cas.p.RETIC":
     "Esfuerzos en las barras de un reticulado isostático, dibujado en la pantalla gráfica mientras lo cargás.",
   "cas.p.PERFILES":
@@ -4407,11 +4407,11 @@ const ES: Record<TranslationKey, string> = {
   "cas.s3.title":
     "El corte de sección en la calculadora",
   "cas.s3.p1":
-    "Se ingresan {N} (kg, positivo en tracción), {M}_x y {M}_y (kg·m) y σ adm (0 significa 1400). Prueba los IPB 100 a 600 desde el más liviano y se queda con el primero cuyo |σ| máximo pasa. Después un menú muestra los datos, la cara, los dos diagramas de tensiones y el corte resultante.",
+    "Se ingresan {N} (kg, positivo en tracción), {M}_x y {M}_y (kg·m) y σ_adm (0 significa 1400). Prueba los IPB 100 a 600 desde el más liviano y se queda con el primero cuyo |σ| máximo pasa. Después un menú muestra los datos, la cara, los dos diagramas de tensiones y el corte resultante.",
   "cas.s3.p2":
     "Dibuja según la cátedra de Estabilidad de UTN FRBA. En la cara 1 el eje x apunta a la izquierda y el y hacia arriba; en la cara 2, y apunta a la derecha y x hacia arriba. La cara la decide el momento mayor: |{M}_x| ≥ |{M}_y| da la cara 1. Las raíces del eje neutro se dan en los x e y propios de la sección. La misma regla está en la guía del corte de sección.",
   "cas.s3.ex":
-    "Las fotos son el ejemplo #11 del simulador 3D (una columna de 5 m empotrada en la base, q = 3 kN/m según +X y P = 2 kN según +Y) en kg, tomando 1 kN como 100 kg: {N} = 0, {M}_x = −3750 y {M}_y = 1000 kg·m, σ adm = 1400 kg/cm². El programa elige el IPB 200 en la cara 1, con σ_máx = 1157.89 kg/cm².",
+    "Las fotos son el ejemplo #11 del simulador 3D (una columna de 5 m empotrada en la base, q = 3 kN/m según +X y P = 2 kN según +Y) en kg, tomando 1 kN como 100 kg: {N} = 0, {M}_x = −3750 y {M}_y = 1000 kg·m, σ_adm = 1400 kg/cm². El programa elige el IPB 200 en la cara 1, con σ_máx = 1157.89 kg/cm².",
   "cas.s3.exlink":
     "Abrir el ejemplo #11",
   "cas.s3.guide":
@@ -4427,9 +4427,9 @@ const ES: Record<TranslationKey, string> = {
   "cas.sx.title":
     "Carga Excéntrica",
   "cas.sx.p1":
-    "Se elige IPN o IPB, después el perfil con las flechas (arranca en el 300) y su cara. Pide la carga {P} (positiva en tracción), las excentricidades {e}_x (⟂ alma) y {e}_y (∥ alma) en cm, y σ adm, en kN o en kg (0 toma 14 kN/cm² o 1600 kg/cm²). Muestra a qué se reduce la carga en el baricentro ({N} = {P}, {M}_x = {P}·{e}_y, {M}_y = {P}·{e}_x), σ en las cuatro esquinas, el eje neutro y la {P} máxima que admite el perfil, y lo dibuja.",
+    "Se elige IPN o IPB, después el perfil con las flechas (arranca en el 300) y su cara. Pide la carga {P} (positiva en tracción), las excentricidades {e}_x (⟂ alma) y {e}_y (∥ alma) en cm, y σ_adm, en kN o en kg (0 toma 14 kN/cm² o 1600 kg/cm²). Muestra a qué se reduce la carga en el baricentro ({N} = {P}, {M}_x = {P}·{e}_y, {M}_y = {P}·{e}_x), σ en las cuatro esquinas, el eje neutro y la {P} máxima que admite el perfil, y lo dibuja.",
   "cas.sx.p2":
-    "El ejemplo de la página de este sitio es el que viene por defecto: un IPN 300 con el eje fuerte según x, {P} = 76 kN de tracción, {e}_x = 10 cm, {e}_y = 20 cm y σ adm = 14 kN/cm². Da {N} = 76 kN, {M}_x = 15.2 kN·m y {M}_y = 7.6 kN·m; σ_máx = 13.96 kN/cm² en la esquina (x = +6.25, y = +15 cm), el 99.7 % de σ adm, y {P}_máx = 76.22 kN.",
+    "El ejemplo de la página de este sitio es el que viene por defecto: un IPN 300 con el eje fuerte según x, {P} = 76 kN de tracción, {e}_x = 10 cm, {e}_y = 20 cm y σ_adm = 14 kN/cm². Da {N} = 76 kN, {M}_x = 15.2 kN·m y {M}_y = 7.6 kN·m; σ_máx = 13.96 kN/cm² en la esquina (x = +6.25, y = +15 cm), el 99.7 % de σ_adm, y {P}_máx = 76.22 kN.",
   "cas.s4.kicker":
     "RETIC",
   "cas.s4.title":
