@@ -1904,6 +1904,14 @@ const EN = {
     "σ({M}_x) beside the section: compression hatched, tension only outlined, the values at the ends.",
   "cas.s3.f3":
     "The resultant cut: the neutral axis, the two parallels through the extreme corners and the ordinates, as in step 8 of the guide.",
+  "cas.sx.kicker":
+    "EXCENTR",
+  "cas.sx.title":
+    "Eccentric Load",
+  "cas.sx.p1":
+    "Choose IPN or IPB, then the profile with the arrow keys (it starts at the 300) and its face. It asks for the load {P} (positive in tension), the eccentricities {e}_x (⟂ web) and {e}_y (∥ web) in cm, and σ adm, in kN or in kg (0 takes 14 kN/cm² or 1600 kg/cm²). It shows what the load reduces to at the centroid ({N} = {P}, {M}_x = {P}·{e}_y, {M}_y = {P}·{e}_x), σ at the four corners, the neutral axis and the largest {P} the profile admits, and draws it.",
+  "cas.sx.p2":
+    "The example of this site's page is the default one: an IPN 300 with its strong axis along x, {P} = 76 kN in tension, {e}_x = 10 cm, {e}_y = 20 cm and σ adm = 14 kN/cm². It gives {N} = 76 kN, {M}_x = 15.2 kN·m and {M}_y = 7.6 kN·m; σ_max = 13.96 kN/cm² at the corner (x = +6.25, y = +15 cm), 99.7 % of σ adm, and {P}_max = 76.22 kN.",
   "cas.s4.kicker":
     "RETIC",
   "cas.s4.title":
@@ -4404,6 +4412,14 @@ const ES: Record<TranslationKey, string> = {
     "σ({M}_x) al costado de la sección: la compresión rayada, la tracción solo contorneada, los valores en los extremos.",
   "cas.s3.f3":
     "El corte resultante: el eje neutro, las dos paralelas por las esquinas extremas y las ordenadas, como en el paso 8 de la guía.",
+  "cas.sx.kicker":
+    "EXCENTR",
+  "cas.sx.title":
+    "Carga Excéntrica",
+  "cas.sx.p1":
+    "Se elige IPN o IPB, después el perfil con las flechas (arranca en el 300) y su cara. Pide la carga {P} (positiva en tracción), las excentricidades {e}_x (⟂ alma) y {e}_y (∥ alma) en cm, y σ adm, en kN o en kg (0 toma 14 kN/cm² o 1600 kg/cm²). Muestra a qué se reduce la carga en el baricentro ({N} = {P}, {M}_x = {P}·{e}_y, {M}_y = {P}·{e}_x), σ en las cuatro esquinas, el eje neutro y la {P} máxima que admite el perfil, y lo dibuja.",
+  "cas.sx.p2":
+    "El ejemplo de la página de este sitio es el que viene por defecto: un IPN 300 con el eje fuerte según x, {P} = 76 kN de tracción, {e}_x = 10 cm, {e}_y = 20 cm y σ adm = 14 kN/cm². Da {N} = 76 kN, {M}_x = 15.2 kN·m y {M}_y = 7.6 kN·m; σ_máx = 13.96 kN/cm² en la esquina (x = +6.25, y = +15 cm), el 99.7 % de σ adm, y {P}_máx = 76.22 kN.",
   "cas.s4.kicker":
     "RETIC",
   "cas.s4.title":

@@ -85,6 +85,16 @@ export default function CasioProgramsPage() {
         <Photo src="seccion-resultante" caption="cas.s3.f3" />
       </Section>
 
+      <Section kicker="cas.sx.kicker" title="cas.sx.title">
+        <Para k="cas.sx.p1" />
+        <Para k="cas.sx.p2" />
+        <p className="mb-4">
+          <Link href="/flexion-compuesta" className="font-medium text-teal-700 hover:underline dark:text-teal-300">
+            {t("ecc.link")}
+          </Link>
+        </p>
+      </Section>
+
       <Section kicker="cas.s4.kicker" title="cas.s4.title">
         <Para k="cas.s4.p1" />
         <Photo src="retic-estructura" caption="cas.s4.f1" />
