@@ -4421,7 +4421,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s5.p1":
     "Se recorre la serie IPN o IPB, o se pide el perfil más liviano que alcanza una A, S o I requerida.",
   "cas.s5.link":
-    "La tabla y buscador de perfiles de este sitio",
+    "La tabla y buscador de perfiles web",
   "cas.s5.f1":
     "Un IPB 200: área, peso, Sx, Sy, Ix e Iy.",
   "cas.s6.kicker":
