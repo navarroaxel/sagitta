@@ -21,6 +21,16 @@ describe("NavMenu", () => {
 });
 
 describe("/", () => {
+  test("has the GitHub link (the simulators' headers do not: the room is for the toolbar)", () => {
+    render(
+      <LanguageProvider>
+        <HomePage />
+      </LanguageProvider>,
+    );
+    const gh = screen.getByRole("link", { name: /GitHub/ });
+    expect(gh.getAttribute("href")).toBe("https://github.com/navarroaxel/sagitta");
+  });
+
   test("lists every page under Tools, Exams, Guides and Study", () => {
     render(
       <LanguageProvider>

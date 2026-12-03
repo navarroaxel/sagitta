@@ -6,7 +6,6 @@ import FullscreenFigure from "@/components/FullscreenFigure";
 import Model3DEditor from "@/components/Model3DEditor";
 import NavMenu from "@/components/NavMenu";
 import { Footer } from "@/components/Footer";
-import { GitHubLink } from "@/components/GitHubLink";
 import { SettingsPanel } from "@/components/SettingsPanel";
 import Popover from "@/components/toolbar/Popover";
 import { ExportItems, ShareButton, UndoRedo, useUndoKeys } from "@/components/toolbar/ToolbarButtons";
@@ -146,7 +145,6 @@ export default function Frame3DPage() {
           <ExportItems onSVG={handleExportSVG} onPNG={handleExportPNG} />
         </Popover>
         <ShareButton onClick={handleShare} copied={shareCopied} testId="share-3d" />
-        <GitHubLink />
         <SettingsPanel />
       </header>
 
