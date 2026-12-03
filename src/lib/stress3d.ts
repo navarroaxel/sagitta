@@ -7,6 +7,7 @@
 import { FrameModel3D, Member3D, Material3D } from "./types3d";
 import { SolveOutput3D } from "./solve3d";
 import { getProfile } from "./profiles";
+import type { Station3D } from "./sampling3d";
 
 export interface Section {
   A: number; // m²
@@ -48,31 +49,35 @@ const CORNERS: [number, number][] = [
   [-1, -1],
 ];
 
-export function computeStress(model: FrameModel3D, solved: SolveOutput3D): StressResult {
-  return model.members.map((m, e) => {
-    const sec = memberSection(model.material, m);
-    if (sec.halfX === undefined || sec.halfY === undefined) return null;
-    let best = { sigma: 0, z: 0, cx: 0, cy: 0 };
-    const sigma = solved.stations[e].map((st) => {
-      let gov = 0,
-        gx = 0,
-        gy = 0;
-      for (const [sx, sy] of CORNERS) {
-        const x = sx * sec.halfX!,
-          y = sy * sec.halfY!;
-        const s = (st.N / sec.A + (st.Mx * y) / sec.Ix + (st.My * x) / sec.Iy) / 1e4; // kN/cm²
-        if (Math.abs(s) > Math.abs(gov) + 1e-12) {
-          gov = s;
-          gx = x;
-          gy = y;
-        }
+// The stress check of ONE member from its stations (the body of computeStress, so a caller that
+// only needs one member — autoFace tries both faces — does not compute all of them).
+export function memberStress(model: FrameModel3D, m: Member3D, stations: Station3D[]): MemberStress | null {
+  const sec = memberSection(model.material, m);
+  if (sec.halfX === undefined || sec.halfY === undefined) return null;
+  let best = { sigma: 0, z: 0, cx: 0, cy: 0 };
+  const sigma = stations.map((st) => {
+    let gov = 0,
+      gx = 0,
+      gy = 0;
+    for (const [sx, sy] of CORNERS) {
+      const x = sx * sec.halfX!,
+        y = sy * sec.halfY!;
+      const s = (st.N / sec.A + (st.Mx * y) / sec.Ix + (st.My * x) / sec.Iy) / 1e4; // kN/cm²
+      if (Math.abs(s) > Math.abs(gov) + 1e-12) {
+        gov = s;
+        gx = x;
+        gy = y;
       }
-      if (Math.abs(gov) > Math.abs(best.sigma)) best = { sigma: gov, z: st.z, cx: gx, cy: gy };
-      return gov;
-    });
-    const ratio = model.sigmaAdm > 0 ? Math.abs(best.sigma) / model.sigmaAdm : Infinity;
-    return { profile: m.profile!, sigma, max: best, ratio, ok: ratio <= 1 };
+    }
+    if (Math.abs(gov) > Math.abs(best.sigma)) best = { sigma: gov, z: st.z, cx: gx, cy: gy };
+    return gov;
   });
+  const ratio = model.sigmaAdm > 0 ? Math.abs(best.sigma) / model.sigmaAdm : Infinity;
+  return { profile: m.profile!, sigma, max: best, ratio, ok: ratio <= 1 };
+}
+
+export function computeStress(model: FrameModel3D, solved: SolveOutput3D): StressResult {
+  return model.members.map((m, e) => memberStress(model, m, solved.stations[e]));
 }
 
 // green (0) -> red (1); anything above 1 is the failing red

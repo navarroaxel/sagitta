@@ -7,7 +7,7 @@
 // presentation-side: it only sets `rotated`, the solver's arithmetic is untouched.
 import { FrameModel3D } from "./types3d";
 import { SolveOutput3D, solveModel3D } from "./solve3d";
-import { computeStress } from "./stress3d";
+import { memberStress } from "./stress3d";
 
 export interface FaceChoice {
   rotated: boolean; // the chosen face (false = face 1, true = face 2)
@@ -22,10 +22,9 @@ export interface FaceChoice {
 
 const TIE = 1e-9;
 
-// |σ|max of member e if it had the given face, with the forces of `solved` as they are
+// |σ|max of member e if it had the given face, with the forces of `solved` as they are (only that member is evaluated)
 function sigmaWithFace(model: FrameModel3D, solved: SolveOutput3D, e: number, rotated: boolean): number {
-  const m = { ...model, members: model.members.map((x, i) => (i === e ? { ...x, rotated } : x)) };
-  const r = computeStress(m, solved)[e];
+  const r = memberStress(model, { ...model.members[e], rotated }, solved.stations[e]);
   return r ? Math.abs(r.max.sigma) : NaN;
 }
 
@@ -74,15 +73,19 @@ export interface ResolvedFaces {
   iterations: number;
 }
 
-const MAX_ITER = 3;
+// At most this many SOLVES (the first one included): a frame whose face keeps flipping stops here.
+export const MAX_SOLVES = 3;
+
+type Chooser = (model: FrameModel3D, solved: SolveOutput3D, e: number) => FaceChoice | null;
 
 // Solve the model choosing the face of every `auto` member. In a statically indeterminate frame the
-// stiffness (and so the forces) depends on the face, so it iterates until nothing changes, at most
-// MAX_ITER times; if it does not settle the last solution is returned with `converged: false`.
-export function resolveFaces(model: FrameModel3D): ResolvedFaces {
+// stiffness (and so the forces) depends on the face, so it re-solves until no face changes, in at most
+// MAX_SOLVES solves. If it does not settle, the returned model and solution are the last ones solved,
+// consistent with each other, with `converged: false`. `choose` is a parameter so the cap can be tested
+// with a chooser that never settles.
+export function resolveWith(model: FrameModel3D, choose: Chooser): ResolvedFaces {
   const isAuto = (i: number) => model.members[i].face === "auto" && !!model.members[i].profile;
-  const autos = model.members.map((_, i) => i).filter(isAuto);
-  if (autos.length === 0)
+  if (!model.members.some((_, i) => isAuto(i)))
     return { model, solved: solveModel3D(model), choices: model.members.map(() => null), converged: true, iterations: 1 };
 
   let work: FrameModel3D = {
@@ -90,30 +93,29 @@ export function resolveFaces(model: FrameModel3D): ResolvedFaces {
     members: model.members.map((m, i) => (isAuto(i) ? { ...m, rotated: false } : m)),
   };
   let solved = solveModel3D(work);
-  let converged = false;
   let iterations = 1;
-  for (let it = 0; solved && it < MAX_ITER; it++) {
-    let changed = false;
-    const members = work.members.map((m, i) => {
-      if (!isAuto(i)) return m;
-      const c = solved && solved.result.stable ? chooseFace(work, solved, i) : null;
-      if (c && c.rotated !== !!m.rotated) {
-        changed = true;
-        return { ...m, rotated: c.rotated };
-      }
-      return m;
-    });
+  let converged = !solved; // a malformed model: nothing to iterate on
+  while (solved && !converged) {
+    const s = solved;
+    const picks = work.members.map((m, i) => (isAuto(i) && s.result.stable ? choose(work, s, i) : null));
+    const changed = picks.some((c, i) => c !== null && c.rotated !== !!work.members[i].rotated);
     if (!changed) {
       converged = true;
-      break;
+    } else if (iterations >= MAX_SOLVES) {
+      break; // the last solve stays as it is: the model below is the one it was solved with
+    } else {
+      work = {
+        ...work,
+        members: work.members.map((m, i) => (picks[i] && isAuto(i) ? { ...m, rotated: picks[i]!.rotated } : m)),
+      };
+      solved = solveModel3D(work);
+      iterations++;
     }
-    work = { ...work, members };
-    solved = solveModel3D(work);
-    iterations++;
   }
-  if (!solved) converged = true; // malformed model: nothing to iterate on
   const choices = work.members.map((_, i) =>
-    isAuto(i) && solved && solved.result.stable ? chooseFace(work, solved, i) : null,
+    isAuto(i) && solved && solved.result.stable ? choose(work, solved, i) : null,
   );
   return { model: work, solved, choices, converged, iterations };
 }
+
+export const resolveFaces = (model: FrameModel3D): ResolvedFaces => resolveWith(model, chooseFace);

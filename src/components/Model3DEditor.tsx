@@ -215,8 +215,9 @@ export default function Model3DEditor({
                     value={m.profile ?? ""}
                     onChange={(e) => {
                       const profile = e.target.value || undefined;
-                      // a member given its first profile starts in Auto face
-                      setMember(i, m.rotated === undefined && m.face === undefined && profile ? { profile, face: "auto" } : { profile });
+                      // only a member given its FIRST profile starts in Auto face: changing the profile of one that
+                      // already has it keeps the face mode it had
+                      setMember(i, !m.profile && m.rotated === undefined && m.face === undefined && profile ? { profile, face: "auto" } : { profile });
                     }}
                   >
                     <option value="">{t("f3d.members.profile_none")}</option>

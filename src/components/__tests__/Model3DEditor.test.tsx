@@ -72,6 +72,23 @@ describe("Model3DEditor", () => {
     expect(sel().value).toBe("auto");
   });
 
+  test("changing the profile of a member that already has one keeps its face mode (only the first profile starts in Auto)", () => {
+    let last = base;
+    // a member with a profile and no explicit face, as most presets have (rotated omitted)
+    const m0: FrameModel3D = { ...base, members: base.members.map((x) => ({ ...x, profile: "IPB 140", rotated: undefined })) };
+    function H() {
+      const [model, setModel] = useState(m0);
+      return <Model3DEditor model={model} onChange={(m) => { setModel(m); last = m; }} solved={solveModel3D(model)} />;
+    }
+    render(<H />);
+    fireEvent.click(screen.getByText("members"));
+    expect((screen.getByLabelText("M1 face") as HTMLSelectElement).value).toBe("1"); // face 1, not Auto
+    fireEvent.change(screen.getByLabelText("M1 profile"), { target: { value: "IPB 160" } });
+    expect(last.members[0].profile).toBe("IPB 160");
+    expect(last.members[0].face).toBeUndefined();
+    expect((screen.getByLabelText("M1 face") as HTMLSelectElement).value).toBe("1");
+  });
+
   test("the results tab writes the face of each auto member, in amber when the rule and σ disagree", () => {
     const m = base;
     const solved = solveModel3D(m)!;

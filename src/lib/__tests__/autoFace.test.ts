@@ -1,6 +1,6 @@
 import { PRESETS_3D } from "../presets3d";
 import { solveModel3D } from "../solve3d";
-import { chooseFace, resolveFaces } from "../autoFace";
+import { MAX_SOLVES, chooseFace, resolveFaces, resolveWith } from "../autoFace";
 import { computeStress } from "../stress3d";
 import type { FrameModel3D } from "../types3d";
 
@@ -118,6 +118,26 @@ describe("resolveFaces", () => {
     // and the forces come from the solution with that face
     const direct = solveModel3D(r.model)!;
     expect(r.solved!.stations[0][0].Mx).toBeCloseTo(direct.stations[0][0].Mx, 9);
+  });
+
+  test("a frame whose face never settles stops at MAX_SOLVES solves, with the model and the solution of the last solve", () => {
+    // a chooser that always asks for the opposite of the face the member has
+    const flip = (m: FrameModel3D, s: ReturnType<typeof solveModel3D> & object, e: number) => {
+      const c = chooseFace(m, s, e)!;
+      return { ...c, rotated: !m.members[e].rotated };
+    };
+    const r = resolveWith(allAuto(preset("t_frame_kg")), flip);
+    expect(r.converged).toBe(false);
+    expect(r.iterations).toBe(MAX_SOLVES);
+    // consistent: the returned solution is the solve of the returned model
+    const direct = solveModel3D(r.model)!;
+    expect(r.solved!.stations[0][0].Mx).toBeCloseTo(direct.stations[0][0].Mx, 9);
+  });
+
+  test("it never solves more than MAX_SOLVES times, whatever the chooser does", () => {
+    PRESETS_3D.forEach(({ model }) => {
+      expect(resolveFaces(allAuto(model)).iterations).toBeLessThanOrEqual(MAX_SOLVES);
+    });
   });
 
   test("a malformed model does not throw", () => {
