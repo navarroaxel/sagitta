@@ -365,7 +365,7 @@ const EN = {
   "quiz.link": "Quiz",
   "quiz.back": "← Home",
   "prof.link": "Steel profiles",
-  "ecc.link": "Eccentric load",
+  "ecc.link": "Compound bending: eccentric load",
   "cut.link": "Section Cut",
   "cut.kicker": "Oblique compound bending · section cut",
   "cut.title": "Where the compressed fibres are",
@@ -786,7 +786,7 @@ const EN = {
     "Definitions and procedure follow the UTN FRBA course notes; the simulator’s diagrams use the Argentina convention.",
 
   "flx.link":
-    "Bending",
+    "Bending: normal stress and neutral axis",
   "flx.title":
     "Bending (flexión)",
   "flx.lead":
@@ -887,7 +887,7 @@ const EN = {
     "Transcribed and ordered from the course notes “Flexión AMS 2020”; the equation numbers are the notes’.",
 
   "tor.link":
-    "Torsion",
+    "Torsion: shear stress, twist and shaft sizing",
   "tor.title":
     "Torsion of circular shafts",
   "tor.lead":
@@ -979,7 +979,7 @@ const EN = {
   "tor.footer":
     "Summarised and recomputed from Raffo, C. M., Estática y Resistencia de Materiales (ch. XXIII, Torsión); equation numbers are not kept.",
   "axl.link":
-    "Axial load",
+    "Axial load: σ = N/A and elongation",
   "axl.title":
     "Axial load (tension and compression)",
   "axl.lead":
@@ -1087,7 +1087,7 @@ const EN = {
   "axl.footer":
     "Transcribed from the handwritten course notes “Axil AMS”; numbers in the exercises were recomputed and agree with the notes.",
   "fla.link":
-    "Deflection",
+    "Deflection of beams",
   "fla.title":
     "Deflection of beams",
   "fla.lead":
@@ -1175,7 +1175,7 @@ const EN = {
   "fla.footer":
     "Transcribed from the handwritten course notes “Flecha AMS 2020”.",
   "shr.link":
-    "Shear in bending",
+    "Shear in bending: Jourawski",
   "shr.title":
     "Shear stresses in bending",
   "shr.lead":
@@ -1282,7 +1282,7 @@ const EN = {
     "Transcribed from the handwritten course notes “Tensiones de corte en la flexión”; the formulas are checked in the test suite (the stresses add up to {Q}).",
 
   "pln.link":
-    "Plane areas",
+    "Plane areas: centroid, inertia and Steiner",
   "pln.title":
     "Moments of plane areas",
   "pln.lead":
@@ -1431,7 +1431,7 @@ const EN = {
     "Transcribed from the course notes “Momentos de superficies planas”. The examples are checked in the test suite.",
 
   "pnd.link":
-    "Buckling",
+    "Buckling: Euler load and slenderness",
   "pnd.title":
     "Buckling (instability of equilibrium)",
   "pnd.lead":
@@ -1559,7 +1559,7 @@ const EN = {
   "pnd.footer":
     "Transcribed from the handwritten course notes “Pandeo AMS”; the numbers in the exercises were recomputed and agree with the notes.",
   "tns.link":
-    "Stress state",
+    "Stress state: tensor and principal stresses",
   "tns.title":
     "State of stress at a point",
   "tns.lead":
@@ -1684,7 +1684,7 @@ const EN = {
     "The worked exercise is the professor’s (“Estado de tensión EJ1”); the theory text around it was written for this page.",
 
   "mat.link":
-    "Material properties",
+    "Material properties: tensile test and σ–ε",
   "mat.title":
     "Properties of materials",
   "mat.lead":
@@ -1918,7 +1918,7 @@ const EN = {
   "rs.fig.unstable":
     "Unstable",
   "def.link":
-    "Definitions",
+    "Definitions: course glossary",
   "def.title":
     "Definitions",
   "def.lead":
@@ -2360,7 +2360,7 @@ const EN = {
   "def.d.flecha":
     "The elastic line is the shape the axis of the beam takes when it bends. Integrating its equation once gives the slope θ({z}) and twice, the deflection {y}({z}), the displacement of the axis.",
   "qt.link":
-    "Theory questions",
+    "Theory questions with justified answers",
   "qt.title":
     "Theory questions",
   "qt.lead":
@@ -2773,7 +2773,7 @@ const ES: Record<TranslationKey, string> = {
   "quiz.link": "Quiz",
   "quiz.back": "← Inicio",
   "prof.link": "Perfiles de acero",
-  "ecc.link": "Carga excéntrica",
+  "ecc.link": "Flexión compuesta: carga excéntrica",
   "cut.link": "Corte de Sección",
   "cut.kicker": "Flexión compuesta oblicua · corte de sección",
   "cut.title": "Dónde están las fibras comprimidas",
@@ -3197,7 +3197,7 @@ const ES: Record<TranslationKey, string> = {
     "Definiciones y procedimiento según el apunte de la cátedra (UTN FRBA); los diagramas del simulador siguen la convención Argentina.",
 
   "flx.link":
-    "Flexión",
+    "Flexión: tensiones normales y eje neutro",
   "flx.title":
     "Flexión",
   "flx.lead":
@@ -3298,7 +3298,7 @@ const ES: Record<TranslationKey, string> = {
     "Transcripto y ordenado del apunte “Flexión AMS 2020” de la cátedra; la numeración de las ecuaciones es la del apunte.",
 
   "tor.link":
-    "Torsión",
+    "Torsión: tensión tangencial, giro y dimensionado de ejes",
   "tor.title":
     "Torsión de ejes circulares",
   "tor.lead":
@@ -3390,7 +3390,7 @@ const ES: Record<TranslationKey, string> = {
   "tor.footer":
     "Resumido y recalculado a partir de Raffo, C. M., Estática y Resistencia de Materiales (cap. XXIII, Torsión); no se conserva la numeración de las ecuaciones.",
   "axl.link":
-    "Esfuerzo axil",
+    "Esfuerzo axil: σ = N/A y alargamiento",
   "axl.title":
     "Esfuerzo axil (tracción y compresión)",
   "axl.lead":
@@ -3498,7 +3498,7 @@ const ES: Record<TranslationKey, string> = {
   "axl.footer":
     "Transcripto del apunte manuscrito “Axil AMS” de la cátedra; los números de los ejercicios se recalcularon y coinciden con el apunte.",
   "fla.link":
-    "Flecha",
+    "Flecha: deformación de vigas",
   "fla.title":
     "Flecha de vigas",
   "fla.lead":
@@ -3586,7 +3586,7 @@ const ES: Record<TranslationKey, string> = {
   "fla.footer":
     "Transcripto del apunte manuscrito “Flecha AMS 2020” de la cátedra.",
   "shr.link":
-    "Corte en flexión",
+    "Corte en flexión: tensiones tangenciales (Jourawski)",
   "shr.title":
     "Tensiones de corte en la flexión",
   "shr.lead":
@@ -3693,7 +3693,7 @@ const ES: Record<TranslationKey, string> = {
     "Transcripto del apunte manuscrito “Tensiones de corte en la flexión” de la cátedra; las fórmulas se verifican en los tests (las tensiones suman {Q}).",
 
   "pln.link":
-    "Superficies planas",
+    "Superficies planas: baricentro, inercia y Steiner",
   "pln.title":
     "Momentos de superficies planas",
   "pln.lead":
@@ -3842,7 +3842,7 @@ const ES: Record<TranslationKey, string> = {
     "Transcripto del apunte “Momentos de superficies planas” de la cátedra. Los ejemplos se verifican en los tests.",
 
   "pnd.link":
-    "Pandeo",
+    "Pandeo: carga de Euler y esbeltez",
   "pnd.title":
     "Pandeo (inestabilidad del equilibrio)",
   "pnd.lead":
@@ -3970,7 +3970,7 @@ const ES: Record<TranslationKey, string> = {
   "pnd.footer":
     "Transcripto del apunte manuscrito “Pandeo AMS” de la cátedra; los números de los ejercicios se recalcularon y coinciden con el apunte.",
   "tns.link":
-    "Estado de tensión",
+    "Estado de tensión: tensor y tensiones principales",
   "tns.title":
     "Estado de tensión en un punto",
   "tns.lead":
@@ -4095,7 +4095,7 @@ const ES: Record<TranslationKey, string> = {
     "El ejercicio resuelto es del profesor (“Estado de tensión EJ1”); el texto teórico que lo rodea se escribió para esta página.",
 
   "mat.link":
-    "Propiedades de los materiales",
+    "Propiedades de los materiales: ensayo de tracción y σ–ε",
   "mat.title":
     "Propiedades de los materiales",
   "mat.lead":
@@ -4329,7 +4329,7 @@ const ES: Record<TranslationKey, string> = {
   "rs.fig.unstable":
     "Inestable",
   "def.link":
-    "Definiciones",
+    "Definiciones: glosario de la materia",
   "def.title":
     "Definiciones",
   "def.lead":
@@ -4771,7 +4771,7 @@ const ES: Record<TranslationKey, string> = {
   "def.d.flecha":
     "La línea elástica es la forma que toma el eje de la viga al flexar. Integrar una vez su ecuación da la pendiente θ({z}) y dos veces, la flecha {y}({z}), el desplazamiento del eje.",
   "qt.link":
-    "Preguntas de teoría",
+    "Preguntas de teoría con respuestas justificadas",
   "qt.title":
     "Preguntas de teoría",
   "qt.lead":

@@ -1,4 +1,4 @@
-# Frame Diagram Simulator
+# Diagramas de Esfuerzos Característicos
 
 Interactive 2D plane frame simulator that computes and renders the three characteristic internal force diagrams — **N** (normal/axial), **Q** (shear), **M** (bending moment) — for statically determinate and indeterminate frames, plus a full results breakdown and a step-by-step learning guide.
 
