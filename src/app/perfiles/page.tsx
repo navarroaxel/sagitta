@@ -23,10 +23,10 @@ export default function PerfilesPage() {
   return (
     <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       <header className="z-10 flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
+        <NavMenu />
         <h1 className="text-base font-semibold tracking-tight text-stone-800 dark:text-stone-100">
           {t("prof.title")}
         </h1>
-        <NavMenu />
       </header>
       <nav
         role="tablist"

@@ -75,10 +75,10 @@ export default function EsfuerzosCaracteristicosPage() {
     <div className="flex h-screen flex-col overflow-hidden bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       {/* Header */}
       <header className="z-10 flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
+        <NavMenu />
         <h1 className="text-base font-semibold tracking-tight text-stone-800 dark:text-stone-100">
           {t("esf.title")}
         </h1>
-        <NavMenu />
         <div className="flex-1" />
         <SettingsPanel />
       </header>
