@@ -6,7 +6,8 @@ import { useLanguage, type TranslationKey } from "@/contexts/LanguageContext";
 import NavMenu from "@/components/NavMenu";
 import { Footer } from "@/components/Footer";
 import { Sub } from "@/components/Sub";
-import { FACES, NeutralAxisExample, ResultantFigure, SectionCutLab, SectionCutSimulator, ShapePolygon } from "@/components/SectionCutGuide";
+import { FACES, NeutralAxisExample, ResultantFigure, SectionCutLab, SectionCutSimulator, ShapePolygon, guideView, screenHalf } from "@/components/SectionCutGuide";
+import { toView } from "@/lib/sectionCut";
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
@@ -86,21 +87,46 @@ function ProfileFacesFigure() {
         {([1, 2] as const).map((f) => {
           const s = FACES[f];
           const strongIx = s.Ix > s.Iy;
+          const view = guideView(s),
+            [sw, sh] = screenHalf(s);
+          // the axes as this face draws them; each name sits at the POSITIVE end of its axis
+          const axis = (name: "X" | "Y", ax: number, ay: number) => {
+            const [r, u] = toView(view, ax, ay);
+            const L = 7.5 * S;
+            const tip: [number, number] = [cx + r * L, cy - u * L];
+            const nrm: [number, number] = [-(-u), r]; // perpendicular on the screen
+            const bx = tip[0] - r * 10,
+              by = tip[1] + u * 10;
+            return (
+              <g key={name}>
+                <line x1={cx - r * L} y1={cy + u * L} x2={bx} y2={by} className="stroke-stone-500" strokeWidth="1.5" />
+                <polygon
+                  points={`${tip[0] + r * 7},${tip[1] - u * 7} ${bx + nrm[0] * 4},${by + nrm[1] * 4} ${bx - nrm[0] * 4},${by - nrm[1] * 4}`}
+                  className="fill-stone-500"
+                />
+                <text
+                  data-axis-label={name.toLowerCase()}
+                  x={tip[0] + (Math.abs(r) > 0.5 ? (r > 0 ? 12 : -12) : 8)}
+                  y={tip[1] + (Math.abs(r) > 0.5 ? 18 : u > 0 ? -2 : 14)}
+                  textAnchor={r < 0 ? "end" : "start"}
+                  fontSize="13"
+                  fontWeight="600"
+                  className="fill-stone-700 font-mono dark:fill-stone-200"
+                >
+                  {name}
+                </text>
+              </g>
+            );
+          };
           return (
             <svg key={f} viewBox="0 0 260 250" className="h-auto w-full">
               <text x="130" y="18" fontSize="13" fontWeight="600" textAnchor="middle" className="fill-stone-800 dark:fill-stone-100">
                 {t(f === 1 ? "cut.fig3.f1" : "cut.fig3.f2")}
               </text>
-              <rect x={cx - s.hx * S} y={cy - s.hy * S} width={2 * s.hx * S} height={2 * s.hy * S} fill="none" className="stroke-stone-400" strokeDasharray="3 3" />
+              <rect x={cx - sw * S} y={cy - sh * S} width={2 * sw * S} height={2 * sh * S} fill="none" className="stroke-stone-400" strokeDasharray="3 3" />
               <ShapePolygon s={s} S={S} cx={cx} cy={cy} className="fill-stone-300 stroke-stone-700 dark:fill-stone-600 dark:stroke-stone-200" strokeWidth="1.5" />
-              <g className="stroke-stone-500" strokeWidth="1.5">
-                <line x1={cx - 7.5 * S} y1={cy} x2={cx + 7.5 * S} y2={cy} />
-                <line x1={cx} y1={cy + 7.5 * S} x2={cx} y2={cy - 7.5 * S} />
-              </g>
-              <polygon points={`${cx + 7.5 * S + 7},${cy} ${cx + 7.5 * S - 3},${cy - 4} ${cx + 7.5 * S - 3},${cy + 4}`} className="fill-stone-500" />
-              <polygon points={`${cx},${cy - 7.5 * S - 7} ${cx - 4},${cy - 7.5 * S + 3} ${cx + 4},${cy - 7.5 * S + 3}`} className="fill-stone-500" />
-              <text x={cx + 7.5 * S + 4} y={cy + 18} fontSize="13" fontWeight="600" className="fill-stone-700 font-mono dark:fill-stone-200">X</text>
-              <text x={cx + 8} y={cy - 7.5 * S - 2} fontSize="13" fontWeight="600" className="fill-stone-700 font-mono dark:fill-stone-200">Y</text>
+              {axis("X", 1, 0)}
+              {axis("Y", 0, 1)}
               <text x="130" y="228" fontSize="12" textAnchor="middle" className="fill-stone-700 font-mono dark:fill-stone-200">
                 <tspan fill={strongIx ? "#0B8A8A" : "#C0392B"} fontWeight="600">Ix = {num(s.Ix)} cm⁴</tspan>
                 {" · "}

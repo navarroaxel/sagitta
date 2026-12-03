@@ -3,7 +3,7 @@
 // typed in kg·m, as the solver prints them). Same convention as stress3d.ts / sectionCut.ts: Mx > 0
 // tensions the +y fibres, My > 0 the +x fibres, N > 0 is tension. Presentation only.
 import { getProfile } from "./profiles";
-import { SIGMA_EPS } from "./sectionCut";
+import { CutView, SIGMA_EPS } from "./sectionCut";
 
 export interface GuideSection {
   A: number; // cm²
@@ -81,6 +81,17 @@ export function neutralIntercepts(k: Plane): { x0: number | null; y0: number | n
     x0: Math.abs(k.a) > 1e-9 ? -k.c / k.a : null,
     y0: Math.abs(k.b) > 1e-9 ? -k.c / k.b : null,
   };
+}
+
+// The same plane and section expressed in SCREEN coordinates (r to the right, u up) of a view of the cut
+// (`CutView`): σ(r, u) = c + b'·u + a'·r. The resultant diagram is built on these, so its geometry
+// (baseline, ordinates "down the screen") is the one of the picture whatever the view.
+export function viewPlane(k: Plane, view: CutView): Plane {
+  // xy: x = −r, y = u   |   yx: x = u, y = r
+  return view === "yx" ? { a: k.b, b: k.a, c: k.c } : { a: -k.a, b: k.b, c: k.c };
+}
+export function viewSection(s: GuideSection, view: CutView): GuideSection {
+  return view === "yx" ? { ...s, hx: s.hy, hy: s.hx } : s;
 }
 
 // The σ = 0 line clipped to the bounding rectangle; null when there is none (σ uniform).

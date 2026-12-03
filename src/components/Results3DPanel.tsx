@@ -8,6 +8,8 @@ import { clean } from "@/lib/results";
 import { StressResult, ratioColor } from "@/lib/stress3d";
 import { withUnit } from "@/lib/units";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Sub } from "./Sub";
+import type { FaceChoice } from "@/lib/autoFace";
 
 const EQ_TOL = 1e-3;
 const th = "px-2 py-1 text-left text-xs font-semibold text-stone-500 dark:text-stone-400";
@@ -17,10 +19,14 @@ export default function Results3DPanel({
   model,
   solved,
   stress = null,
+  faces,
+  facesConverged = true,
 }: {
   model: FrameModel3D;
   solved: SolveOutput3D | null;
   stress?: StressResult | null;
+  faces?: (FaceChoice | null)[];
+  facesConverged?: boolean;
 }) {
   const { t } = useLanguage();
   if (!solved || !solved.result.stable)
@@ -132,6 +138,23 @@ export default function Results3DPanel({
           </table>
         ) : (
           <p className="text-xs text-stone-500 dark:text-stone-400">{t("f3d.results.no_profile")}</p>
+        )}
+        {faces?.some(Boolean) && (
+          <ul className="mt-1 space-y-0.5 text-xs" data-testid="face-lines">
+            {model.members.map((m, e) => {
+              const c = faces[e];
+              if (!c) return null;
+              const f = (v: number) => v.toFixed(2);
+              const line = `${m.id}: ${t(c.rotated ? "f3d.face.2" : "f3d.face.1")} — |{M}_x| = ${f(c.mxAbs)} ${c.rule === "tie" ? "=" : c.mxAbs > c.myAbs ? ">" : "<"} |{M}_y| = ${f(c.myAbs)} ${model.unit}·m ${t("f3d.face.local")} · |σ|max ${f(c.sigma1)} / ${f(c.sigma2)} ${model.unit}/cm²`;
+              return (
+                <li key={m.id} data-testid={`face-line-${m.id}`} className={c.agree ? "text-stone-600 dark:text-stone-300" : "text-amber-700 dark:text-amber-400"}>
+                  <Sub>{line}</Sub>
+                  {!c.agree && <> <Sub>{t("f3d.face.disagree")}</Sub></>}
+                </li>
+              );
+            })}
+            {!facesConverged && <li className="text-amber-700 dark:text-amber-400">{t("f3d.face.noconv")}</li>}
+          </ul>
         )}
         <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
           σ adm = {model.sigmaAdm} {model.unit}/cm². {withUnit(t("f3d.results.stress_note"), model.unit)}

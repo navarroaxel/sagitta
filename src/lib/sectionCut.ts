@@ -1,6 +1,25 @@
 // Stress state of one cross-section of a member (pure, unit-testable).
-// Course triad (left-handed, as in the course): drawn with x to the right, y up and z into the
-// page (along the member).
+// Course triad (left-handed, as in the course): the section is drawn as the professor draws it, seen
+// from outside the face of the part that is kept, so z (along the member) comes towards the viewer.
+// The professor turns the page from one exercise to the next, so there are two orientations of the
+// same view (same handedness, turned 90°):
+//   "yx": y to the right, x up   (exercise #9, the sheet's own triad: y right, x towards the viewer)
+//   "xy": x to the left, y up    (exercise #11)
+// `toView` / `fromView` are the one place that says where x and y go on the screen.
+export type CutView = "yx" | "xy";
+export const DEFAULT_VIEW: CutView = "yx";
+// The professor's axes depend on the face of the profile: face 1 (unrotated, the I as in the table)
+// is drawn with x to the left and y up, face 2 (turned) with y to the right and x up.
+// Confirmed: face 1 ↔ "xy" (exercise #11); face 2 ↔ "yx" (the professor's annotation on #9).
+export const viewOfFace = (rotated: boolean): CutView => (rotated ? "yx" : "xy");
+// screen offset (right, up) of the section point (x, y)
+export function toView(v: CutView, x: number, y: number): [number, number] {
+  return v === "yx" ? [y, x] : [-x, y];
+}
+// section point (x, y) at a screen offset (right, up)
+export function fromView(v: CutView, right: number, up: number): [number, number] {
+  return v === "yx" ? [up, right] : [-right, up];
+}
 // Stresses in kN/cm²; forces in kN and m.
 import { FrameModel3D } from "./types3d";
 import { SolveOutput3D } from "./solve3d";

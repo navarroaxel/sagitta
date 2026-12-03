@@ -133,3 +133,13 @@ describe("/frame3d share links", () => {
     });
   });
 });
+
+describe("/frame3d section cut", () => {
+  test("opening the cut puts it on the critical section: the member of the largest ratio, at its σ max", () => {
+    render(<Frame3DPage />);
+    fireEvent.click(screen.getByLabelText("Section cut"));
+    const x = screen.getByTestId("cut-x").textContent!; // "z = 6.00 / 6.00 m" at the column's base
+    const [z, L] = x.replace("z = ", "").replace(" m", "").split(" / ").map(parseFloat);
+    expect(z).toBeCloseTo(L, 1); // the default preset peaks at the fixed base: the end of z, not z = 0
+  });
+});

@@ -1,8 +1,8 @@
 // Only the loads of the free body count: the internal forces of a cut are the ones on the face
 // with outward normal +z (see sampling3d.ts), which balance the part of the member with z smaller
 // than the cut (z = 0 is its end). A reaction or a distributed load that lies on the other side
-// of the cut is not drawn. Expressed in the course triad of the section cut (x right, y up,
-// z into the page) so they can be drawn over the profile, rotated or not. Pure, presentation only.
+// of the cut is not drawn. Expressed in the course triad of the section cut (its own x, y, z; the
+// view decides where they are drawn) so they can be drawn over the profile, rotated or not. Pure, presentation only.
 import { FrameModel3D } from "./types3d";
 import { SolveOutput3D } from "./solve3d";
 import { courseFrame } from "./localFrame";
@@ -13,7 +13,7 @@ export interface SectionLoad {
   id: string; // load id or support node id
   force: Vec3; // components along the section's x, y, z (force/m for q, force for R and P)
   moment?: Vec3; // moment components (R: the reaction moment, P: the applied moment)
-  zSpan?: [number, number]; // q only: the loaded span along the section's z, m (z = 0 at the front end)
+  zSpan?: [number, number]; // q only: the loaded span along the section's z, m (z = 0 at the far end; z grows towards the viewer)
   z?: number; // P only: where it acts along the section's z, m: the member's end (it does not move with the cut)
   joint?: boolean; // P only: not an applied load but what the rest of the structure hands to the member at a joint (id = node)
 }

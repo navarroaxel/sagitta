@@ -33,6 +33,48 @@ describe("SectionCut", () => {
     });
   });
 
+  test("the axes of the cut follow the chosen view: y right / x up (#9) or x left / y up (#11)", () => {
+    render(<Harness start={1} />);
+    const tip = (name: string) => {
+      const g = document.querySelector(`[data-testid="section-cut-svg"] [data-axis="${name}"]`)!;
+      const l = g.querySelector("line")!;
+      return [parseFloat(l.getAttribute("x2")!) - parseFloat(l.getAttribute("x1")!), parseFloat(l.getAttribute("y2")!) - parseFloat(l.getAttribute("y1")!)];
+    };
+    // auto: the preset's column is face 2 (rotated) -> y to the right, x up
+    expect(tip("y")[0]).toBeGreaterThan(0);
+    expect(tip("x")[1]).toBeLessThan(0);
+    fireEvent.change(screen.getByTestId("cut-view"), { target: { value: "xy" } });
+    expect(tip("x")[0]).toBeLessThan(0); // x to the left
+    expect(tip("y")[1]).toBeLessThan(0); // y up
+    // the diagrams and the corner totals are still there, with the same numbers
+    ["N", "Mx", "My"].forEach((d) => expect(screen.getByTestId(`cut-diagram-${d}`)).toBeTruthy());
+  });
+
+  test("auto view follows the face: face 1 (unrotated) draws x to the left and y up", () => {
+    const m = { ...model, members: model.members.map((x, i) => (i === 0 ? { ...x, rotated: false } : x)) };
+    render(<Harness model={m} start={1} />);
+    const l = document.querySelector('[data-testid="section-cut-svg"] [data-axis="x"] line')!;
+    expect(parseFloat(l.getAttribute("x2")!)).toBeLessThan(parseFloat(l.getAttribute("x1")!));
+  });
+
+  test("the resultant names its axes x / y at their POSITIVE ends, in both views (never \"-x\")", () => {
+    render(<Harness start={1} />);
+    const lab = (n: string) => {
+      const el = document.querySelector(`[data-axis-label="${n}"]`)!;
+      return { text: el.textContent, x: parseFloat(el.getAttribute("x")!), y: parseFloat(el.getAttribute("y")!) };
+    };
+    // yx (auto for this rotated column): y at the right, x at the top
+    expect(lab("x").text).toBe("x");
+    expect(lab("y").text).toBe("y");
+    expect(lab("y").x).toBeGreaterThan(lab("x").x);
+    expect(lab("x").y).toBeLessThan(lab("y").y);
+    fireEvent.change(screen.getByTestId("cut-view"), { target: { value: "xy" } });
+    // xy: x at the left, y at the top
+    expect(lab("x").text).toBe("x");
+    expect(lab("x").x).toBeLessThan(lab("y").x);
+    expect(lab("y").y).toBeLessThan(lab("x").y);
+  });
+
   test("draws the three 'Z' diagrams and the neutral axis", () => {
     render(<Harness start={1} />);
     ["N", "Mx", "My"].forEach((d) => expect(screen.getByTestId(`cut-diagram-${d}`)).toBeTruthy());
@@ -348,14 +390,32 @@ describe("SectionCut prism shows σ along z", () => {
     fireEvent.change(screen.getByLabelText("cut position"), { target: { value: "1" } });
     expect(sidesOpacities().join()).toBe(sidesBefore); // σ(z) is a property of the member
     expect(plate()).not.toBe(plateBefore); // the plate moved…
-    expect(parseFloat(screen.getByTestId("prism-cut-marker").getAttribute("cx")!)).toBeGreaterThan(parseFloat(markerBefore!)); // …towards the back (z grows into the page)
+    expect(parseFloat(screen.getByTestId("prism-cut-marker").getAttribute("cx")!)).toBeLessThan(parseFloat(markerBefore!)); // …towards the front, down-left (z grows towards the viewer)
+  });
+
+  test("the prism's triad follows the view of the plane figures: x and y as there, z towards the viewer (down-left)", () => {
+    render(<Harness start={1} />);
+    const tipDir = (n: string) => {
+      const g = screen.getByTestId("prism-local-axes").querySelector(`[data-axis="${n}"]`)!;
+      const l = g.querySelector("line")!;
+      return [parseFloat(l.getAttribute("x2")!) - parseFloat(l.getAttribute("x1")!), parseFloat(l.getAttribute("y2")!) - parseFloat(l.getAttribute("y1")!)];
+    };
+    // auto, rotated column (face 2) = "yx": y to the right, x up
+    expect(tipDir("y")[0]).toBeGreaterThan(0);
+    expect(tipDir("x")[1]).toBeLessThan(0);
+    expect(tipDir("z")[0]).toBeLessThan(0); // z comes towards the viewer: down and to the left
+    expect(tipDir("z")[1]).toBeGreaterThan(0);
+    fireEvent.change(screen.getByTestId("cut-view"), { target: { value: "xy" } });
+    expect(tipDir("x")[0]).toBeLessThan(0); // "xy": x to the left, y up
+    expect(tipDir("y")[1]).toBeLessThan(0);
+    expect(tipDir("z")[0]).toBeLessThan(0);
   });
 
   test("the z axis is labelled with the member's ends", () => {
     render(<Harness start={1} />);
     const axis = screen.getByTestId("prism-z-axis").textContent!;
-    expect(axis).toContain("z = 0"); // the front end
-    expect(axis).toContain("z = 6.00 m"); // the other end: the 6 m column of the first preset
+    expect(axis).toContain("z = 0"); // the far end (z grows towards the viewer)
+    expect(axis).toContain("z = 6.00 m"); // the front end: the 6 m column of the first preset
   });
 });
 

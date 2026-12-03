@@ -15,7 +15,8 @@ export interface Member3D {
   n1: string; // node id
   n2: string; // node id
   profile?: string; // IPN/IPB designation (see profiles.ts); overrides A, Iy, Iz, J of the material
-  rotated?: boolean; // true: strong axis bends the member in x'-y' instead of x'-z'
+  rotated?: boolean; // true: strong axis bends the member in x'-y' instead of x'-z' (face 2)
+  face?: "auto"; // the face (rotated) is chosen by autoFace.ts and `rotated` is ignored on input
 }
 
 export type Load3D =

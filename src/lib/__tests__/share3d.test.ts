@@ -1,6 +1,7 @@
 import { PRESETS_3D } from "../presets3d";
 import { decodeModel3D, encodeModel3D, findPreset3D, isModel3D, modelFromQuery3D, shareQuery3D } from "../share3d";
 import { solveModel3D } from "../solve3d";
+import type { FrameModel3D } from "../types3d";
 
 describe("3D share links", () => {
   test("every preset round-trips through encode / decode, and the code is URL-safe", () => {
@@ -22,6 +23,17 @@ describe("3D share links", () => {
     const q = shareQuery3D(edited);
     expect(q.startsWith("model=")).toBe(true);
     expect(modelFromQuery3D(`?${q}`)).toEqual(edited);
+  });
+
+  test("face: only \"auto\" is accepted, anything else is rejected", () => {
+    const m = structuredClone(PRESETS_3D[0].model) as unknown as { members: { face?: unknown }[] };
+    m.members[0].face = "auto";
+    expect(isModel3D(m)).toBe(true);
+    expect(decodeModel3D(encodeModel3D(m as unknown as FrameModel3D))).toEqual(m);
+    ["1", 1, true, "AUTO", null].forEach((v) => {
+      m.members[0].face = v;
+      expect(isModel3D(m)).toBe(false);
+    });
   });
 
   test("garbage and unknown presets give null", () => {

@@ -1,5 +1,5 @@
 import { resultantLayout } from "../resultantDiagram";
-import { cutAt, nearestStation, stressAt } from "../sectionCut";
+import { CutView, cutAt, fromView, nearestStation, stressAt } from "../sectionCut";
 import { solveModel3D } from "../solve3d";
 import { PRESETS_3D } from "../presets3d";
 
@@ -9,9 +9,13 @@ const near = (a: number, b: number, tol = 1e-6) =>
 const model = PRESETS_3D.find((p) => p.key === "frame_overhang")!.model;
 const solved = solveModel3D(model)!;
 const cut = (z: number) => cutAt(model, solved, 0, nearestStation(solved, 0, z))!;
-const opts = { cx: 300, cy: 170, s: 0.5, dist: 200 };
+const VIEWS: CutView[] = ["yx", "xy"];
 
-describe("resultantLayout", () => {
+describe.each(VIEWS)("resultantLayout (view %s)", (view) => {
+  const opts = { cx: 300, cy: 170, s: 0.5, dist: 200, view };
+  // σ at a screen point, with x and y placed as the view says
+  const at = (d: ReturnType<typeof cut>, X: number, Y: number) =>
+    stressAt(d, ...fromView(view, (X - opts.cx) / (1000 * opts.s), (opts.cy - Y) / (1000 * opts.s)));
   test("the baseline reads σ max / σ min where the parallels through the extreme corners cross it, and 0 on the E.N.", () => {
     const d = cut(1); // two moments: an oblique neutral axis
     const l = resultantLayout(d, opts)!;
@@ -23,8 +27,7 @@ describe("resultantLayout", () => {
   test("the extreme lines really are lines of constant σ: moving along the E.N. direction keeps it", () => {
     const d = cut(1);
     const l = resultantLayout(d, opts)!;
-    const f = (X: number, Y: number) =>
-      stressAt(d, (X - opts.cx) / (1000 * opts.s), (opts.cy - Y) / (1000 * opts.s));
+    const f = (X: number, Y: number) => at(d, X, Y);
     [l.hi, l.lo].forEach((end) => {
       const [X, Y] = end.corner;
       near(f(X + l.e[0] * 120, Y + l.e[1] * 120), end.sigma, 1e-9);
@@ -46,8 +49,7 @@ describe("resultantLayout", () => {
     const d = cut(1);
     const l = resultantLayout(d, opts)!;
     const [bx, by] = l.at(0);
-    const f = (X: number, Y: number) =>
-      stressAt(d, (X - opts.cx) / (1000 * opts.s), (opts.cy - Y) / (1000 * opts.s));
+    const f = (X: number, Y: number) => at(d, X, Y);
     near(f(bx, by), 0, 1e-9);
     expect(l.n[1]).toBeGreaterThanOrEqual(0);
   });

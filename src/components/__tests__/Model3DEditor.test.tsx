@@ -36,22 +36,75 @@ describe("Model3DEditor", () => {
     fireEvent.change(screen.getByLabelText("M1 profile"), { target: { value: "IPN 300" } });
     expect(last.members[0].profile).toBe("IPN 300");
     expect(last.members[0].rotated).toBe(true); // the preset's column is already rotated
-    fireEvent.click(screen.getByLabelText("M1 rotated"));
+    fireEvent.change(screen.getByLabelText("M1 face"), { target: { value: "1" } });
     expect(last.members[0].rotated).toBe(false);
-    fireEvent.click(screen.getByLabelText("M1 rotated"));
+    fireEvent.change(screen.getByLabelText("M1 face"), { target: { value: "2" } });
     expect(last.members[0].rotated).toBe(true);
+    fireEvent.change(screen.getByLabelText("M1 face"), { target: { value: "auto" } });
+    expect(last.members[0].face).toBe("auto");
     fireEvent.change(screen.getByLabelText("M1 profile"), { target: { value: "" } });
     expect(last.members[0].profile).toBeUndefined();
   });
 
-  test("rotate is disabled without a profile", () => {
+  test("face is disabled without a profile", () => {
     const m: FrameModel3D = {
       ...base,
       members: base.members.map((x) => ({ ...x, profile: undefined })),
     };
     render(<Model3DEditor model={m} onChange={() => {}} solved={solveModel3D(m)} />);
     fireEvent.click(screen.getByText("members"));
-    expect((screen.getByLabelText("M1 rotated") as HTMLInputElement).disabled).toBe(true);
+    expect((screen.getByLabelText("M1 face") as HTMLSelectElement).disabled).toBe(true);
+  });
+
+  test("the face select has Auto / Face 1 / Face 2, and a member given its first profile starts in Auto", () => {
+    let last = base;
+    const bare: FrameModel3D = { ...base, members: base.members.map((x) => ({ ...x, profile: undefined, rotated: undefined })) };
+    function H() {
+      const [model, setModel] = useState(bare);
+      return <Model3DEditor model={model} onChange={(m) => { setModel(m); last = m; }} solved={solveModel3D(model)} />;
+    }
+    render(<H />);
+    fireEvent.click(screen.getByText("members"));
+    const sel = () => screen.getByLabelText("M1 face") as HTMLSelectElement;
+    expect(Array.from(sel().options).map((o) => o.value)).toEqual(["auto", "1", "2"]);
+    fireEvent.change(screen.getByLabelText("M1 profile"), { target: { value: "IPB 200" } });
+    expect(last.members[0].face).toBe("auto");
+    expect(sel().value).toBe("auto");
+  });
+
+  test("changing the profile of a member that already has one keeps its face mode (only the first profile starts in Auto)", () => {
+    let last = base;
+    // a member with a profile and no explicit face, as most presets have (rotated omitted)
+    const m0: FrameModel3D = { ...base, members: base.members.map((x) => ({ ...x, profile: "IPB 140", rotated: undefined })) };
+    function H() {
+      const [model, setModel] = useState(m0);
+      return <Model3DEditor model={model} onChange={(m) => { setModel(m); last = m; }} solved={solveModel3D(model)} />;
+    }
+    render(<H />);
+    fireEvent.click(screen.getByText("members"));
+    expect((screen.getByLabelText("M1 face") as HTMLSelectElement).value).toBe("1"); // face 1, not Auto
+    fireEvent.change(screen.getByLabelText("M1 profile"), { target: { value: "IPB 160" } });
+    expect(last.members[0].profile).toBe("IPB 160");
+    expect(last.members[0].face).toBeUndefined();
+    expect((screen.getByLabelText("M1 face") as HTMLSelectElement).value).toBe("1");
+  });
+
+  test("the results tab writes the face of each auto member, in amber when the rule and σ disagree", () => {
+    const m = base;
+    const solved = solveModel3D(m)!;
+    const choice = { rotated: false, rule: 1 as const, mxAbs: 37.5, myAbs: 10, at: { mx: 5, my: 5 }, sigma1: 11.58, sigma2: 20.5, agree: true };
+    const faces = m.members.map((_, i) => (i === 0 ? choice : null));
+    const { rerender } = render(<Results3DPanel model={m} solved={solved} stress={computeStress(m, solved)} faces={faces} />);
+    const line = screen.getByTestId("face-line-M1");
+    expect(line.textContent).toContain("M1: Face 1");
+    expect(line.textContent).toContain("37.50");
+    expect(line.className).not.toContain("amber");
+    rerender(
+      <LanguageProvider>
+        <Results3DPanel model={m} solved={solved} stress={computeStress(m, solved)} faces={faces.map((c) => (c ? { ...c, agree: false } : c))} />
+      </LanguageProvider>,
+    );
+    expect(screen.getByTestId("face-line-M1").className).toContain("amber");
   });
 
   test("σ adm is editable from the material tab", () => {
