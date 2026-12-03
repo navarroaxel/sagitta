@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "Programas para la calculadora Casio | Esfuerzos Característicos";
 const description =
-  "Ocho programas para la Casio fx-9860GIII: reacciones de pórticos 3D, corte de sección con diagramas de tensiones, reticulados, dimensionado de vigas y barras, y tabla de perfiles. Con fotos de una calculadora real.";
+  "Ocho programas para la Casio fx-9860G: reacciones de pórticos 3D, corte de sección con diagramas de tensiones, reticulados, dimensionado de vigas y barras, y tabla de perfiles. Con fotos de una calculadora real.";
 
 export const metadata: Metadata = {
   title,
