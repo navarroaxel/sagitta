@@ -1913,7 +1913,7 @@ const EN = {
   "cas.s5.kicker":
     "PERFILES",
   "cas.s5.title":
-    "The profile table in your pocket",
+    "Profile Table",
   "cas.s5.p1":
     "Scroll the IPN or IPB series, or ask for the lightest profile that reaches a required A, S or I.",
   "cas.s5.f1":
@@ -4407,7 +4407,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s5.kicker":
     "PERFILES",
   "cas.s5.title":
-    "La tabla de perfiles en el bolsillo",
+    "Tabla de Perfiles",
   "cas.s5.p1":
     "Se recorre la serie IPN o IPB, o se pide el perfil más liviano que alcanza una A, S o I requerida.",
   "cas.s5.f1":
