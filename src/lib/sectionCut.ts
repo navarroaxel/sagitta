@@ -10,7 +10,7 @@ export type CutView = "yx" | "xy";
 export const DEFAULT_VIEW: CutView = "yx";
 // The professor's axes depend on the face of the profile: face 1 (unrotated, the I as in the table)
 // is drawn with x to the left and y up, face 2 (turned) with y to the right and x up.
-// PROVISIONAL: face 1 ↔ "xy" is confirmed by exercise #11; face 2 ↔ "yx" is inferred from #9.
+// Confirmed: face 1 ↔ "xy" (exercise #11); face 2 ↔ "yx" (the professor's annotation on #9).
 export const viewOfFace = (rotated: boolean): CutView => (rotated ? "yx" : "xy");
 // screen offset (right, up) of the section point (x, y)
 export function toView(v: CutView, x: number, y: number): [number, number] {
