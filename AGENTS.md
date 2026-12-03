@@ -79,3 +79,11 @@ The cut's plane figures, prism and guide share one axes rule (`CutView`, `viewOf
 ## Out of scope (v1)
 
 Dynamic/modal analysis, second-order effects, member self-weight in general (only the opt-in `Member.selfWeight` of the checks panel exists, see above), 3D hinges/releases, 3D drag-to-move (the 3D solver + `/frame3d` page exist and are tested in `solver3d.test.ts`, `frame3d.test.ts`, `Frame3DCanvas.test.tsx`), inclined supports, temperature loads, member-internal concentrated moments. Leave hook slots but do not build.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
