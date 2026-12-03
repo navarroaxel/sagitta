@@ -17,6 +17,17 @@ export default function Popover({
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const items = () =>
+    Array.from(
+      panel.current?.querySelectorAll<HTMLElement>("button, input, select") ??
+        [],
+    );
+  const close = (back: boolean) => {
+    setOpen(false);
+    if (back) trigger.current?.focus();
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -25,7 +36,7 @@ export default function Popover({
         setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") close(true);
     };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
@@ -38,10 +49,20 @@ export default function Popover({
   return (
     <div ref={ref} className="relative" data-testid={testId}>
       <button
+        ref={trigger}
         type="button"
+        aria-haspopup="true"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
+        onKeyDown={(e) => {
+          // ArrowDown opens the panel and moves into it
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setOpen(true);
+            requestAnimationFrame(() => items()[0]?.focus());
+          }
+        }}
         className="flex items-center gap-1 rounded border border-stone-300 bg-white px-2 py-1 text-sm text-stone-700 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-700"
       >
         {label}
@@ -51,7 +72,27 @@ export default function Popover({
       </button>
       <div
         id={id}
+        ref={panel}
         hidden={!open}
+        onKeyDown={(e) => {
+          // ArrowUp / ArrowDown / Home / End walk the controls of the panel; Tab leaving it closes it
+          const el = e.target as HTMLInputElement;
+          if (el.type === "range" && e.key.startsWith("Arrow")) return; // the slider keeps its arrows (Tab leaves it)
+          const list = items();
+          const i = list.indexOf(document.activeElement as HTMLElement);
+          if (e.key === "ArrowDown") list[(i + 1) % list.length]?.focus();
+          else if (e.key === "ArrowUp")
+            list[(i - 1 + list.length) % list.length]?.focus();
+          else if (e.key === "Home") list[0]?.focus();
+          else if (e.key === "End") list[list.length - 1]?.focus();
+          else if (
+            e.key === "Tab" &&
+            ((e.shiftKey && i === 0) || (!e.shiftKey && i === list.length - 1))
+          )
+            setOpen(false);
+          else return;
+          if (e.key !== "Tab") e.preventDefault();
+        }}
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("button")) setOpen(false); // picking an action closes the menu
         }}
