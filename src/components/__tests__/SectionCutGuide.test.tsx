@@ -34,6 +34,26 @@ describe("SectionCutSimulator (base of the preset #2 column)", () => {
     expect(text("cut-sigma-1")).toContain("−1924.1");
   });
 
+  test("the figure follows the face's axes: face 1 x to the left / y up, face 2 y to the right / x up, the names at the positive ends", () => {
+    setup();
+    const main = () => screen.getByTestId("cut-main");
+    const lab = (n: string) => {
+      const el = main().querySelector(`[data-axis-label="${n}"]`)!;
+      return { x: parseFloat(el.getAttribute("x")!), y: parseFloat(el.getAttribute("y")!) };
+    };
+    // face 2 (the default): y to the right, x up
+    expect(lab("y").x).toBeGreaterThan(lab("x").x);
+    expect(lab("x").y).toBeLessThan(lab("y").y);
+    fireEvent.click(screen.getByRole("button", { name: /^Face 1/ }));
+    // face 1: x to the left, y up
+    expect(lab("x").x).toBeLessThan(lab("y").x);
+    expect(lab("y").y).toBeLessThan(lab("x").y);
+    // the corner (+6; +6) is then drawn at the upper LEFT: its label sits left of the centre (x = 280)
+    const c0 = main().querySelector('[data-testid="cut-corner-0"] circle')!;
+    expect(parseFloat(c0.getAttribute("cx")!)).toBeLessThan(280);
+    expect(parseFloat(c0.getAttribute("cy")!)).toBeLessThan(215);
+  });
+
   test("neutral-axis example gives (0; −0.187) and (0.169; 0)", () => {
     setup();
     expect(text("cut-en-example")).toContain("−0.187 cm");

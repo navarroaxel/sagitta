@@ -11,7 +11,10 @@ import {
   plane,
   resultantGuide,
   sigmaAt,
+  viewPlane,
+  viewSection,
 } from "../sectionGuide";
+import { fromView, toView, viewOfFace, type CutView } from "../sectionCut";
 import { PRESETS_3D } from "../presets3d";
 import { solveModel3D } from "../solve3d";
 import { computeStress } from "../stress3d";
@@ -125,5 +128,46 @@ describe("uniform stress / zero tolerance", () => {
     expect(isUniform(plane(10, 0, 0, s), s)).toBe(true);
     expect(resultantGuide(plane(0, 0.1, 0, s), s, 11)).not.toBeNull();
     expect(resultantGuide(plane(10, 0, 0, s), s, 11)).toBeNull();
+  });
+});
+
+
+describe("the guide in screen coordinates (the views of the cut)", () => {
+  const views: CutView[] = ["xy", "yx"];
+  const k = plane(-600, -300, 900, s);
+
+  test("viewOfFace: face 1 → x left / y up, face 2 → y right / x up", () => {
+    expect(viewOfFace(false)).toBe("xy");
+    expect(viewOfFace(true)).toBe("yx");
+  });
+
+  test.each(views)("view %s: σ of the screen plane at the screen position of a point equals σ(x, y)", (v) => {
+    const vp = viewPlane(k, v);
+    [[3, -2], [-6, 1.5], [0, 0], [4.2, 5.1]].forEach(([x, y]) => {
+      const [r, u] = toView(v, x, y);
+      near(sigmaAt(vp, r, u), sigmaAt(k, x, y), 1e-9);
+      // and fromView undoes toView
+      const [x2, y2] = fromView(v, r, u);
+      near(x2, x, 1e-12);
+      near(y2, y, 1e-12);
+    });
+  });
+
+  test.each(views)("view %s: the screen section has the screen half extents and the same corner σ", (v) => {
+    const vs = viewSection(s, v);
+    const vp = viewPlane(k, v);
+    const sig = (cs: ReturnType<typeof guideCorners>) => cs.map((c) => c.sigma).sort((a, b) => a - b);
+    sig(guideCorners(vp, vs)).forEach((x, i) => near(x, sig(guideCorners(k, s))[i], 1e-9));
+    expect(vs.hx).toBe(v === "yx" ? s.hy : s.hx);
+    expect(vs.hy).toBe(v === "yx" ? s.hx : s.hy);
+  });
+
+  test.each(views)("view %s: the resultant keeps σ max / σ min, and its ordinates point down the screen", (v) => {
+    const r = resultantGuide(viewPlane(k, v), viewSection(s, v), 11)!;
+    const base = resultantGuide(k, s, 11)!;
+    near(r.hi.sigma, base.hi.sigma, 1e-9);
+    near(r.lo.sigma, base.lo.sigma, 1e-9);
+    expect(r.n[1]).toBeLessThanOrEqual(1e-9); // y up: negative = down the screen
+    near(r.u[0] * r.e[0] + r.u[1] * r.e[1], 0, 1e-9); // baseline ⟂ E.N.
   });
 });

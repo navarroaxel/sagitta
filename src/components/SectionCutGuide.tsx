@@ -12,10 +12,12 @@ import {
   isUniform,
   plane,
   resultantGuide,
+  viewPlane,
+  viewSection,
   type GuideSection,
   type Plane,
 } from "@/lib/sectionGuide";
-import { SIGMA_EPS } from "@/lib/sectionCut";
+import { SIGMA_EPS, toView, viewOfFace, type CutView } from "@/lib/sectionCut";
 import { useLanguage, type TranslationKey } from "@/contexts/LanguageContext";
 import { Sub, SvgSub } from "@/components/Sub";
 
@@ -71,7 +73,24 @@ function useFmt() {
   };
 }
 
-// The I section as three rectangles: face 1 has horizontal flanges and a vertical web; face 2 (turned) the opposite.
+// The figures follow the course's axes rule (same as the app's cut): the section is seen from outside the face of
+// the part you keep, the I always upright as in the table, and the axes depend on the face: face 1 → x to the left,
+// y up; face 2 (the profile turned) → y to the right, x up. `viewOfFace` is the one place that decides it.
+export const guideView = (s: GuideSection): CutView => viewOfFace(s.rotated);
+// screen half extents (cm): a view may swap the two
+export const screenHalf = (s: GuideSection): [number, number] => {
+  const vs = viewSection(s, guideView(s));
+  return [vs.hx, vs.hy];
+};
+// a point of the section (x, y in cm) on the screen
+export const guidePt = (s: GuideSection, x: number, y: number, S: number, cx: number, cy: number): [number, number] => {
+  const [r, u] = toView(guideView(s), x, y);
+  return [cx + r * S, cy - u * S];
+};
+const fx = (n: number) => n.toFixed(1);
+
+// The I section as three rectangles: in the section's own x, y face 1 has horizontal flanges and a vertical web and
+// face 2 (turned) the opposite; the view then puts both upright.
 export function shapeRects(s: GuideSection, S: number, cx: number, cy: number) {
   const r: [number, number, number, number][] = s.rotated
     ? [
@@ -84,18 +103,20 @@ export function shapeRects(s: GuideSection, S: number, cx: number, cy: number) {
         [-s.hx, s.hy - s.tf, 2 * s.hx, s.tf],
         [-s.tw / 2, -s.hy, s.tw, 2 * s.hy],
       ];
-  return r.map(([x, y, w, h], i) => (
-    <rect key={i} x={cx + x * S} y={cy - (y + h) * S} width={w * S} height={h * S} />
-  ));
+  return r.map(([x, y, w, h], i) => {
+    const [x0, y0] = guidePt(s, x, y, S, cx, cy),
+      [x1, y1] = guidePt(s, x + w, y + h, S, cx, cy);
+    return <rect key={i} x={Math.min(x0, x1)} y={Math.min(y0, y1)} width={Math.abs(x1 - x0)} height={Math.abs(y1 - y0)} />;
+  });
 }
 
 // The section as ONE polygon (fill + stroke); shapeRects is only for clip paths, where overlaps do not show.
 export function ShapePolygon({ s, S, cx, cy, ...rest }: { s: GuideSection; S: number; cx: number; cy: number } & React.SVGProps<SVGPolygonElement>) {
-  return <polygon points={guideOutline(s).map(([x, y]) => `${(cx + x * S).toFixed(1)},${(cy - y * S).toFixed(1)}`).join(" ")} strokeLinejoin="round" {...rest} />;
+  return <polygon points={guideOutline(s).map(([x, y]) => guidePt(s, x, y, S, cx, cy).map(fx).join(",")).join(" ")} strokeLinejoin="round" {...rest} />;
 }
 
-const pts = (poly: [number, number][], S: number, cx: number, cy: number) =>
-  poly.map(([x, y]) => `${(cx + x * S).toFixed(1)},${(cy - y * S).toFixed(1)}`).join(" ");
+const pts = (poly: [number, number][], s: GuideSection, S: number, cx: number, cy: number) =>
+  poly.map(([x, y]) => guidePt(s, x, y, S, cx, cy).map(fx).join(",")).join(" ");
 
 const ZERO = SIGMA_EPS;
 
@@ -105,8 +126,8 @@ function Zones({ k, s, S, cx, cy, clipId }: { k: Plane; s: GuideSection; S: numb
     cp = halfPlanePolygon(k, s, -1);
   return (
     <>
-      {tp.length > 2 && <polygon points={pts(tp, S, cx, cy)} fill={TENS} fillOpacity=".3" clipPath={`url(#${clipId})`} />}
-      {cp.length > 2 && <polygon points={pts(cp, S, cx, cy)} fill={COMP} fillOpacity=".3" clipPath={`url(#${clipId})`} />}
+      {tp.length > 2 && <polygon points={pts(tp, s, S, cx, cy)} fill={TENS} fillOpacity=".3" clipPath={`url(#${clipId})`} />}
+      {cp.length > 2 && <polygon points={pts(cp, s, S, cx, cy)} fill={COMP} fillOpacity=".3" clipPath={`url(#${clipId})`} />}
     </>
   );
 }
@@ -120,6 +141,31 @@ function MainFigure({ k, s }: { k: Plane; s: GuideSection }) {
   const cs = guideCorners(k, s),
     best = criticalCorner(cs),
     seg = neutralSegment(k, s);
+  const view = guideView(s),
+    [sw, sh] = screenHalf(s);
+  const P = (x: number, y: number) => guidePt(s, x, y, S, cx, cy);
+  // the E.N. label goes below its lower end, clear of the corner values
+  const enLabel = seg ? (P(...seg[0])[1] >= P(...seg[1])[1] ? P(...seg[0]) : P(...seg[1])) : [0, 0];
+  // the name of each axis goes at its POSITIVE end, wherever the view puts it
+  const axisLabel = (name: "x" | "y", ax: number, ay: number) => {
+    const [r, u] = toView(view, ax, ay);
+    const horizontal = Math.abs(r) > 0.5;
+    const ex = cx + r * 7.3 * S,
+      ey = cy - u * 7.3 * S;
+    return (
+      <text
+        key={name}
+        data-axis-label={name}
+        x={horizontal ? ex + (r > 0 ? 4 : -4) : ex + 6}
+        y={horizontal ? ey + 4 : ey + (u > 0 ? -5 : 14)}
+        textAnchor={horizontal && r < 0 ? "end" : "start"}
+        fontSize="13"
+        className="fill-stone-600 dark:fill-stone-300"
+      >
+        {name.toUpperCase()}
+      </text>
+    );
+  };
   return (
     <svg viewBox="0 0 560 430" className="h-auto w-full" role="img" aria-label={t("cut.sim.aria")} data-testid="cut-main">
       <defs>
@@ -127,23 +173,23 @@ function MainFigure({ k, s }: { k: Plane; s: GuideSection }) {
       </defs>
       <ShapePolygon s={s} S={S} cx={cx} cy={cy} className="fill-stone-200 dark:fill-stone-700" />
       <Zones k={k} s={s} S={S} cx={cx} cy={cy} clipId="cut-clip-main" />
-      <rect x={cx - s.hx * S} y={cy - s.hy * S} width={2 * s.hx * S} height={2 * s.hy * S} fill="none" className="stroke-stone-400" strokeDasharray="4 4" />
+      <rect x={cx - sw * S} y={cy - sh * S} width={2 * sw * S} height={2 * sh * S} fill="none" className="stroke-stone-400" strokeDasharray="4 4" />
       <ShapePolygon s={s} S={S} cx={cx} cy={cy} fill="none" className="stroke-stone-800 dark:stroke-stone-200" strokeWidth="1.5" />
       <g className="stroke-stone-400" strokeWidth="1">
         <line x1={cx - 7.3 * S} y1={cy} x2={cx + 7.3 * S} y2={cy} />
         <line x1={cx} y1={cy + 7.3 * S} x2={cx} y2={cy - 7.3 * S} />
       </g>
-      <text x={cx + 7.3 * S + 4} y={cy + 4} fontSize="13" className="fill-stone-600 dark:fill-stone-300">X</text>
-      <text x={cx - 4} y={cy - 7.3 * S - 5} fontSize="13" className="fill-stone-600 dark:fill-stone-300">Y</text>
+      {axisLabel("x", 1, 0)}
+      {axisLabel("y", 0, 1)}
       {seg && (
         <>
-          <line x1={cx + seg[0][0] * S} y1={cy - seg[0][1] * S} x2={cx + seg[1][0] * S} y2={cy - seg[1][1] * S} stroke={EN} strokeWidth="2.5" />
+          <line x1={P(...seg[0])[0]} y1={P(...seg[0])[1]} x2={P(...seg[1])[0]} y2={P(...seg[1])[1]} stroke={EN} strokeWidth="2.5" />
           <text
-            x={cx + seg[1][0] * S + (seg[1][0] >= 0 ? 8 : -8)}
-            y={cy - seg[1][1] * S + (seg[1][1] >= 0 ? -6 : 14)}
+            x={enLabel[0] + (enLabel[0] >= cx ? 8 : -8)}
+            y={enLabel[1] + 16}
             fontSize="13"
             fontWeight="600"
-            textAnchor={seg[1][0] >= 0 ? "start" : "end"}
+            textAnchor={enLabel[0] >= cx ? "start" : "end"}
             fill={EN}
           >
             {t("cut.en.short")}
@@ -151,11 +197,10 @@ function MainFigure({ k, s }: { k: Plane; s: GuideSection }) {
         </>
       )}
       {cs.map((q, i) => {
-        const px = cx + q.x * S,
-          py = cy - q.y * S,
+        const [px, py] = P(q.x, q.y),
           col = q.sigma < 0 ? COMP : TENS,
-          up = q.y > 0,
-          right = q.x > 0,
+          up = py < cy, // on the upper half of the screen
+          right = px > cx,
           tx = px + (right ? 14 : -14),
           anchor = right ? "start" : "end";
         return (
@@ -180,6 +225,8 @@ function MiniFigure({ f, s, label, signs, id }: { f: Plane; s: GuideSection; lab
   const S = 9,
     cx = 70,
     cy = 70;
+  const [sw, sh] = screenHalf(s);
+  const view = guideView(s);
   return (
     <svg viewBox="0 0 140 140" className="mx-auto h-auto w-full max-w-[200px]" role="img" aria-label={label}>
       <defs>
@@ -187,17 +234,21 @@ function MiniFigure({ f, s, label, signs, id }: { f: Plane; s: GuideSection; lab
       </defs>
       <ShapePolygon s={s} S={S} cx={cx} cy={cy} className="fill-stone-200 dark:fill-stone-700" />
       <Zones k={f} s={s} S={S} cx={cx} cy={cy} clipId={id} />
-      <rect x={cx - s.hx * S} y={cy - s.hy * S} width={2 * s.hx * S} height={2 * s.hy * S} fill="none" className="stroke-stone-400" strokeDasharray="3 3" />
+      <rect x={cx - sw * S} y={cy - sh * S} width={2 * sw * S} height={2 * sh * S} fill="none" className="stroke-stone-400" strokeDasharray="3 3" />
       <ShapePolygon s={s} S={S} cx={cx} cy={cy} fill="none" className="stroke-stone-800 dark:stroke-stone-200" />
       <g className="stroke-stone-400" strokeWidth=".8">
         <line x1="6" y1="70" x2="134" y2="70" />
         <line x1="70" y1="134" x2="70" y2="6" />
       </g>
-      {signs.map(([x, y, v], i) => (
-        <text key={i} x={x} y={y} fontSize="22" fontWeight="600" textAnchor="middle" fill={v < 0 ? COMP : TENS}>
+      {signs.map(([ox, oy, v], i) => {
+        // (ox, oy): offset from the centre in the section's own x (right) / y (up); the view places it
+        const [r, u] = toView(view, ox, oy);
+        return (
+        <text key={i} x={cx + r} y={cy - u + 8} fontSize="22" fontWeight="600" textAnchor="middle" fill={v < 0 ? COMP : TENS}>
           {v < 0 ? "−" : "+"}
         </text>
-      ))}
+        );
+      })}
     </svg>
   );
 }
@@ -349,21 +400,21 @@ function ThreeEffects({ k, s }: { k: Plane; s: GuideSection }) {
     {
       title: t("cut.eff.n"),
       f: { a: 0, b: 0, c: k.c },
-      signs: (k.c === 0 ? [] : [[70, 78, col(k.c)]]) as [number, number, number][],
+      signs: (k.c === 0 ? [] : [[0, 0, col(k.c)]]) as [number, number, number][],
       note: k.c === 0 ? t("cut.eff.none") : k.c < 0 ? t("cut.eff.n.comp") : t("cut.eff.n.tens"),
       id: "cut-clip-n",
     },
     {
       title: t("cut.eff.mx"),
       f: { a: 0, b: k.b, c: 0 },
-      signs: (k.b === 0 ? [] : [[104, 40, col(k.b)], [104, 112, -col(k.b)]]) as [number, number, number][],
+      signs: (k.b === 0 ? [] : [[34, 38, col(k.b)], [34, -34, -col(k.b)]]) as [number, number, number][],
       note: k.b === 0 ? t("cut.eff.none") : k.b < 0 ? t("cut.eff.mx.top") : t("cut.eff.mx.bottom"),
       id: "cut-clip-mx",
     },
     {
       title: t("cut.eff.my"),
       f: { a: k.a, b: 0, c: 0 },
-      signs: (k.a === 0 ? [] : [[36, 78, -col(k.a)], [104, 78, col(k.a)]]) as [number, number, number][],
+      signs: (k.a === 0 ? [] : [[-34, 0, -col(k.a)], [34, 0, col(k.a)]]) as [number, number, number][],
       note: k.a === 0 ? t("cut.eff.none") : k.a < 0 ? t("cut.eff.my.right") : t("cut.eff.my.left"),
       id: "cut-clip-my",
     },
@@ -439,7 +490,10 @@ export function ResultantFigure() {
   const { st, face } = useLab();
   const s = FACES[face];
   const k = plane(st.N, st.Mx, st.My, s);
-  const r = resultantGuide(k, s, 11);
+  // the diagram is built in screen coordinates of the face's view, so "down the screen" is the picture's
+  const view = guideView(s);
+  const vs = viewSection(s, view);
+  const r = resultantGuide(viewPlane(k, view), vs, 11);
   if (!r) {
     // σ is the same everywhere (zero, or only N): there is no E.N. and so no diagram
     return (
@@ -499,7 +553,7 @@ export function ResultantFigure() {
   const ang = (Math.atan2(-r.u[1], r.u[0]) * 180) / Math.PI;
   const baseAngle = ang > 90 ? ang - 180 : ang < -90 ? ang + 180 : ang; // keep the text upright
   const all: [number, number][] = [
-    [-s.hx, -s.hy], [s.hx, s.hy], ...(enNear ? [b0, enEnd] : []), at(tLo - 1.5), at(tHi + 1.5), par(r.hi).to, par(r.lo).to, ord(r.hi.t), ord(r.lo.t),
+    [-vs.hx, -vs.hy], [vs.hx, vs.hy], ...(enNear ? [b0, enEnd] : []), at(tLo - 1.5), at(tHi + 1.5), par(r.hi).to, par(r.lo).to, ord(r.hi.t), ord(r.lo.t),
     [lh.x + (lh.anchor === "start" ? 14 : -14), lh.y], [ll.x + (ll.anchor === "start" ? 14 : -14), ll.y],
   ];
   const xs = all.map((q) => P(q[0], q[1])[0]),
@@ -509,7 +563,7 @@ export function ResultantFigure() {
     y0 = Math.min(...ys) - M,
     w = Math.max(...xs) - Math.min(...xs) + 2 * M + 40,
     h = Math.max(...ys) - Math.min(...ys) + 2 * M;
-  const outline = guideOutline(s).map(([x, y]) => f(P(x, y))).join(" ");
+  const outline = guideOutline(s).map(([x, y]) => f(P(...toView(view, x, y)))).join(" ");
   const line = (a: [number, number], b: [number, number], props: React.SVGProps<SVGLineElement>) => {
     const A = P(a[0], a[1]),
       B = P(b[0], b[1]);
