@@ -32,6 +32,7 @@ export function isModel3D(m: unknown): m is FrameModel3D {
     if (!str(e.n1) || !str(e.n2) || e.n1 === e.n2 || !nodes.has(e.n1) || !nodes.has(e.n2)) return false;
     if (e.profile !== undefined && typeof e.profile !== "string") return false;
     if (e.rotated !== undefined && typeof e.rotated !== "boolean") return false; // "false" would count as true
+    if (e.face !== undefined && e.face !== "auto") return false;
     members.add(e.id);
   }
   const loads = new Set<string>(); // the editor keys and removes loads by id

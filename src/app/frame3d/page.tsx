@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 import { GitHubLink } from "@/components/GitHubLink";
 import { SettingsPanel } from "@/components/SettingsPanel";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { solveModel3D } from "@/lib/solve3d";
+import { resolveFaces } from "@/lib/autoFace";
 import { computeStress } from "@/lib/stress3d";
 import SectionCut, { CutState, resolveCut } from "@/components/SectionCut";
 import { PRESETS_3D } from "@/lib/presets3d";
@@ -61,16 +61,19 @@ export default function Frame3DPage() {
     setShareCopied(true);
     window.setTimeout(() => setShareCopied(false), 1800);
   }, [model]);
-  const solved = useMemo(() => solveModel3D(model), [model]);
+  // faces: members set to "auto" get their face (rotated) chosen here; everything downstream uses `resolved.model`
+  const resolved = useMemo(() => resolveFaces(model), [model]);
+  const solved = resolved.solved;
+  const rmodel = resolved.model;
   const stress = useMemo(
-    () => (solved && solved.result.stable ? computeStress(model, solved) : null),
-    [model, solved],
+    () => (solved && solved.result.stable ? computeStress(rmodel, solved) : null),
+    [rmodel, solved],
   );
   // the loaded model is a preset (by identity: any edit makes a new object, and the select goes back to its placeholder)
   const currentPreset = PRESETS_3D.find((p) => p.model === model)?.key ?? "";
   const peak = useMemo(
-    () => (solved && stress ? peakLocation(model, solved, stress) : null),
-    [model, solved, stress],
+    () => (solved && stress ? peakLocation(rmodel, solved, stress) : null),
+    [rmodel, solved, stress],
   );
   const fill = (text: string, vars: Record<string, string>) =>
     Object.entries(vars).reduce((acc, [k, v]) => acc.replace(`{${k}}`, v), text);
@@ -90,7 +93,7 @@ export default function Frame3DPage() {
             ),
             { node: peak.where.node },
           );
-  const cutRes = cut.on ? resolveCut(model, solved, cut) : null;
+  const cutRes = cut.on ? resolveCut(rmodel, solved, cut) : null;
   const cutMarker =
     cutRes && solved ? { member: cutRes.e, x: solved.stations[cutRes.e][cutRes.station].x } : null;
   const hasError = !solved || !solved.result.stable;
@@ -254,7 +257,7 @@ export default function Frame3DPage() {
             </button>
           </div>
           <div id="editor-panel" hidden={!panelOpen} className="flex-1 overflow-auto">
-            <Model3DEditor model={model} onChange={setModel} solved={solved} stress={stress} />
+            <Model3DEditor model={model} onChange={setModel} solved={solved} stress={stress} faces={resolved.choices} facesConverged={resolved.converged} />
           </div>
         </aside>
         <main className="flex flex-1 flex-wrap content-start items-start justify-center gap-3 overflow-auto bg-stone-100 p-2 dark:bg-stone-800">
@@ -286,7 +289,7 @@ export default function Frame3DPage() {
           {cut.on && (
             <section className="min-w-[380px] flex-1 basis-[420px] rounded border border-stone-200 bg-white p-3 dark:border-stone-600 dark:bg-stone-900" style={{ maxWidth: panelOpen ? 580 : 780 }}>
               <h2 className="mb-2 text-sm font-semibold">{t("f3d.cut.title")}</h2>
-              <SectionCut model={model} solved={solved} stress={stress} cut={cut} onChange={setCut} />
+              <SectionCut model={rmodel} solved={solved} stress={stress} cut={cut} onChange={setCut} />
             </section>
           )}
         </main>

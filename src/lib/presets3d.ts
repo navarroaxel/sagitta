@@ -247,9 +247,12 @@ const columnOverhang: FrameModel3D = {
 
 // examples/column-3d-fixed-kn-q-p.svg — 5 m column fixed at A, free at B. q = 3 kN/m along +X over the
 // whole column (Q = 15 kN) and P = 2 kN along +Y at B. The exercise gives no section: IPB 200 is the
-// lightest IPB that passes the normal-stress check at 14 kN/cm², strong axis against the larger moment
-// (M_y = 37.5 kN·m at the base vs M_x = 10 kN·m): unrotated, σ max ≈ 11.58 kN/cm² at the base (IPB 180 gives
-// 15.43, which fails; rotated it would need an IPB 240, σ 12.55). Shear is not checked.
+// lightest IPB that passes the normal-stress check at 14 kN/cm², strong axis against the larger moment.
+// At the base the moments are, in the LOCAL triad of the course (x = −Y, y = +X: the ones the app and the
+// professor's diagrams use), Mx = −37.5 and My = 10 kN·m, so |Mx| > |My| → face 1 (unrotated); in the
+// GLOBAL axes the reactions read M_x = 10 and M_y = 37.5 kN·m, the other way round. Unrotated, σ max ≈ 11.58
+// kN/cm² at the base (IPB 180 gives 15.43, which fails; this IPB 200 turned gives 20.50, and rotated it would
+// need an IPB 240, σ 12.55). Shear is not checked.
 const columnQP: FrameModel3D = {
   nodes: [
     { id: "A", x: 0, y: 0, z: 0, support: "fixed" },

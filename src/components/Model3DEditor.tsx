@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { FrameModel3D, FrameNode3D, Load3D, Material3D, Member3D, Support3D } from "@/lib/types3d";
 import { SolveOutput3D } from "@/lib/solve3d";
 import Results3DPanel from "@/components/Results3DPanel";
+import type { FaceChoice } from "@/lib/autoFace";
 import { IPN_PROFILES, IPB_PROFILES } from "@/lib/profiles";
 import { StressResult } from "@/lib/stress3d";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -55,11 +56,15 @@ export default function Model3DEditor({
   onChange,
   solved,
   stress = null,
+  faces,
+  facesConverged = true,
 }: {
   model: FrameModel3D;
   onChange: (m: FrameModel3D) => void;
   solved: SolveOutput3D | null;
   stress?: StressResult | null;
+  faces?: (FaceChoice | null)[]; // the automatic choice of each `auto` member (autoFace.ts)
+  facesConverged?: boolean;
 }) {
   const { t } = useLanguage();
   const [tab, setTab] = useState<Tab>("nodes");
@@ -208,7 +213,11 @@ export default function Model3DEditor({
                     aria-label={`${m.id} profile`}
                     className={`${selectCls} flex-1`}
                     value={m.profile ?? ""}
-                    onChange={(e) => setMember(i, { profile: e.target.value || undefined })}
+                    onChange={(e) => {
+                      const profile = e.target.value || undefined;
+                      // a member given its first profile starts in Auto face
+                      setMember(i, m.rotated === undefined && m.face === undefined && profile ? { profile, face: "auto" } : { profile });
+                    }}
                   >
                     <option value="">{t("f3d.members.profile_none")}</option>
                     <optgroup label="IPN">
@@ -223,14 +232,25 @@ export default function Model3DEditor({
                     </optgroup>
                   </select>
                   <label className="flex items-center gap-1" title={t("f3d.members.rotate_title")}>
-                    <input
-                      type="checkbox"
-                      aria-label={`${m.id} rotated`}
-                      checked={!!m.rotated}
+                    {t("f3d.face")}
+                    <select
+                      aria-label={`${m.id} face`}
+                      className={`${inputBaseCls} w-24`}
+                      value={m.face === "auto" ? "auto" : m.rotated ? "2" : "1"}
                       disabled={!m.profile}
-                      onChange={(e) => setMember(i, { rotated: e.target.checked })}
-                    />
-                    {t("f3d.members.rotate")}
+                      onChange={(e) =>
+                        setMember(
+                          i,
+                          e.target.value === "auto"
+                            ? { face: "auto" }
+                            : { face: undefined, rotated: e.target.value === "2" },
+                        )
+                      }
+                    >
+                      <option value="auto">{t("f3d.face.auto")}</option>
+                      <option value="1">{t("f3d.face.1")}</option>
+                      <option value="2">{t("f3d.face.2")}</option>
+                    </select>
                   </label>
                 </div>
               </div>
@@ -436,7 +456,7 @@ export default function Model3DEditor({
           </div>
         )}
 
-        {tab === "results" && <Results3DPanel model={model} solved={solved} stress={stress} />}
+        {tab === "results" && <Results3DPanel model={model} solved={solved} stress={stress} faces={faces} facesConverged={facesConverged} />}
       </div>
     </div>
   );
