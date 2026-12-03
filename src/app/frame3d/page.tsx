@@ -14,7 +14,7 @@ import { computeStress } from "@/lib/stress3d";
 import SectionCut, { CutState, resolveCut } from "@/components/SectionCut";
 import { PRESETS_3D } from "@/lib/presets3d";
 import { modelFromQuery3D, shareQuery3D } from "@/lib/share3d";
-import { peakLocation } from "@/lib/peakLocation";
+import { criticalCut, peakLocation } from "@/lib/peakLocation";
 import { DIAGRAMS_3D, Diagram3D } from "@/lib/results3d";
 import { FrameModel3D } from "@/lib/types3d";
 
@@ -216,7 +216,14 @@ export default function Frame3DPage() {
             type="checkbox"
             aria-label={t("f3d.cut.toggle")}
             checked={cut.on}
-            onChange={() => setCut((c) => ({ ...c, on: !c.on }))}
+            onChange={() =>
+              // opening the cut puts it on the critical section (largest |σ| of the model)
+              setCut((c) => {
+                if (c.on) return { ...c, on: false };
+                const crit = solved && stress ? criticalCut(solved, stress, rmodel) : null;
+                return crit ? { on: true, member: crit.member, t: crit.t } : { ...c, on: true };
+              })
+            }
           />
           {t("f3d.cut.toggle")}
         </label>

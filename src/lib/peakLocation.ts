@@ -15,6 +15,26 @@ export interface PeakLocation {
     | { kind: "constant" }; // σ does not change along the bar
 }
 
+// The cut that shows the critical section: the member with the largest ratio and the position of its
+// largest |σ| as a fraction t (0..1) of its z axis, the same `t` the cut's slider uses.
+export function criticalCut(
+  solved: SolveOutput3D,
+  stress: StressResult,
+  model: FrameModel3D,
+): { member: string; t: number } | null {
+  let best = -1,
+    bestRatio = -1;
+  stress.forEach((s, e) => {
+    if (s && s.ratio > bestRatio) {
+      bestRatio = s.ratio;
+      best = e;
+    }
+  });
+  if (best < 0) return null;
+  const L = solved.result.geo[best].L;
+  return { member: model.members[best].id, t: L > 0 ? stress[best]!.max.z / L : 0 };
+}
+
 const AT_NODE = 1e-3; // m: closer than this to a node counts as being at it
 
 export function peakLocation(
