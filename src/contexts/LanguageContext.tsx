@@ -4415,7 +4415,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s6.kicker":
     "Instalación",
   "cas.s6.title":
-    "Cómo llevarlos a la calculadora",
+    "Cómo bajarlos a la calculadora",
   "cas.s6.p1":
     "Bajá los archivos .g1m del repositorio, conectá la calculadora por USB en modo almacenamiento masivo y copialos en la carpeta @MainMem. O escribí un listado a mano en el modo PRGM: el repositorio tiene cada uno como texto plano.",
   "cas.s6.repo":
