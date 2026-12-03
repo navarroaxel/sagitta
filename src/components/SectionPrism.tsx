@@ -3,12 +3,16 @@
 import React, { useMemo } from "react";
 import {
   SIGMA_EPS,
+  CutView,
   SectionCutData,
   StressField,
   memberStressField,
   sectionOutline,
   sectionRects,
   stressAt,
+  fromView,
+  toView,
+  viewOfFace,
 } from "@/lib/sectionCut";
 import type { Profile } from "@/lib/profiles";
 import type { Station3D } from "@/lib/sampling3d";
@@ -18,8 +22,10 @@ import FullscreenFigure from "./FullscreenFigure";
 import { useColors } from "@/contexts/ColorContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-// Oblique view of the whole member: x right, y up, z (the member's axis) receding up and to the
-// right, z = 0 at the front end. The sides are painted with σ at every z (so you see it vary along
+// Oblique view of the whole member, with x and y placed as in the section's plane figures (`CutView`)
+// and z (the member's axis) coming towards the viewer: the member recedes up and to the right, z = L
+// at the front end and z = 0 at the far end (the section is seen from outside the face of the part
+// that is kept, as in the plane figures). The sides are painted with σ at every z (so you see it vary along
 // the member, e.g. the column's base against its top); the plate that slides along z with the
 // slider is the cut, painted with the σ of that section. Tension and compression fibres use the
 // app's tension / compression colours, the opacity proportional to |σ| / the member's largest |σ|.
@@ -54,6 +60,7 @@ const PrismSides = React.memo(function PrismSides({
   sMax,
   tension,
   compression,
+  view,
 }: {
   profile: Profile;
   rotated: boolean;
@@ -65,6 +72,7 @@ const PrismSides = React.memo(function PrismSides({
   sMax: number;
   tension: string;
   compression: string;
+  view: CutView;
 }) {
   const scr = (xMm: number, yMm: number, f = 0): [number, number] => [
     CX + xMm * s + offX * f,
@@ -80,7 +88,8 @@ const PrismSides = React.memo(function PrismSides({
           fill: v >= 0 ? tension : compression,
           fillOpacity: 0.12 + 0.83 * Math.min(1, Math.abs(v) / sMax),
         };
-  const outline = sectionOutline(profile, rotated);
+  // everything below works in SCREEN coordinates (right, up), in mm
+  const outline = sectionOutline(profile, rotated).map(([x, y]) => toView(view, x, y));
   const cw = outline.reduce((acc, [x1, y1], i) => {
     const [x2, y2] = outline[(i + 1) % outline.length];
     return acc + (x2 - x1) * (y2 + y1);
@@ -113,11 +122,8 @@ const PrismSides = React.memo(function PrismSides({
       for (let j = 0; j < N_Z; j++) {
         const f0 = j / N_Z,
           f1 = (j + 1) / N_Z;
-        const v = field.at(
-          (xa + xb) / 2000,
-          (ya + yb) / 2000,
-          ((f0 + f1) / 2) * L,
-        );
+        const [fx, fy] = fromView(view, (xa + xb) / 2000, (ya + yb) / 2000);
+        const v = field.at(fx, fy, (1 - (f0 + f1) / 2) * L); // depth f = 0 is the front, z = L
         sides.push(
           <polygon
             key={`s${i}-${k}-${j}`}
@@ -144,6 +150,7 @@ export default function SectionPrism({
   controls,
   stations,
   L,
+  view: viewProp,
 }: {
   data: SectionCutData;
   loads?: SectionLoad[];
@@ -151,7 +158,9 @@ export default function SectionPrism({
   controls?: React.ReactNode; // shown inside the figure while it is full screen
   stations: Station3D[]; // the member's stations: σ(z) comes from them
   L: number; // member length, m
+  view?: CutView; // orientation of x and y (default: the face's own)
 }) {
+  const view = viewProp ?? viewOfFace(data.rotated);
   const { t } = useLanguage();
   const colors = useColors();
   const p = data.profile;
@@ -170,7 +179,10 @@ export default function SectionPrism({
   // local triad underneath, so no entry is clipped and none runs into the triad
   const Hs = Math.max(H, 126 + Math.max(loads.length - 1, 0) * 56 + 30 + 95);
   const dH = Hs - H;
-  const zf = L > 0 ? Math.min(1, Math.max(0, data.z / L)) : 0; // where the cut is, 0..1 along the member
+  const zf = L > 0 ? Math.min(1, Math.max(0, data.z / L)) : 0; // where the cut is, 0..1 along z
+  const fd = 1 - zf; // its depth on the screen: z = L is the front end (depth 0), z = 0 the far end
+  const sw = (view === "yx" ? data.halfY : data.halfX) * 1000, // half extents on the screen, mm
+    sh = (view === "yx" ? data.halfX : data.halfY) * 1000;
 
   const sig = (xMm: number, yMm: number) =>
     stressAt(data, xMm / 1000, yMm / 1000);
@@ -190,7 +202,12 @@ export default function SectionPrism({
     ps.map(([a, b]) => `${a},${b}`).join(" ");
 
   // side faces: outline edges whose outward normal tilts toward the receding direction
-  const outline = sectionOutline(p, data.rotated);
+  // everything below works in SCREEN coordinates (right, up), in mm; `scrXY` takes section coordinates
+  const outline = sectionOutline(p, data.rotated).map(([x, y]) => toView(view, x, y));
+  const scrXY = (xMm: number, yMm: number, f = 0): [number, number] => {
+    const [r, u] = toView(view, xMm, yMm);
+    return scr(r, u, f);
+  };
   const cw = outline.reduce((acc, [x1, y1], i) => {
     const [x2, y2] = outline[(i + 1) % outline.length];
     return acc + (x2 - x1) * (y2 + y1);
@@ -202,7 +219,13 @@ export default function SectionPrism({
     sigmaOf: (xMm: number, yMm: number) => number,
   ) => {
     const cells: React.ReactElement[] = [];
-    sectionRects(p, data.rotated).forEach(([x0, y0, x1, y1], r) => {
+    sectionRects(p, data.rotated).forEach(([sx0, sy0, sx1, sy1], r) => {
+      // the rectangle on the screen (a view only permutes / flips the axes)
+      const [pa, pb] = [toView(view, sx0, sy0), toView(view, sx1, sy1)];
+      const x0 = Math.min(pa[0], pb[0]),
+        x1 = Math.max(pa[0], pb[0]),
+        y0 = Math.min(pa[1], pb[1]),
+        y1 = Math.max(pa[1], pb[1]);
       const long = Math.max(x1 - x0, y1 - y0);
       const nx = Math.max(1, Math.round(((x1 - x0) / long) * N_FRONT)),
         ny = Math.max(1, Math.round(((y1 - y0) / long) * N_FRONT));
@@ -221,7 +244,7 @@ export default function SectionPrism({
                 scr(xb, yb, f),
                 scr(xa, yb, f),
               )}
-              {...paint(sigmaOf((xa + xb) / 2, (ya + yb) / 2))}
+              {...paint(sigmaOf(...fromView(view, (xa + xb) / 2, (ya + yb) / 2)))}
               stroke="none"
             />,
           );
@@ -229,10 +252,10 @@ export default function SectionPrism({
     });
     return cells;
   };
-  const front = plate("f", zf, sig); // the cut
-  const cutC = scr(0, 0, zf); // centroid of the cut
+  const front = plate("f", fd, sig); // the cut
+  const cutC = scr(0, 0, fd); // centroid of the cut
   const startOutline = pts(...outline.map(([x, y]) => scr(x, y)));
-  const cutOutline = pts(...outline.map(([x, y]) => scr(x, y, zf)));
+  const cutOutline = pts(...outline.map(([x, y]) => scr(x, y, fd)));
   const backOutline = pts(...outline.map(([x, y]) => scr(x, y, 1)));
   const lbl: [number, number][] = [
     [data.halfX, data.halfY],
@@ -267,6 +290,7 @@ export default function SectionPrism({
             sMax={sMax}
             tension={colors.tension}
             compression={colors.compression}
+            view={view}
           />
           {outline.map(([x, y], i) => {
             const [x2, y2] = outline[(i + 1) % outline.length];
@@ -316,17 +340,17 @@ export default function SectionPrism({
             />
             <text
               data-testid="prism-z0-label"
-              x={scr(-data.halfX * 1000, -data.halfY * 1000)[0] - 8}
-              y={scr(-data.halfX * 1000, -data.halfY * 1000)[1] + 34}
-              textAnchor="end"
+              x={scr(sw, sh, 1)[0] + 12}
+              y={scr(sw, sh, 1)[1] - 24}
               stroke="none"
             >
               z = 0
             </text>
             <text
               data-testid="prism-zL-label"
-              x={scr(data.halfX * 1000, data.halfY * 1000, 1)[0] + 12}
-              y={scr(data.halfX * 1000, data.halfY * 1000, 1)[1] - 24}
+              x={scr(-sw, -sh)[0] - 8}
+              y={scr(-sw, -sh)[1] + 34}
+              textAnchor="end"
               stroke="none"
             >
               z = {L.toFixed(2)} m
@@ -347,10 +371,8 @@ export default function SectionPrism({
               );
               const k = (0.6 * MAX_ARROW) / big;
               // in-plane part plus the axial one (z, drawn as the plate's z arrow is): a purely axial q has arrows too
-              const v: P2 = [
-                (l.force[0] + l.force[2] * DX) * k,
-                -(l.force[1] + l.force[2] * DY) * k,
-              ];
+              const [fr, fu] = toView(view, l.force[0], l.force[1]);
+              const v: P2 = [(fr - l.force[2] * DX) * k, -(fu - l.force[2] * DY) * k]; // +z comes towards the viewer
               const d = unit2(v);
               if (!d || Math.hypot(...v) < 6 || L <= 0) return null;
               const zEnd = Math.min(zb, data.z); // the loaded part that is on the free body: z in [za, zEnd]
@@ -360,7 +382,7 @@ export default function SectionPrism({
                 <g key={`span-${l.id}`} data-testid={`prism-q-span-${l.id}`}>
                   {Array.from({ length: n }, (_, i) => {
                     const z = n === 1 ? za : za + (len * i) / (n - 1);
-                    const tip = scr(0, 0, z / L);
+                    const tip = scr(0, 0, 1 - z / L);
                     return (
                       <g key={i} data-z={z.toFixed(4)}>
                         <line
@@ -399,16 +421,16 @@ export default function SectionPrism({
             <line
               data-testid="prism-neutral"
               x1={
-                scr(data.neutral[0][0] * 1000, data.neutral[0][1] * 1000, zf)[0]
+                scrXY(data.neutral[0][0] * 1000, data.neutral[0][1] * 1000, fd)[0]
               }
               y1={
-                scr(data.neutral[0][0] * 1000, data.neutral[0][1] * 1000, zf)[1]
+                scrXY(data.neutral[0][0] * 1000, data.neutral[0][1] * 1000, fd)[1]
               }
               x2={
-                scr(data.neutral[1][0] * 1000, data.neutral[1][1] * 1000, zf)[0]
+                scrXY(data.neutral[1][0] * 1000, data.neutral[1][1] * 1000, fd)[0]
               }
               y2={
-                scr(data.neutral[1][0] * 1000, data.neutral[1][1] * 1000, zf)[1]
+                scrXY(data.neutral[1][0] * 1000, data.neutral[1][1] * 1000, fd)[1]
               }
               stroke="#ca8a04"
               strokeWidth={2}
@@ -438,10 +460,10 @@ export default function SectionPrism({
             // a point load acts at its node (the member's end) and stays there; reactions and distributed
             // loads are drawn at the plate (what the cut balances)
             const o: P2 =
-              l.kind === "P" && L > 0 ? scr(0, 0, (l.z ?? 0) / L) : cutC;
+              l.kind === "P" && L > 0 ? scr(0, 0, 1 - (l.z ?? 0) / L) : cutC;
             const parts: { key: string; v: P2 }[] = [
-              { key: "xy", v: [l.force[0] * k, -l.force[1] * k] },
-              { key: "z", v: [l.force[2] * k * DX, -l.force[2] * k * DY] },
+              { key: "xy", v: [toView(view, l.force[0], l.force[1])[0] * k, -toView(view, l.force[0], l.force[1])[1] * k] },
+              { key: "z", v: [-l.force[2] * k * DX, l.force[2] * k * DY] }, // +z comes towards the viewer
             ];
             return (
               <g
@@ -485,10 +507,10 @@ export default function SectionPrism({
           {/* the most stressed corner: where the loads above end up (black ring with a white halo, to read over red) */}
           {Math.abs(data.critical.sigma) > SIGMA_EPS &&
             (() => {
-              const [px, py] = scr(
+              const [px, py] = scrXY(
                 data.critical.x * 1000,
                 data.critical.y * 1000,
-                zf,
+                fd,
               );
               return (
                 <g data-testid="prism-critical">
@@ -513,14 +535,15 @@ export default function SectionPrism({
             })()}
           {/* corner σ on the cut */}
           {data.corners.map((c, i) => {
-            const [px, py] = scr(lbl[i][0] * 1000, lbl[i][1] * 1000, zf);
+            const [px, py] = scrXY(lbl[i][0] * 1000, lbl[i][1] * 1000, fd);
+            const [lr, lu] = toView(view, lbl[i][0], lbl[i][1]); // which side of the screen the corner is on
             return (
               <text
                 key={i}
                 data-testid={`prism-corner-${i}`}
-                x={px + (lbl[i][0] > 0 ? 6 : -6)}
-                y={py + (lbl[i][1] > 0 ? -6 : 14)}
-                textAnchor={lbl[i][0] > 0 ? "start" : "end"}
+                x={px + (lr > 0 ? 6 : -6)}
+                y={py + (lu > 0 ? -6 : 14)}
+                textAnchor={lr > 0 ? "start" : "end"}
                 fontSize={11}
                 fontFamily="monospace"
                 fontWeight={700}
@@ -539,13 +562,13 @@ export default function SectionPrism({
               </text>
             );
           })}
-          {/* the section's own triad: x right, y up, z into the page (same colours as the canvas) */}
+          {/* the section's own triad in the chosen view; z comes towards the viewer, down-left (same colours as the canvas) */}
           <g data-testid="prism-local-axes" fontSize={12} fontWeight={700}>
             {(
               [
-                { name: "x", v: [1, 0] as P2, color: "#dc2626" },
-                { name: "y", v: [0, -1] as P2, color: "#16a34a" },
-                { name: "z", v: [DX, -DY] as P2, color: "#2563eb" },
+                { name: "x", v: [toView(view, 1, 0)[0], -toView(view, 1, 0)[1]] as P2, color: "#dc2626" },
+                { name: "y", v: [toView(view, 0, 1)[0], -toView(view, 0, 1)[1]] as P2, color: "#16a34a" },
+                { name: "z", v: [-DX, DY] as P2, color: "#2563eb" },
               ] as const
             ).map(({ name, v, color }) => {
               const d = unit2([...v] as P2)!;

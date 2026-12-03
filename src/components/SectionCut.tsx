@@ -182,6 +182,8 @@ export default function SectionCut({
     const [rr, uu] = toView(view, x, y);
     return [rr, -uu];
   };
+  // the end of the neutral axis that is lower on the screen: its label goes below it, clear of the corner values
+  const low = (n: [[number, number], [number, number]]) => (toPx(...n[0])[1] >= toPx(...n[1])[1] ? n[0] : n[1]);
   const dX = dirOf(1, 0),
     dY = dirOf(0, 1);
   const maxContrib = Math.max(
@@ -311,8 +313,8 @@ export default function SectionCut({
               strokeDasharray="7 4"
             />
             <text
-              x={toPx(...data.neutral[1])[0] + 6}
-              y={toPx(...data.neutral[1])[1] - 4}
+              x={toPx(...low(data.neutral))[0] + 6}
+              y={toPx(...low(data.neutral))[1] + 14}
               fontSize={10}
               fill="#a16207"
             >
@@ -403,8 +405,9 @@ export default function SectionCut({
           return (
             <g key={id}>
               <text
-                x={vertical ? CX + hw + 78 : CX - hw}
+                x={vertical ? CX + hw + 78 : CX - dir[0] * hw}
                 y={vertical ? CY - hh - 14 : CY + hh + 54}
+                textAnchor={vertical || dir[0] < 0 ? "start" : "end"}
                 fontSize={11}
                 fill={colors.ink}
               >
@@ -440,7 +443,7 @@ export default function SectionCut({
 
       <SectionResultant data={data} controls={fsControls} view={view} />
 
-      <SectionPrism data={data} loads={sectionLoads(model, solved, r.e, r.station)} unit={model.unit} controls={fsControls} stations={solved.stations[r.e]} L={r.L} />
+      <SectionPrism data={data} loads={sectionLoads(model, solved, r.e, r.station)} unit={model.unit} controls={fsControls} stations={solved.stations[r.e]} L={r.L} view={view} />
 
       <CheckEquation data={data} sigmaAdm={model.sigmaAdm} unit={model.unit} />
 

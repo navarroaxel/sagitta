@@ -390,14 +390,32 @@ describe("SectionCut prism shows σ along z", () => {
     fireEvent.change(screen.getByLabelText("cut position"), { target: { value: "1" } });
     expect(sidesOpacities().join()).toBe(sidesBefore); // σ(z) is a property of the member
     expect(plate()).not.toBe(plateBefore); // the plate moved…
-    expect(parseFloat(screen.getByTestId("prism-cut-marker").getAttribute("cx")!)).toBeGreaterThan(parseFloat(markerBefore!)); // …towards the back (z grows into the page)
+    expect(parseFloat(screen.getByTestId("prism-cut-marker").getAttribute("cx")!)).toBeLessThan(parseFloat(markerBefore!)); // …towards the front, down-left (z grows towards the viewer)
+  });
+
+  test("the prism's triad follows the view of the plane figures: x and y as there, z towards the viewer (down-left)", () => {
+    render(<Harness start={1} />);
+    const tipDir = (n: string) => {
+      const g = screen.getByTestId("prism-local-axes").querySelector(`[data-axis="${n}"]`)!;
+      const l = g.querySelector("line")!;
+      return [parseFloat(l.getAttribute("x2")!) - parseFloat(l.getAttribute("x1")!), parseFloat(l.getAttribute("y2")!) - parseFloat(l.getAttribute("y1")!)];
+    };
+    // auto, rotated column (face 2) = "yx": y to the right, x up
+    expect(tipDir("y")[0]).toBeGreaterThan(0);
+    expect(tipDir("x")[1]).toBeLessThan(0);
+    expect(tipDir("z")[0]).toBeLessThan(0); // z comes towards the viewer: down and to the left
+    expect(tipDir("z")[1]).toBeGreaterThan(0);
+    fireEvent.change(screen.getByTestId("cut-view"), { target: { value: "xy" } });
+    expect(tipDir("x")[0]).toBeLessThan(0); // "xy": x to the left, y up
+    expect(tipDir("y")[1]).toBeLessThan(0);
+    expect(tipDir("z")[0]).toBeLessThan(0);
   });
 
   test("the z axis is labelled with the member's ends", () => {
     render(<Harness start={1} />);
     const axis = screen.getByTestId("prism-z-axis").textContent!;
-    expect(axis).toContain("z = 0"); // the front end
-    expect(axis).toContain("z = 6.00 m"); // the other end: the 6 m column of the first preset
+    expect(axis).toContain("z = 0"); // the far end (z grows towards the viewer)
+    expect(axis).toContain("z = 6.00 m"); // the front end: the 6 m column of the first preset
   });
 });
 
