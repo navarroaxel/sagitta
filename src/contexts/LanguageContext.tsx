@@ -1941,7 +1941,7 @@ const EN = {
   "cas.s6.title":
     "Getting them onto the calculator",
   "cas.s6.p1":
-    "Download the .g1m files from the repository, connect the calculator by USB in mass-storage mode and copy them into the @MainMem folder. Or type a listing by hand in PRGM mode: the repository has each one as plain text.",
+    "Download the .g1m files from the latest release. On the fx-9860GIII, connect the calculator by USB in mass-storage mode and copy them into the @MainMem folder; on other models, transfer them with Casio's FA-124 software as your model's manual describes. Or type a listing by hand in PRGM mode: the repository has each one as plain text.",
   "cas.s6.release":
     "Latest release on GitHub",
   "cas.s6.repo":
@@ -4455,7 +4455,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s6.title":
     "Cómo bajarlos a la calculadora",
   "cas.s6.p1":
-    "Bajá los archivos .g1m del repositorio, conectá la calculadora por USB en modo almacenamiento masivo y copialos en la carpeta @MainMem. O escribí un listado a mano en el modo PRGM: el repositorio tiene cada uno como texto plano.",
+    "Bajá los archivos .g1m de la última release. En la fx-9860GIII, conectá la calculadora por USB en modo almacenamiento masivo y copialos en la carpeta @MainMem; en otros modelos, pasalos con el software FA-124 de Casio, como indica el manual de tu modelo. O escribí un listado a mano en el modo PRGM: el repositorio tiene cada uno como texto plano.",
   "cas.s6.release":
     "Última release en GitHub",
   "cas.s6.repo":

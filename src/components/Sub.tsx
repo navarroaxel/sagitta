@@ -74,7 +74,7 @@ export function SvgSub({ children }: { children: string }) {
           );
         if (tk.kind === "bold")
           return (
-            <tspan key={i} fontWeight="bold">
+            <tspan key={i} fontWeight="bold" dy={wasSub ? "-0.3em" : undefined}>
               {tk.text}
             </tspan>
           );
