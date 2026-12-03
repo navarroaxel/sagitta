@@ -57,6 +57,24 @@ describe("SectionCut", () => {
     expect(parseFloat(l.getAttribute("x2")!)).toBeLessThan(parseFloat(l.getAttribute("x1")!));
   });
 
+  test("the resultant names its axes x / y at their POSITIVE ends, in both views (never \"-x\")", () => {
+    render(<Harness start={1} />);
+    const lab = (n: string) => {
+      const el = document.querySelector(`[data-axis-label="${n}"]`)!;
+      return { text: el.textContent, x: parseFloat(el.getAttribute("x")!), y: parseFloat(el.getAttribute("y")!) };
+    };
+    // yx (auto for this rotated column): y at the right, x at the top
+    expect(lab("x").text).toBe("x");
+    expect(lab("y").text).toBe("y");
+    expect(lab("y").x).toBeGreaterThan(lab("x").x);
+    expect(lab("x").y).toBeLessThan(lab("y").y);
+    fireEvent.change(screen.getByTestId("cut-view"), { target: { value: "xy" } });
+    // xy: x at the left, y at the top
+    expect(lab("x").text).toBe("x");
+    expect(lab("x").x).toBeLessThan(lab("y").x);
+    expect(lab("y").y).toBeLessThan(lab("x").y);
+  });
+
   test("draws the three 'Z' diagrams and the neutral axis", () => {
     render(<Harness start={1} />);
     ["N", "Mx", "My"].forEach((d) => expect(screen.getByTestId(`cut-diagram-${d}`)).toBeTruthy());

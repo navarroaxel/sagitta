@@ -243,12 +243,29 @@ export default function SectionResultant({
         <polygon points={outline} fill="#e7e5e4" stroke={colors.ink} strokeWidth={1.5} />
         <line x1={CX - hw - 10} y1={CY} x2={CX + hw + 10} y2={CY} stroke="#a8a29e" strokeDasharray="4 3" />
         <line x1={CX} y1={CY - hh - 10} x2={CX} y2={CY + hh + 10} stroke="#a8a29e" strokeDasharray="4 3" />
-        <text x={CX + hw + 14} y={CY - 5} fontSize={11} fill={colors.dimensions}>
-          {view === "yx" ? "y" : "−x"}
-        </text>
-        <text x={CX + 5} y={CY - hh - 14} fontSize={11} fill={colors.dimensions}>
-          {view === "yx" ? "x" : "y"}
-        </text>
+        {/* the name of each axis goes at its POSITIVE end, wherever the view puts it */}
+        {(
+          [
+            ["x", 1, 0],
+            ["y", 0, 1],
+          ] as const
+        ).map(([name, ax, ay]) => {
+          const [rr, uu] = toView(view, ax, ay);
+          const horizontal = Math.abs(rr) > 0.5;
+          const len = (horizontal ? hw : hh) + 14;
+          return (
+            <text
+              key={name}
+              data-axis-label={name}
+              x={CX + rr * len + (horizontal ? (rr > 0 ? 0 : -9) : 5)}
+              y={CY - uu * len + (horizontal ? -5 : uu > 0 ? 0 : 10)}
+              fontSize={11}
+              fill={colors.dimensions}
+            >
+              {name}
+            </text>
+          );
+        })}
         {body}
       </svg>
       </FullscreenFigure>
