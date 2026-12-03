@@ -16,9 +16,15 @@ const STORE_EVENT = "sagitta:language-change";
 const EN = {
   "language.switch_aria": "Switch to Spanish",
 
-  "app.title": "Frame Diagram Simulator",
+  "app.title": "Internal Force Diagrams",
   "app.reset": "Reset",
   "app.export_svg": "Export SVG",
+  "tb.history": "History",
+  "tb.undo": "Undo",
+  "tb.redo": "Redo",
+  "tb.export": "Export",
+  "tb.view": "View",
+  "tb.scale": "Scale",
   "app.export_png": "Export PNG",
   "app.share": "Share",
   "app.share_copied": "Link copied!",
@@ -224,8 +230,8 @@ const EN = {
 
   "nav.guides": "Guides",
 
-  "f3d.title": "3D Frame Simulator",
-  "f3d.link": "3D frames",
+  "f3d.title": "3D Internal Forces and Section Cut",
+  "f3d.link": "3D Internal Forces and Section Cut",
   "f3d.reset": "Reset",
   "f3d.peak": "Largest |σ|: bar {member} ({profile}), {pct} % of σ adm — {where}",
   "f3d.peak.node_fixed": "at the fixed support {node}",
@@ -320,7 +326,7 @@ const EN = {
     "The whole member in 3D (z runs into the page, up and to the right; z = 0 is the front end). The sides are painted with σ at every z, so you see how it varies along the member; the plate that slides with the slider is the cut. Blue: distributed load; red: point load on the free end of the member, or (at a joint at the z = 0 end) what the rest of the structure hands to the member there; purple: support reaction — only those between the z = 0 end and the cut, which is the part the internal forces balance (the applied load shared with other members at a joint is not listed itself) — in the section's own axes (the axial part is drawn along z). Darker = larger |σ| (scaled by the member's largest); the ring marks the most stressed corner of the cut.",
   "f3d.cut.forces": "Forces at the cut",
   "f3d.cut.corner": "Corner",
-  "learn.link": "Learn the method",
+  "learn.link": "Tangent Method: sketch N, Q, M diagrams by hand",
   "learn.back": "← Home",
   "learn.title": "Tangent Method (Mohr's Theorems)",
   "learn.step": "Step",
@@ -359,8 +365,8 @@ const EN = {
   "quiz.link": "Quiz",
   "quiz.back": "← Home",
   "prof.link": "Steel profiles",
-  "ecc.link": "Eccentric load",
-  "cut.link": "Section cut guide",
+  "ecc.link": "Compound bending: eccentric load",
+  "cut.link": "Section Cut",
   "cut.kicker": "Oblique compound bending · section cut",
   "cut.title": "Where the compressed fibres are",
   "cut.lead": "The section-cut diagram is built from three things: the sign of σ at each corner, the neutral axis (E.N.) and the side of the E.N. where σ is negative. This page explains the idea and goes through the steps in the order you do them on paper, including which face of the profile to use, with the base of a clamped column as the worked example.",
@@ -642,18 +648,18 @@ const EN = {
   "quiz.more.materials": "2nd partial practice — Strength of Materials",
   "mq.title": "Strength of materials — multiple choice (39 Q)",
   "mq.intro":
-    "39 multiple-choice questions on the guides: axial load, bending, shear, state of stress, material properties, plane areas, deflection and buckling — graded instantly, with the reason for each answer.",
+    "39 multiple-choice questions on the guides: axial load, bending, shear, state of stress, material properties, plane areas, deflection and buckling — graded instantly, with justified answers.",
   "quiz.more.pt": "Estabilidad — 2nd partial (Nov 24, 2026)",
   "pt.title": "2nd partial (Nov 24, 2026) — multiple choice (25 Q)",
   "pt.intro":
-    "The 25 questions of the course's multiple-choice theory form, in Spanish as written, with immediate grading and the reason for each answer. The answer key is ours (the form has none): check it against your notes.",
+    "The 25 questions of the course's multiple-choice theory form, in Spanish as written, with immediate grading and justified answers. The answer key is ours (the form has none): check it against your notes.",
   "pt.marked": "answered",
   "pt.correct": "correct",
   "pt.reset": "Reset",
   "quiz.more.sim": "2nd partial mock — multiple choice",
   "sim.title": "2nd partial mock — multiple choice (25 Q)",
   "sim.intro":
-    "25 new questions built like the professor's form (same order of topics, 4 options, theory only: definitions, formulas and concepts), in Spanish, with immediate grading and the reason for each answer. Written by us from the guides, so it is a practice, not the real exam.",
+    "25 new questions built like the professor's form (same order of topics, 4 options, theory only: definitions, formulas and concepts), in Spanish, with immediate grading and justified answers. Written by us from the guides, so it is a practice, not the real exam.",
   "claudeQuiz.filter.all": "All",
   "claudeQuiz.filter.unanswered": "Unanswered only",
   "claudeQuiz.empty": "No questions match this filter.",
@@ -780,7 +786,7 @@ const EN = {
     "Definitions and procedure follow the UTN FRBA course notes; the simulator’s diagrams use the Argentina convention.",
 
   "flx.link":
-    "Bending",
+    "Bending: normal stress and neutral axis",
   "flx.title":
     "Bending (flexión)",
   "flx.lead":
@@ -881,7 +887,7 @@ const EN = {
     "Transcribed and ordered from the course notes “Flexión AMS 2020”; the equation numbers are the notes’.",
 
   "tor.link":
-    "Torsion",
+    "Torsion: shear stress, twist and shaft sizing",
   "tor.title":
     "Torsion of circular shafts",
   "tor.lead":
@@ -973,7 +979,7 @@ const EN = {
   "tor.footer":
     "Summarised and recomputed from Raffo, C. M., Estática y Resistencia de Materiales (ch. XXIII, Torsión); equation numbers are not kept.",
   "axl.link":
-    "Axial load",
+    "Axial load: σ = N/A and elongation",
   "axl.title":
     "Axial load (tension and compression)",
   "axl.lead":
@@ -1081,7 +1087,7 @@ const EN = {
   "axl.footer":
     "Transcribed from the handwritten course notes “Axil AMS”; numbers in the exercises were recomputed and agree with the notes.",
   "fla.link":
-    "Deflection",
+    "Deflection of beams",
   "fla.title":
     "Deflection of beams",
   "fla.lead":
@@ -1169,7 +1175,7 @@ const EN = {
   "fla.footer":
     "Transcribed from the handwritten course notes “Flecha AMS 2020”.",
   "shr.link":
-    "Shear in bending",
+    "Shear in bending: Jourawski",
   "shr.title":
     "Shear stresses in bending",
   "shr.lead":
@@ -1276,7 +1282,7 @@ const EN = {
     "Transcribed from the handwritten course notes “Tensiones de corte en la flexión”; the formulas are checked in the test suite (the stresses add up to {Q}).",
 
   "pln.link":
-    "Plane areas",
+    "Plane areas: centroid, inertia and Steiner",
   "pln.title":
     "Moments of plane areas",
   "pln.lead":
@@ -1425,7 +1431,7 @@ const EN = {
     "Transcribed from the course notes “Momentos de superficies planas”. The examples are checked in the test suite.",
 
   "pnd.link":
-    "Buckling",
+    "Buckling: Euler load and slenderness",
   "pnd.title":
     "Buckling (instability of equilibrium)",
   "pnd.lead":
@@ -1553,7 +1559,7 @@ const EN = {
   "pnd.footer":
     "Transcribed from the handwritten course notes “Pandeo AMS”; the numbers in the exercises were recomputed and agree with the notes.",
   "tns.link":
-    "Stress state",
+    "Stress state: tensor and principal stresses",
   "tns.title":
     "State of stress at a point",
   "tns.lead":
@@ -1678,7 +1684,7 @@ const EN = {
     "The worked exercise is the professor’s (“Estado de tensión EJ1”); the theory text around it was written for this page.",
 
   "mat.link":
-    "Material properties",
+    "Material properties: tensile test and σ–ε",
   "mat.title":
     "Properties of materials",
   "mat.lead":
@@ -1912,7 +1918,7 @@ const EN = {
   "rs.fig.unstable":
     "Unstable",
   "def.link":
-    "Definitions",
+    "Definitions: course glossary",
   "def.title":
     "Definitions",
   "def.lead":
@@ -2208,17 +2214,17 @@ const EN = {
   "home.intro":
     "A study platform for the Estabilidad course at UTN FRBA. Everything runs in your browser. It has:",
   "home.r.sim":
-    "Interactive simulators: 2D frames (N, Q, M diagrams) and 3D frames (stresses on a section).",
+    "Simulators with internal force diagrams: 2D Frames and Trusses (N, Q, M diagrams) and 3D (stresses on a section).",
   "home.r.guides":
     "Step-by-step study guides, one for each topic of the course.",
   "home.r.exams":
-    "Practice exams and quizzes, graded instantly with the reason for each answer.",
+    "Practice exams and quizzes, graded instantly with justified answers.",
   "home.r.study":
     "A summary, a glossary and the theory questions of the exams.",
   "explore.title": "All pages",
-  "explore.simulator": "2D frame simulator",
+  "explore.simulator": "Internal Force Diagrams",
   "explore.guides.desc": "Step-by-step study guides, one per topic of the course.",
-  "explore.exams.desc": "Practice exams and quizzes, graded instantly with the reason for each answer.",
+  "explore.exams.desc": "Practice exams and quizzes, graded instantly with justified answers.",
   "explore.tools.desc": "Simulators and the profile table.",
   "explore.study.desc": "Summary, glossary and theory questions for the exam.",
   "def.f.cpuro":
@@ -2354,11 +2360,11 @@ const EN = {
   "def.d.flecha":
     "The elastic line is the shape the axis of the beam takes when it bends. Integrating its equation once gives the slope θ({z}) and twice, the deflection {y}({z}), the displacement of the axis.",
   "qt.link":
-    "Theory questions",
+    "Theory questions with justified answers",
   "qt.title":
     "Theory questions",
   "qt.lead":
-    "Questions of the model exams, answered with the reason behind the answer. One at a time, as they come up.",
+    "Questions of the model exams, with justified answers. One at a time, as they come up.",
   "qt.footer":
     "The question is the professor’s; the explanation, the figure and the example are ours (the example is recomputed, it is not in the notes).",
   "qt.stmt.kicker":
@@ -2418,9 +2424,15 @@ export type TranslationKey = keyof typeof EN;
 const ES: Record<TranslationKey, string> = {
   "language.switch_aria": "Cambiar a inglés",
 
-  "app.title": "Simulador de Diagramas de Marco",
+  "app.title": "Diagramas de Esfuerzos Característicos",
   "app.reset": "Reiniciar",
   "app.export_svg": "Exportar SVG",
+  "tb.history": "Historial",
+  "tb.undo": "Deshacer",
+  "tb.redo": "Rehacer",
+  "tb.export": "Exportar",
+  "tb.view": "Vista",
+  "tb.scale": "Escala",
   "app.export_png": "Exportar PNG",
   "app.share": "Compartir",
   "app.share_copied": "¡Enlace copiado!",
@@ -2626,8 +2638,8 @@ const ES: Record<TranslationKey, string> = {
 
   "nav.guides": "Guías",
 
-  "f3d.title": "Simulador de Pórticos 3D",
-  "f3d.link": "Pórticos 3D",
+  "f3d.title": "Esfuerzos Característicos y Corte 3D",
+  "f3d.link": "Esfuerzos Característicos y Corte 3D",
   "f3d.reset": "Reiniciar",
   "f3d.peak": "|σ| máximo: barra {member} ({profile}), {pct} % de σ adm — {where}",
   "f3d.peak.node_fixed": "en el empotramiento {node}",
@@ -2722,7 +2734,7 @@ const ES: Record<TranslationKey, string> = {
     "La barra completa en 3D (z entra al plano, hacia arriba y a la derecha; z = 0 es el extremo de adelante). Las caras laterales se pintan con σ en cada z, así se ve cómo varía a lo largo de la barra; la placa que se mueve con el slider es el corte. Azul: carga distribuida; rojo: carga puntual en el extremo libre de la barra o, en un nudo del extremo z = 0, lo que el resto de la estructura le transmite a la barra; violeta: reacción del vínculo — solo las del tramo entre el extremo z = 0 y el corte, que es el que equilibran los esfuerzos internos (la carga aplicada que se reparte con otras barras en un nudo no se lista en sí) — en los ejes propios de la sección (la parte axial se dibuja según z). Más oscuro = mayor |σ| (escalado por el mayor de la barra); el aro marca la esquina más exigida del corte.",
   "f3d.cut.forces": "Esfuerzos en el corte",
   "f3d.cut.corner": "Esquina",
-  "learn.link": "Aprendé el método",
+  "learn.link": "Método de las Tangentes: trazar diagramas N, Q, M a mano",
   "learn.back": "← Inicio",
   "learn.title": "Método de las Tangentes (Teoremas de Mohr)",
   "learn.step": "Paso",
@@ -2761,8 +2773,8 @@ const ES: Record<TranslationKey, string> = {
   "quiz.link": "Quiz",
   "quiz.back": "← Inicio",
   "prof.link": "Perfiles de acero",
-  "ecc.link": "Carga excéntrica",
-  "cut.link": "Guía del corte de sección",
+  "ecc.link": "Flexión compuesta: carga excéntrica",
+  "cut.link": "Corte de Sección",
   "cut.kicker": "Flexión compuesta oblicua · corte de sección",
   "cut.title": "Dónde están las fibras comprimidas",
   "cut.lead": "El diagrama del corte se arma con tres cosas: el signo de σ en cada esquina, el eje neutro (E.N.) y el lado del E.N. donde σ es negativa. Esta página explica la idea y recorre los pasos en el orden en que se hacen en el papel, incluida la cara del perfil que conviene usar, con la base de una columna empotrada como ejemplo resuelto.",
@@ -3046,18 +3058,18 @@ const ES: Record<TranslationKey, string> = {
   "quiz.more.materials": "Práctica 2.º parcial — Resistencia de Materiales",
   "mq.title": "Resistencia de materiales — múltiple choice (39 preguntas)",
   "mq.intro":
-    "39 preguntas de opción múltiple sobre las guías: axil, flexión, corte, estado de tensión, propiedades de los materiales, superficies planas, flecha y pandeo, con corrección inmediata y el porqué de cada respuesta.",
+    "39 preguntas de opción múltiple sobre las guías: axil, flexión, corte, estado de tensión, propiedades de los materiales, superficies planas, flecha y pandeo, con corrección inmediata y respuestas justificadas.",
   "quiz.more.pt": "Estabilidad — 2.º parcial (24/11/2026)",
   "pt.title": "2.º parcial (24/11/2026) — múltiple choice (25 preguntas)",
   "pt.intro":
-    "Las 25 preguntas del formulario teórico de la materia, tal como están escritas, con corrección inmediata y el porqué de cada respuesta. La clave es nuestra (el formulario no tiene): contrastala con tus apuntes.",
+    "Las 25 preguntas del formulario teórico de la materia, tal como están escritas, con corrección inmediata y respuestas justificadas. La clave es nuestra (el formulario no tiene): contrastala con tus apuntes.",
   "pt.marked": "respondidas",
   "pt.correct": "correctas",
   "pt.reset": "Reiniciar",
   "quiz.more.sim": "Simulacro 2.º parcial — múltiple choice",
   "sim.title": "Simulacro 2.º parcial — múltiple choice (25 preguntas)",
   "sim.intro":
-    "25 preguntas nuevas armadas como el form del profe (mismo orden de temas, 4 opciones, solo teoría: definiciones, fórmulas y conceptos), con corrección inmediata y el porqué de cada respuesta. Las escribimos nosotros a partir de las guías: es una práctica, no el examen real.",
+    "25 preguntas nuevas armadas como el form del profe (mismo orden de temas, 4 opciones, solo teoría: definiciones, fórmulas y conceptos), con corrección inmediata y respuestas justificadas. Las escribimos nosotros a partir de las guías: es una práctica, no el examen real.",
   "claudeQuiz.filter.all": "Todos",
   "claudeQuiz.filter.unanswered": "Solo sin responder",
   "claudeQuiz.empty": "Ningún resultado coincide con este filtro.",
@@ -3185,7 +3197,7 @@ const ES: Record<TranslationKey, string> = {
     "Definiciones y procedimiento según el apunte de la cátedra (UTN FRBA); los diagramas del simulador siguen la convención Argentina.",
 
   "flx.link":
-    "Flexión",
+    "Flexión: tensiones normales y eje neutro",
   "flx.title":
     "Flexión",
   "flx.lead":
@@ -3286,7 +3298,7 @@ const ES: Record<TranslationKey, string> = {
     "Transcripto y ordenado del apunte “Flexión AMS 2020” de la cátedra; la numeración de las ecuaciones es la del apunte.",
 
   "tor.link":
-    "Torsión",
+    "Torsión: tensión tangencial, giro y dimensionado de ejes",
   "tor.title":
     "Torsión de ejes circulares",
   "tor.lead":
@@ -3378,7 +3390,7 @@ const ES: Record<TranslationKey, string> = {
   "tor.footer":
     "Resumido y recalculado a partir de Raffo, C. M., Estática y Resistencia de Materiales (cap. XXIII, Torsión); no se conserva la numeración de las ecuaciones.",
   "axl.link":
-    "Esfuerzo axil",
+    "Esfuerzo axil: σ = N/A y alargamiento",
   "axl.title":
     "Esfuerzo axil (tracción y compresión)",
   "axl.lead":
@@ -3486,7 +3498,7 @@ const ES: Record<TranslationKey, string> = {
   "axl.footer":
     "Transcripto del apunte manuscrito “Axil AMS” de la cátedra; los números de los ejercicios se recalcularon y coinciden con el apunte.",
   "fla.link":
-    "Flecha",
+    "Flecha: deformación de vigas",
   "fla.title":
     "Flecha de vigas",
   "fla.lead":
@@ -3574,7 +3586,7 @@ const ES: Record<TranslationKey, string> = {
   "fla.footer":
     "Transcripto del apunte manuscrito “Flecha AMS 2020” de la cátedra.",
   "shr.link":
-    "Corte en flexión",
+    "Corte en flexión: tensiones tangenciales (Jourawski)",
   "shr.title":
     "Tensiones de corte en la flexión",
   "shr.lead":
@@ -3681,7 +3693,7 @@ const ES: Record<TranslationKey, string> = {
     "Transcripto del apunte manuscrito “Tensiones de corte en la flexión” de la cátedra; las fórmulas se verifican en los tests (las tensiones suman {Q}).",
 
   "pln.link":
-    "Superficies planas",
+    "Superficies planas: baricentro, inercia y Steiner",
   "pln.title":
     "Momentos de superficies planas",
   "pln.lead":
@@ -3830,7 +3842,7 @@ const ES: Record<TranslationKey, string> = {
     "Transcripto del apunte “Momentos de superficies planas” de la cátedra. Los ejemplos se verifican en los tests.",
 
   "pnd.link":
-    "Pandeo",
+    "Pandeo: carga de Euler y esbeltez",
   "pnd.title":
     "Pandeo (inestabilidad del equilibrio)",
   "pnd.lead":
@@ -3958,7 +3970,7 @@ const ES: Record<TranslationKey, string> = {
   "pnd.footer":
     "Transcripto del apunte manuscrito “Pandeo AMS” de la cátedra; los números de los ejercicios se recalcularon y coinciden con el apunte.",
   "tns.link":
-    "Estado de tensión",
+    "Estado de tensión: tensor y tensiones principales",
   "tns.title":
     "Estado de tensión en un punto",
   "tns.lead":
@@ -4083,7 +4095,7 @@ const ES: Record<TranslationKey, string> = {
     "El ejercicio resuelto es del profesor (“Estado de tensión EJ1”); el texto teórico que lo rodea se escribió para esta página.",
 
   "mat.link":
-    "Propiedades de los materiales",
+    "Propiedades de los materiales: ensayo de tracción y σ–ε",
   "mat.title":
     "Propiedades de los materiales",
   "mat.lead":
@@ -4317,7 +4329,7 @@ const ES: Record<TranslationKey, string> = {
   "rs.fig.unstable":
     "Inestable",
   "def.link":
-    "Definiciones",
+    "Definiciones: glosario de la materia",
   "def.title":
     "Definiciones",
   "def.lead":
@@ -4613,17 +4625,17 @@ const ES: Record<TranslationKey, string> = {
   "home.intro":
     "Una plataforma de estudio para Estabilidad, UTN FRBA. Todo funciona en tu navegador. Tiene:",
   "home.r.sim":
-    "Simuladores interactivos: pórticos 2D (diagramas N, Q, M) y pórticos 3D (tensiones en una sección).",
+    "Simuladores con Diagramas de Esfuerzos Característicos: Pórticos y Reticulados 2D (diagramas N, Q, M) y 3D (tensiones en una sección).",
   "home.r.guides":
     "Guías de estudio paso a paso, una por cada tema de la materia.",
   "home.r.exams":
-    "Exámenes y quizzes de práctica, con corrección inmediata y el porqué de cada respuesta.",
+    "Exámenes y quizzes de práctica, con corrección inmediata y respuestas justificadas.",
   "home.r.study":
     "Un resumen, un glosario y las preguntas de teoría de los exámenes.",
   "explore.title": "Todas las páginas",
-  "explore.simulator": "Simulador de pórticos 2D",
+  "explore.simulator": "Diagramas de Esfuerzos Característicos",
   "explore.guides.desc": "Guías de estudio paso a paso, una por tema de la materia.",
-  "explore.exams.desc": "Exámenes y quizzes de práctica, con corrección inmediata y el porqué de cada respuesta.",
+  "explore.exams.desc": "Exámenes y quizzes de práctica, con corrección inmediata y respuestas justificadas.",
   "explore.tools.desc": "Simuladores y tabla de perfiles.",
   "explore.study.desc": "Resumen, glosario y preguntas de teoría para el examen.",
   "def.f.cpuro":
@@ -4759,11 +4771,11 @@ const ES: Record<TranslationKey, string> = {
   "def.d.flecha":
     "La línea elástica es la forma que toma el eje de la viga al flexar. Integrar una vez su ecuación da la pendiente θ({z}) y dos veces, la flecha {y}({z}), el desplazamiento del eje.",
   "qt.link":
-    "Preguntas de teoría",
+    "Preguntas de teoría con respuestas justificadas",
   "qt.title":
     "Preguntas de teoría",
   "qt.lead":
-    "Preguntas de los modelos de parcial, respondidas con el porqué de la respuesta. Una por vez, a medida que aparecen.",
+    "Preguntas de los modelos de parcial, con respuestas justificadas. Una por vez, a medida que aparecen.",
   "qt.footer":
     "La pregunta es del profesor; la explicación, la figura y el ejemplo son nuestros (el ejemplo está recalculado, no figura en los apuntes).",
   "qt.stmt.kicker":

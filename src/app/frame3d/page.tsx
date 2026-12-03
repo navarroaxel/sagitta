@@ -8,7 +8,14 @@ import NavMenu from "@/components/NavMenu";
 import { Footer } from "@/components/Footer";
 import { GitHubLink } from "@/components/GitHubLink";
 import { SettingsPanel } from "@/components/SettingsPanel";
+import Popover from "@/components/toolbar/Popover";
+import { ExportItems, ShareButton, UndoRedo, useUndoKeys } from "@/components/toolbar/ToolbarButtons";
+import { useUndoable } from "@/lib/useUndoable";
+import { exportSVG, exportPNG } from "@/lib/exportSvg";
+import { editKey } from "@/lib/editKey";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useColors } from "@/contexts/ColorContext";
+import { diagramColor } from "@/components/canvas3d/Diagram3DLayer";
 import { resolveFaces } from "@/lib/autoFace";
 import { computeStress } from "@/lib/stress3d";
 import SectionCut, { CutState, resolveCut } from "@/components/SectionCut";
@@ -24,7 +31,10 @@ const btn =
 
 export default function Frame3DPage() {
   const { t } = useLanguage();
-  const [model, setModel] = useState<FrameModel3D>(DEFAULT);
+  const colors = useColors();
+  const history = useUndoable<FrameModel3D>(DEFAULT);
+  const { value: model, set: setModel, reset: restoreModel } = history;
+  useUndoKeys(history.undo, history.redo);
   const [opts, setOpts] = useState<View3DOptions>({
     diagram: null,
     showLoads: true,
@@ -45,11 +55,13 @@ export default function Frame3DPage() {
   useEffect(() => {
     const shared = modelFromQuery3D(window.location.search);
     if (shared) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from the URL
-      setModel(shared);
+      restoreModel(shared);
       window.history.replaceState(null, "", window.location.pathname);
     }
-  }, []);
+  }, [restoreModel]);
+
+  const handleExportSVG = useCallback(() => exportSVG(svgRef.current, "frame3d.svg"), []);
+  const handleExportPNG = useCallback(() => exportPNG(svgRef.current, "frame3d.png"), []);
 
   const handleShare = useCallback(async () => {
     const link = `${window.location.origin}${window.location.pathname}?${shareQuery3D(model)}`;
@@ -126,40 +138,14 @@ export default function Frame3DPage() {
             </option>
           ))}
         </select>
+        <UndoRedo canUndo={history.canUndo} canRedo={history.canRedo} onUndo={history.undo} onRedo={history.redo} />
         <button className={btn} onClick={() => setModel(DEFAULT)}>
           {t("f3d.reset")}
         </button>
-        <button
-          onClick={handleShare}
-          aria-label={t("app.share")}
-          title={shareCopied ? t("app.share_copied") : t("app.share_title")}
-          data-testid="share-3d"
-          className="flex items-center justify-center rounded bg-sky-700 px-2.5 py-1.5 text-white transition-colors hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            {shareCopied ? (
-              <polyline points="20 6 9 17 4 12" />
-            ) : (
-              <>
-                <circle cx="18" cy="5" r="3" />
-                <circle cx="6" cy="12" r="3" />
-                <circle cx="18" cy="19" r="3" />
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-              </>
-            )}
-          </svg>
-        </button>
+        <Popover label={t("tb.export")} align="right" testId="export-menu">
+          <ExportItems onSVG={handleExportSVG} onPNG={handleExportPNG} />
+        </Popover>
+        <ShareButton onClick={handleShare} copied={shareCopied} testId="share-3d" />
         <GitHubLink />
         <SettingsPanel />
       </header>
@@ -176,26 +162,29 @@ export default function Frame3DPage() {
           {t("f3d.diagram_none")}
         </label>
         {DIAGRAMS_3D.map((d: Diagram3D) => (
-          <label key={d} className="flex items-center gap-1 font-mono font-bold">
+          <label key={d} className="flex items-center gap-1 font-mono font-bold" style={{ color: diagramColor(colors, d) }}>
             <input
               type="radio"
               name="diagram"
               checked={opts.diagram === d}
+              style={{ accentColor: diagramColor(colors, d) }}
               onChange={() => setOpts((o) => ({ ...o, diagram: d }))}
             />
             {d}
           </label>
         ))}
-        <label className="flex items-center gap-1 font-mono font-bold text-red-700 dark:text-red-400">
+        <label className="flex items-center gap-1 font-mono font-bold" style={{ color: diagramColor(colors, "S") }}>
           <input
             type="radio"
             name="diagram"
             checked={opts.diagram === "S"}
+            style={{ accentColor: diagramColor(colors, "S") }}
             onChange={() => setOpts((o) => ({ ...o, diagram: "S" }))}
           />
           σ
         </label>
         <span className="h-4 w-px bg-stone-300 dark:bg-stone-600" />
+        <Popover label={t("tb.view")} testId="view-menu">
         {(
           [
             ["showReactions", "controls.reactions"],
@@ -206,11 +195,12 @@ export default function Frame3DPage() {
             ["showLocalAxes", "f3d.view.local_axes"],
           ] as const
         ).map(([k, label]) => (
-          <label key={k} className="flex items-center gap-1 text-stone-600 dark:text-stone-300">
+          <label key={k} className="flex cursor-pointer items-center gap-2 text-stone-700 dark:text-stone-200">
             <input type="checkbox" checked={opts[k]} onChange={() => toggle(k)} />
             {t(label)}
           </label>
         ))}
+        </Popover>
         <label className="flex items-center gap-1 text-stone-600 dark:text-stone-300">
           <input
             type="checkbox"
@@ -264,7 +254,7 @@ export default function Frame3DPage() {
             </button>
           </div>
           <div id="editor-panel" hidden={!panelOpen} className="flex-1 overflow-auto">
-            <Model3DEditor model={model} onChange={setModel} solved={solved} stress={stress} faces={resolved.choices} facesConverged={resolved.converged} />
+            <Model3DEditor model={model} onChange={(m) => setModel(m, editKey(model, m))} solved={solved} stress={stress} faces={resolved.choices} facesConverged={resolved.converged} />
           </div>
         </aside>
         <main className="flex flex-1 flex-wrap content-start items-start justify-center gap-3 overflow-auto bg-stone-100 p-2 dark:bg-stone-800">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const title = "Parcial V/F — Estabilidad | Frame Diagram Simulator";
+const title = "Parcial V/F — Estabilidad | Esfuerzos Característicos";
 const description =
   "Autoevaluación de verdadero/falso para el parcial de Estabilidad: sistemas de fuerzas, invariantes, grados de libertad, vínculos, cadenas cinemáticas, diagramas N/Q/M y reticulados.";
 

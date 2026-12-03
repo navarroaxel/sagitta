@@ -21,7 +21,7 @@ describe("NavMenu", () => {
 });
 
 describe("/", () => {
-  test("lists every page under Guides, Exams, Tools and Study", () => {
+  test("lists every page under Tools, Exams, Guides and Study", () => {
     render(
       <LanguageProvider>
         <HomePage />
@@ -29,7 +29,7 @@ describe("/", () => {
     );
     expect(
       screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
-    ).toEqual(["Guides", "Exams", "Tools", "Study"]);
+    ).toEqual(["Tools", "Exams", "Guides", "Study"]);
     const hrefs = screen
       .getAllByRole("link")
       .map((a) => a.getAttribute("href"));
@@ -66,7 +66,7 @@ describe("/", () => {
       "Sagitta",
     );
     expect(screen.getByText(/Estabilidad course at UTN FRBA/)).toBeTruthy();
-    expect(screen.getByText(/Interactive simulators/)).toBeTruthy();
+    expect(screen.getByText(/Simulators with internal force diagrams/)).toBeTruthy();
   });
 
   test("has a quick ES / EN switch on the right", () => {

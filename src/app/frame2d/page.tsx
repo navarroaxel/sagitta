@@ -16,6 +16,12 @@ import NavMenu from "@/components/NavMenu";
 import { SettingsPanel } from "@/components/SettingsPanel";
 import { GitHubLink } from "@/components/GitHubLink";
 import { Footer } from "@/components/Footer";
+import FullscreenFigure from "@/components/FullscreenFigure";
+import Popover from "@/components/toolbar/Popover";
+import { ExportItems, ShareButton, UndoRedo, useUndoKeys } from "@/components/toolbar/ToolbarButtons";
+import { useUndoable } from "@/lib/useUndoable";
+import { exportSVG, exportPNG } from "@/lib/exportSvg";
+import { editKey } from "@/lib/editKey";
 import { FrameModel } from "@/lib/types";
 import { solveModel, SolveOutput } from "@/lib/solve";
 import { PRESETS, presetSlug, findPresetBySlug } from "@/lib/presets";
@@ -50,7 +56,9 @@ const DEFAULT_VIEW: ViewOptions = {
 export default function Home() {
   const { t } = useLanguage();
   const prefs = usePrefs();
-  const [model, setModel] = useState<FrameModel>(DEFAULT_MODEL);
+  const history = useUndoable<FrameModel>(DEFAULT_MODEL);
+  const { value: model, set: setModel, reset: restoreModel } = history;
+  useUndoKeys(history.undo, history.redo);
   const [viewOpts, setViewOpts] = useState<ViewOptions>(DEFAULT_VIEW);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [highlightedLoadId, setHighlightedLoadId] = useState<string | null>(
@@ -76,7 +84,7 @@ export default function Home() {
           ? (findPresetBySlug(presetParam)?.model ?? null)
           : null;
       if (shared) {
-        setModel(shared);
+        restoreModel(shared);
         window.history.replaceState(null, "", window.location.pathname);
         setLoaded(true);
         return;
@@ -89,7 +97,7 @@ export default function Home() {
         const savedModel = localStorage.getItem(MODEL_KEY);
         if (savedModel) {
           const m = JSON.parse(savedModel) as FrameModel;
-          if (m?.nodes && m?.members) setModel(m);
+          if (m?.nodes && m?.members) restoreModel(m);
         }
         const savedView = localStorage.getItem(VIEW_KEY);
         if (savedView) {
@@ -103,7 +111,7 @@ export default function Home() {
       }
     }
     setLoaded(true);
-  }, []);
+  }, [restoreModel]);
 
   // Save (or clear) the working state as it changes / the preference toggles.
   useEffect(() => {
@@ -131,48 +139,26 @@ export default function Home() {
     }
   }, [model]);
 
-  const handleNodeMove = useCallback((id: string, x: number, y: number) => {
-    setModel((m) => ({
-      ...m,
-      nodes: m.nodes.map((n) => (n.id === id ? { ...n, x, y } : n)),
-    }));
+  const dragSeq = useRef(0); // changes with each drag, so two drags of one node are two undo steps
+  const handleNodeMove = useCallback(
+    (id: string, x: number, y: number) => {
+      setModel(
+        (m) => ({
+          ...m,
+          nodes: m.nodes.map((n) => (n.id === id ? { ...n, x, y } : n)),
+        }),
+        `move:${id}:${dragSeq.current}`, // one drag = one undo step, however long it pauses
+        Infinity,
+      );
+    },
+    [setModel],
+  );
+  const handleDragEnd = useCallback(() => {
+    dragSeq.current++;
   }, []);
 
-  const handleExportSVG = useCallback(() => {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const serializer = new XMLSerializer();
-    const source =
-      '<?xml version="1.0" encoding="utf-8"?>\n' +
-      serializer.serializeToString(svg);
-    const blob = new Blob([source], { type: "image/svg+xml" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "frame-diagram.svg";
-    a.click();
-    URL.revokeObjectURL(url);
-  }, []);
-
-  const handleExportPNG = useCallback(() => {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const serializer = new XMLSerializer();
-    const source = serializer.serializeToString(svg);
-    const canvas = document.createElement("canvas");
-    canvas.width = svg.viewBox.baseVal.width * 2;
-    canvas.height = svg.viewBox.baseVal.height * 2;
-    const ctx = canvas.getContext("2d")!;
-    const img = new Image();
-    img.onload = () => {
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "frame-diagram.png";
-      a.click();
-    };
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source);
-  }, []);
+  const handleExportSVG = useCallback(() => exportSVG(svgRef.current), []);
+  const handleExportPNG = useCallback(() => exportPNG(svgRef.current), []);
 
   const handleShare = useCallback(async () => {
     const url = new URL(window.location.origin + window.location.pathname);
@@ -207,64 +193,17 @@ export default function Home() {
             setModel(m);
           }}
         />
+        <UndoRedo canUndo={history.canUndo} canRedo={history.canRedo} onUndo={history.undo} onRedo={history.redo} />
         <button
           onClick={() => setModel(DEFAULT_MODEL)}
           className="rounded border border-stone-200 bg-stone-100 px-3 py-1.5 text-sm text-stone-800 transition-colors hover:bg-stone-200 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
         >
           {t("app.reset")}
         </button>
-        <button
-          onClick={handleExportSVG}
-          className="rounded bg-stone-700 px-3 py-1.5 text-sm text-white transition-colors hover:bg-stone-800 dark:bg-stone-600 dark:hover:bg-stone-500"
-        >
-          {t("app.export_svg")}
-        </button>
-        <button
-          onClick={handleExportPNG}
-          className="rounded bg-stone-700 px-3 py-1.5 text-sm text-white transition-colors hover:bg-stone-800 dark:bg-stone-600 dark:hover:bg-stone-500"
-        >
-          {t("app.export_png")}
-        </button>
-        <button
-          onClick={handleShare}
-          aria-label={t("app.share")}
-          title={shareCopied ? t("app.share_copied") : t("app.share_title")}
-          className="flex items-center justify-center rounded bg-sky-700 px-2.5 py-1.5 text-white transition-colors hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500"
-        >
-          {shareCopied ? (
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          ) : (
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="18" cy="5" r="3" />
-              <circle cx="6" cy="12" r="3" />
-              <circle cx="18" cy="19" r="3" />
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-            </svg>
-          )}
-        </button>
+        <Popover label={t("tb.export")} align="right" testId="export-menu">
+          <ExportItems onSVG={handleExportSVG} onPNG={handleExportPNG} />
+        </Popover>
+        <ShareButton onClick={handleShare} copied={shareCopied} />
         <GitHubLink />
         <SettingsPanel />
       </header>
@@ -290,7 +229,7 @@ export default function Home() {
           <div className="h-full w-[345px] overflow-auto">
             <ModelEditor
               model={model}
-              onChange={setModel}
+              onChange={(m) => setModel(m, editKey(model, m))}
               solved={solved}
               highlightedLoadId={highlightedLoadId}
               onHighlightLoad={setHighlightedLoadId}
@@ -301,14 +240,17 @@ export default function Home() {
         {/* Right: canvas */}
         <main className="flex flex-1 items-center justify-center overflow-hidden bg-stone-100 p-2 dark:bg-stone-800">
           <div className="overflow-hidden rounded border border-stone-200 shadow-sm dark:border-stone-600">
-            <FrameCanvas
-              model={model}
-              solved={solved}
-              viewOpts={viewOpts}
-              onNodeMove={handleNodeMove}
-              svgRef={svgRef}
-              highlightedLoadId={highlightedLoadId}
-            />
+            <FullscreenFigure testId="fs-frame2d">
+              <FrameCanvas
+                model={model}
+                solved={solved}
+                viewOpts={viewOpts}
+                onNodeMove={handleNodeMove}
+                onNodeDragEnd={handleDragEnd}
+                svgRef={svgRef}
+                highlightedLoadId={highlightedLoadId}
+              />
+            </FullscreenFigure>
           </div>
         </main>
       </div>
