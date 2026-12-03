@@ -20,7 +20,7 @@ function Photo({ src, caption }: { src: string; caption: TranslationKey }) {
   );
 }
 
-export default function CalculadoraCasioPage() {
+export default function CasioProgramsPage() {
   const { t } = useLanguage();
   return (
     <GuidePage title="cas.title" kicker="fx-9860GIII" lead="cas.lead" footer="cas.footer">
