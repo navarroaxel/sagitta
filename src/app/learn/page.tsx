@@ -2,7 +2,6 @@
 
 import NavMenu from "@/components/NavMenu";
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
 import FrameCanvas, { ViewOptions } from "@/components/FrameCanvas";
 import { PRESETS } from "@/lib/presets";
 import { solveModel, SolveOutput } from "@/lib/solve";
@@ -406,13 +405,6 @@ export default function LearnPage() {
     <div className="flex h-screen flex-col overflow-hidden bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       {/* Header */}
       <header className="z-10 flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
-        <Link
-          href="/"
-          className="text-sm text-stone-500 transition-colors hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
-        >
-          {t("learn.back")}
-        </Link>
-        <span className="text-stone-300 dark:text-stone-600">|</span>
         <h1 className="text-base font-semibold tracking-tight text-stone-800 dark:text-stone-100">
           {t("learn.title")}
         </h1>

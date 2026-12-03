@@ -2,7 +2,6 @@
 
 import NavMenu from "@/components/NavMenu";
 import React from "react";
-import Link from "next/link";
 import { useLanguage, type TranslationKey } from "@/contexts/LanguageContext";
 import { SettingsPanel } from "@/components/SettingsPanel";
 import { Sub, eqLines } from "@/components/Sub";
@@ -95,13 +94,6 @@ export function GuidePage({
   return (
     <div className="flex h-screen flex-col overflow-hidden print:block print:h-auto print:overflow-visible bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       <header className="z-10 print:hidden flex items-center gap-3 border-b border-stone-200 bg-white px-4 py-2 shadow-sm dark:border-stone-700 dark:bg-stone-900">
-        <Link
-          href="/"
-          className="text-sm text-stone-500 transition-colors hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
-        >
-          {t("learn.back")}
-        </Link>
-        <span className="text-stone-300 dark:text-stone-600">|</span>
         <h1 className="text-base font-semibold tracking-tight text-stone-800 dark:text-stone-100">{t(title)}</h1>
         <NavMenu />
         <div className="flex-1" />
