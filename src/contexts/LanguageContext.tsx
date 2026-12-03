@@ -1845,7 +1845,7 @@ const EN = {
   "cas.title":
     "Casio programs",
   "cas.lead":
-    "Programs compatible with Casio fx-9860G, fx-9750GII and other calculators of the same family. They solve: support reactions, bar forces, sizing, and the section cut with its stress diagrams.",
+    "Programs compatible with Casio fx-9860G, fx-9750GII and other calculators of the same family that solve support reactions, bar forces, sizing, and the section cut with its stress diagrams.",
   "cas.footer":
     "The programs are in the casio-structural-programs repository. Their numbers are checked against this site's solver; the photos show them running on an fx-9860GIII.",
   "cas.s1.kicker":
@@ -4339,7 +4339,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.title":
     "Programas para la Casio",
   "cas.lead":
-    "Programas compatibles con calculadoras Casio fx-9860G, fx-9750GII y otros modelos de la misma familia. Resuelven: reacciones de vínculo, esfuerzos en barras, dimensionado y el corte de sección con sus diagramas de tensiones.",
+    "Programas compatibles con calculadoras Casio fx-9860G, fx-9750GII y otros modelos de la misma familia que resuelven reacciones de vínculo, esfuerzos en barras, dimensionado y el corte de sección con sus diagramas de tensiones.",
   "cas.footer":
     "Los programas están en el repositorio casio-structural-programs. Sus números se verifican contra el solver de este sitio; las fotos los muestran corriendo en una fx-9860GIII.",
   "cas.s1.kicker":
