@@ -10,6 +10,15 @@ import { GuidePage, Section, Figure, Para } from "@/components/guide/GuideBits";
 const PROGRAMS = ["REACC", "SECCION", "VIGACAB", "TRACCION", "PANDEO", "RETIC", "PERFILES", "EXCENTR"] as const;
 const REPO = "https://github.com/navarroaxel/casio-structural-programs";
 
+function RepoLink() {
+  const { t } = useLanguage();
+  return (
+    <a href={REPO} target="_blank" rel="noopener noreferrer" className="font-medium text-teal-700 hover:underline dark:text-teal-300">
+      {t("cas.s6.repo")} ↗
+    </a>
+  );
+}
+
 function Photo({ src, caption }: { src: string; caption: TranslationKey }) {
   const { t } = useLanguage();
   return (
@@ -24,6 +33,10 @@ export default function CasioProgramsPage() {
   const { t } = useLanguage();
   return (
     <GuidePage title="cas.title" kicker="fx-9860GIII" lead="cas.lead" footer="cas.footer">
+      <p className="mb-2">
+        <RepoLink />
+      </p>
+
       <Section kicker="cas.s1.kicker" title="cas.s1.title">
         <Para k="cas.s1.intro" />
         <div className="overflow-x-auto">
@@ -81,9 +94,7 @@ export default function CasioProgramsPage() {
       <Section kicker="cas.s6.kicker" title="cas.s6.title">
         <Para k="cas.s6.p1" />
         <p className="mb-4">
-          <a href={REPO} target="_blank" rel="noopener noreferrer" className="font-medium text-teal-700 hover:underline dark:text-teal-300">
-            {t("cas.s6.repo")}
-          </a>
+          <RepoLink />
         </p>
         <Para k="cas.s6.note" />
       </Section>
