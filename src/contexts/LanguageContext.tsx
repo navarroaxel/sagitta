@@ -1893,7 +1893,7 @@ const EN = {
   "cas.s3.p2":
     "It draws as the Estabilidad course (UTN FRBA) does. On face 1 the x axis points left and y up; on face 2, y points right and x up. The face is chosen by the larger moment: |{M}_x| ≥ |{M}_y| gives face 1. The neutral axis roots are given on the section's own x and y. The same rule is in the guide of the section cut.",
   "cas.s3.ex":
-    "The photos are example #11 of the 3D simulator (a 5 m column fixed at its base, q = 3 kN/m along +X and P = 2 kN along +Y) in kg, taking 1 kN as 100 kg: {N} = 0, {M}_x = −3750 and {M}_y = 1000 kg·m, σ adm = 1400 kg/cm². The program picks the IPB 200 on face 1, with σ max = 1157.89 kg/cm².",
+    "The photos are example #11 of the 3D simulator (a 5 m column fixed at its base, q = 3 kN/m along +X and P = 2 kN along +Y) in kg, taking 1 kN as 100 kg: {N} = 0, {M}_x = −3750 and {M}_y = 1000 kg·m, σ adm = 1400 kg/cm². The program picks the IPB 200 on face 1, with σ_max = 1157.89 kg/cm².",
   "cas.s3.exlink":
     "Open example #11",
   "cas.s3.guide":
@@ -4393,7 +4393,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s3.p2":
     "Dibuja según la cátedra de Estabilidad de UTN FRBA. En la cara 1 el eje x apunta a la izquierda y el y hacia arriba; en la cara 2, y apunta a la derecha y x hacia arriba. La cara la decide el momento mayor: |{M}_x| ≥ |{M}_y| da la cara 1. Las raíces del eje neutro se dan en los x e y propios de la sección. La misma regla está en la guía del corte de sección.",
   "cas.s3.ex":
-    "Las fotos son el ejemplo #11 del simulador 3D (una columna de 5 m empotrada en la base, q = 3 kN/m según +X y P = 2 kN según +Y) en kg, tomando 1 kN como 100 kg: {N} = 0, {M}_x = −3750 y {M}_y = 1000 kg·m, σ adm = 1400 kg/cm². El programa elige el IPB 200 en la cara 1, con σ máx = 1157.89 kg/cm².",
+    "Las fotos son el ejemplo #11 del simulador 3D (una columna de 5 m empotrada en la base, q = 3 kN/m según +X y P = 2 kN según +Y) en kg, tomando 1 kN como 100 kg: {N} = 0, {M}_x = −3750 y {M}_y = 1000 kg·m, σ adm = 1400 kg/cm². El programa elige el IPB 200 en la cara 1, con σ_máx = 1157.89 kg/cm².",
   "cas.s3.exlink":
     "Abrir el ejemplo #11",
   "cas.s3.guide":
