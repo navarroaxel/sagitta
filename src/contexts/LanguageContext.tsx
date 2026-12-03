@@ -1891,7 +1891,7 @@ const EN = {
   "cas.s3.p1":
     "Type {N} (kg, positive in tension), {M}_x and {M}_y (kg·m) and σ adm (0 means 1400). It tries the IPB 100 to 600 from the lightest and stops at the first whose largest |σ| passes. Then a menu shows the data, the face, the two stress diagrams and the resultant cut.",
   "cas.s3.p2":
-    "It draws as the course does, with the I always upright. On face 1 the x axis points left and y up; on face 2, y points right and x up. The face is chosen by the larger moment: |{M}_x| ≥ |{M}_y| gives face 1. The neutral axis roots are given on the section's own x and y. The same rule is in the guide of the section cut.",
+    "It draws as the Estabilidad course (UTN FRBA) does. On face 1 the x axis points left and y up; on face 2, y points right and x up. The face is chosen by the larger moment: |{M}_x| ≥ |{M}_y| gives face 1. The neutral axis roots are given on the section's own x and y. The same rule is in the guide of the section cut.",
   "cas.s3.guide":
     "Section cut guide",
   "cas.s3.f1":
@@ -4385,7 +4385,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s3.p1":
     "Se ingresan {N} (kg, positivo en tracción), {M}_x y {M}_y (kg·m) y σ adm (0 significa 1400). Prueba los IPB 100 a 600 desde el más liviano y se queda con el primero cuyo |σ| máximo pasa. Después un menú muestra los datos, la cara, los dos diagramas de tensiones y el corte resultante.",
   "cas.s3.p2":
-    "Dibuja como el curso, con la I siempre parada. En la cara 1 el eje x apunta a la izquierda y el y hacia arriba; en la cara 2, y apunta a la derecha y x hacia arriba. La cara la decide el momento mayor: |{M}_x| ≥ |{M}_y| da la cara 1. Las raíces del eje neutro se dan en los x e y propios de la sección. La misma regla está en la guía del corte de sección.",
+    "Dibuja según la cátedra de Estabilidad de UTN FRBA. En la cara 1 el eje x apunta a la izquierda y el y hacia arriba; en la cara 2, y apunta a la derecha y x hacia arriba. La cara la decide el momento mayor: |{M}_x| ≥ |{M}_y| da la cara 1. Las raíces del eje neutro se dan en los x e y propios de la sección. La misma regla está en la guía del corte de sección.",
   "cas.s3.guide":
     "Guía del corte de sección",
   "cas.s3.f1":
