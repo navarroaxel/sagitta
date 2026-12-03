@@ -1856,6 +1856,10 @@ const EN = {
     "Each one asks for its data, prints the result and, where it helps, draws it on the graph screen. Units are the course's: kg, m, kg·m and kg/cm².",
   "cas.th.name":
     "Program",
+  "cas.th.dl":
+    "Download",
+  "cas.dl.all":
+    "Download all (.zip)",
   "cas.th.does":
     "What it does",
   "cas.p.REACC":
@@ -4364,6 +4368,10 @@ const ES: Record<TranslationKey, string> = {
     "Cada uno pide sus datos, imprime el resultado y, cuando ayuda, lo dibuja en la pantalla gráfica. Las unidades son las del curso: kg, m, kg·m y kg/cm².",
   "cas.th.name":
     "Programa",
+  "cas.th.dl":
+    "Descarga",
+  "cas.dl.all":
+    "Descargar todos (.zip)",
   "cas.th.does":
     "Qué hace",
   "cas.p.REACC":

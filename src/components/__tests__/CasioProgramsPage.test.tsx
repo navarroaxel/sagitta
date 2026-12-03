@@ -14,6 +14,14 @@ describe("/casio-structural-programs", () => {
       expect(screen.getByTestId(`cas-row-${p}`)).toBeTruthy();
   });
 
+  test("downloads: the zip and a .g1m per program, from the latest release", () => {
+    render(<CasioProgramsPage />);
+    const base = "https://github.com/navarroaxel/casio-structural-programs/releases/latest/download";
+    expect(screen.getByTestId("cas-zip").getAttribute("href")).toBe(`${base}/casio-structural-programs.zip`);
+    for (const p of ["REACC", "SECCION", "VIGACAB", "TRACCION", "PANDEO", "RETIC", "PERFILES", "EXCENTR"])
+      expect(screen.getByRole("link", { name: `${p}.g1m` }).getAttribute("href")).toBe(`${base}/${p}.g1m`);
+  });
+
   test("shows the six photos, each one a file in /public with a caption as alt text", () => {
     render(<CasioProgramsPage />);
     const imgs = Array.from(document.querySelectorAll<HTMLImageElement>("article img"));

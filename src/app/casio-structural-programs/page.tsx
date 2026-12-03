@@ -9,6 +9,8 @@ import { GuidePage, Section, Figure, Para } from "@/components/guide/GuideBits";
 // The eight programs of github.com/navarroaxel/casio-structural-programs, and photos of three of them on a real fx-9860GIII.
 const PROGRAMS = ["REACC", "SECCION", "VIGACAB", "TRACCION", "PANDEO", "RETIC", "PERFILES", "EXCENTR"] as const;
 const REPO = "https://github.com/navarroaxel/casio-structural-programs";
+// the latest release (the .g1m of every program, and all of them in a zip)
+const LATEST = `${REPO}/releases/latest/download`;
 
 function RepoLink() {
   const { t } = useLanguage();
@@ -44,15 +46,21 @@ export default function CasioProgramsPage() {
             <thead>
               <tr className="border-b-2 border-stone-300 dark:border-stone-600">
                 <th className="py-2 pr-3">{t("cas.th.name")}</th>
-                <th className="py-2">{t("cas.th.does")}</th>
+                <th className="py-2 pr-3">{t("cas.th.does")}</th>
+                <th className="py-2">{t("cas.th.dl")}</th>
               </tr>
             </thead>
             <tbody>
               {PROGRAMS.map((p) => (
                 <tr key={p} data-testid={`cas-row-${p}`} className="border-b border-stone-200 align-top dark:border-stone-700">
                   <th scope="row" className="py-2 pr-3 font-mono font-semibold">{p}</th>
-                  <td className="py-2 text-stone-700 dark:text-stone-300">
+                  <td className="py-2 pr-3 text-stone-700 dark:text-stone-300">
                     <Sub>{t(`cas.p.${p}` as TranslationKey)}</Sub>
+                  </td>
+                  <td className="py-2 font-mono text-[13px]">
+                    <a href={`${LATEST}/${p}.g1m`} className="font-medium text-teal-700 hover:underline dark:text-teal-300">
+                      {p}.g1m
+                    </a>
                   </td>
                 </tr>
               ))}
@@ -113,6 +121,11 @@ export default function CasioProgramsPage() {
 
       <Section kicker="cas.s6.kicker" title="cas.s6.title">
         <Para k="cas.s6.p1" />
+        <p className="mb-4">
+          <a href={`${LATEST}/casio-structural-programs.zip`} data-testid="cas-zip" className="inline-block rounded-md border border-teal-600 px-3 py-1.5 text-sm font-medium text-teal-700 hover:bg-teal-50 dark:border-teal-400 dark:text-teal-300 dark:hover:bg-stone-800">
+            {t("cas.dl.all")}
+          </a>
+        </p>
         <p className="mb-4">
           <RepoLink />
         </p>
