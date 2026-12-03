@@ -1851,7 +1851,7 @@ const EN = {
   "cas.s1.kicker":
     "The programs",
   "cas.s1.title":
-    "Eight programs, one per exam step",
+    "The eight programs",
   "cas.s1.intro":
     "Each one asks for its data, prints the result and, where it helps, draws it on the graph screen. Units are the course's: kg, m, kg·m and kg/cm².",
   "cas.th.name":
@@ -4345,7 +4345,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s1.kicker":
     "Los programas",
   "cas.s1.title":
-    "Ocho programas, uno por paso del examen",
+    "Los ocho programas",
   "cas.s1.intro":
     "Cada uno pide sus datos, imprime el resultado y, cuando ayuda, lo dibuja en la pantalla gráfica. Las unidades son las del curso: kg, m, kg·m y kg/cm².",
   "cas.th.name":
