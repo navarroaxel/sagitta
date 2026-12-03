@@ -230,8 +230,8 @@ const EN = {
 
   "nav.guides": "Guides",
 
-  "f3d.title": "3D Internal Forces",
-  "f3d.link": "3D Internal Forces",
+  "f3d.title": "3D Internal Forces and Section Cut",
+  "f3d.link": "3D Internal Forces and Section Cut",
   "f3d.reset": "Reset",
   "f3d.peak": "Largest |σ|: bar {member} ({profile}), {pct} % of σ adm — {where}",
   "f3d.peak.node_fixed": "at the fixed support {node}",
@@ -2638,8 +2638,8 @@ const ES: Record<TranslationKey, string> = {
 
   "nav.guides": "Guías",
 
-  "f3d.title": "Esfuerzos Característicos 3D",
-  "f3d.link": "Esfuerzos Característicos 3D",
+  "f3d.title": "Esfuerzos Característicos y Corte 3D",
+  "f3d.link": "Esfuerzos Característicos y Corte 3D",
   "f3d.reset": "Reiniciar",
   "f3d.peak": "|σ| máximo: barra {member} ({profile}), {pct} % de σ adm — {where}",
   "f3d.peak.node_fixed": "en el empotramiento {node}",
