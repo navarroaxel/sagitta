@@ -21,6 +21,7 @@ import Popover from "@/components/toolbar/Popover";
 import { ExportItems, ShareButton, UndoRedo, useUndoKeys } from "@/components/toolbar/ToolbarButtons";
 import { useUndoable } from "@/lib/useUndoable";
 import { exportSVG, exportPNG } from "@/lib/exportSvg";
+import { editKey } from "@/lib/editKey";
 import { FrameModel } from "@/lib/types";
 import { solveModel, SolveOutput } from "@/lib/solve";
 import { PRESETS, presetSlug, findPresetBySlug } from "@/lib/presets";
@@ -138,6 +139,7 @@ export default function Home() {
     }
   }, [model]);
 
+  const dragSeq = useRef(0); // changes with each drag, so two drags of one node are two undo steps
   const handleNodeMove = useCallback(
     (id: string, x: number, y: number) => {
       setModel(
@@ -145,11 +147,15 @@ export default function Home() {
           ...m,
           nodes: m.nodes.map((n) => (n.id === id ? { ...n, x, y } : n)),
         }),
-        `move:${id}`, // one drag = one undo step
+        `move:${id}:${dragSeq.current}`, // one drag = one undo step, however long it pauses
+        Infinity,
       );
     },
     [setModel],
   );
+  const handleDragEnd = useCallback(() => {
+    dragSeq.current++;
+  }, []);
 
   const handleExportSVG = useCallback(() => exportSVG(svgRef.current), []);
   const handleExportPNG = useCallback(() => exportPNG(svgRef.current), []);
@@ -223,7 +229,7 @@ export default function Home() {
           <div className="h-full w-[345px] overflow-auto">
             <ModelEditor
               model={model}
-              onChange={(m) => setModel(m, "editor")}
+              onChange={(m) => setModel(m, editKey(model, m))}
               solved={solved}
               highlightedLoadId={highlightedLoadId}
               onHighlightLoad={setHighlightedLoadId}
@@ -240,6 +246,7 @@ export default function Home() {
                 solved={solved}
                 viewOpts={viewOpts}
                 onNodeMove={handleNodeMove}
+                onNodeDragEnd={handleDragEnd}
                 svgRef={svgRef}
                 highlightedLoadId={highlightedLoadId}
               />

@@ -47,7 +47,16 @@ export default function Popover({
   }, [open]);
 
   return (
-    <div ref={ref} className="relative" data-testid={testId}>
+    <div
+      ref={ref}
+      className="relative"
+      data-testid={testId}
+      onBlur={(e) => {
+        // focus moved to something outside the wrapper (Shift+Tab / Tab from the button): close, keep the focus where it went
+        const to = e.relatedTarget as Node | null;
+        if (open && to && !e.currentTarget.contains(to)) setOpen(false);
+      }}
+    >
       <button
         ref={trigger}
         type="button"
@@ -77,7 +86,12 @@ export default function Popover({
         onKeyDown={(e) => {
           // ArrowUp / ArrowDown / Home / End walk the controls of the panel; Tab leaving it closes it
           const el = e.target as HTMLInputElement;
-          if (el.type === "range" && e.key.startsWith("Arrow")) return; // the slider keeps its arrows (Tab leaves it)
+          if (
+            el.type === "range" &&
+            (e.key.startsWith("Arrow") ||
+              ["Home", "End", "PageUp", "PageDown"].includes(e.key))
+          )
+            return; // a slider keeps its own keys (Tab leaves it)
           const list = items();
           const i = list.indexOf(document.activeElement as HTMLElement);
           if (e.key === "ArrowDown") list[(i + 1) % list.length]?.focus();

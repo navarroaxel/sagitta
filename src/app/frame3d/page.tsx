@@ -12,6 +12,7 @@ import Popover from "@/components/toolbar/Popover";
 import { ExportItems, ShareButton, UndoRedo, useUndoKeys } from "@/components/toolbar/ToolbarButtons";
 import { useUndoable } from "@/lib/useUndoable";
 import { exportSVG, exportPNG } from "@/lib/exportSvg";
+import { editKey } from "@/lib/editKey";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useColors } from "@/contexts/ColorContext";
 import { diagramColor } from "@/components/canvas3d/Diagram3DLayer";
@@ -253,7 +254,7 @@ export default function Frame3DPage() {
             </button>
           </div>
           <div id="editor-panel" hidden={!panelOpen} className="flex-1 overflow-auto">
-            <Model3DEditor model={model} onChange={(m) => setModel(m, "editor")} solved={solved} stress={stress} faces={resolved.choices} facesConverged={resolved.converged} />
+            <Model3DEditor model={model} onChange={(m) => setModel(m, editKey(model, m))} solved={solved} stress={stress} faces={resolved.choices} facesConverged={resolved.converged} />
           </div>
         </aside>
         <main className="flex flex-1 flex-wrap content-start items-start justify-center gap-3 overflow-auto bg-stone-100 p-2 dark:bg-stone-800">

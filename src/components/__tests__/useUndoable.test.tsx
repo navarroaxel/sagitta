@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { renderHook, act } from "@testing-library/react";
 import { useUndoable, COALESCE_MS } from "@/lib/useUndoable";
 
@@ -60,5 +61,26 @@ describe("useUndoable", () => {
     const { result } = renderHook(() => useUndoable(1));
     act(() => result.current.set(1));
     expect(result.current.canUndo).toBe(false);
+  });
+
+  test("a long pause inside a gesture (windowMs Infinity) stays one step; a new key is a new step", () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useUndoable(0));
+    act(() => result.current.set(1, "drag:1", Infinity));
+    vi.advanceTimersByTime(10_000);
+    act(() => result.current.set(2, "drag:1", Infinity));
+    act(() => result.current.set(3, "drag:2", Infinity));
+    act(() => result.current.undo());
+    expect(result.current.value).toBe(2);
+    act(() => result.current.undo());
+    expect(result.current.value).toBe(0);
+  });
+
+  test("under Strict Mode (updaters run twice) the first keyed edit still has its undo entry", () => {
+    const { result } = renderHook(() => useUndoable(0), { wrapper: StrictMode });
+    act(() => result.current.set(1, "k"));
+    expect(result.current.canUndo).toBe(true);
+    act(() => result.current.undo());
+    expect(result.current.value).toBe(0);
   });
 });

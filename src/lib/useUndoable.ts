@@ -2,8 +2,9 @@
 // State with undo / redo. `set` pushes the previous value on the history; `reset` replaces the
 // value and forgets the history (use it for loading: a restored model is not an edit to undo).
 // Values are kept by reference, so a pristine preset stays recognisable by identity after an undo.
-// `set(v, key)`: consecutive sets with the same key within COALESCE_MS count as one step (a node
-// drag fires a set per mouse move, and one undo should bring the node back, not one pixel).
+// `set(v, key, windowMs?)`: consecutive sets with the same key within windowMs (default COALESCE_MS)
+// count as one step: a typing burst in one field. A gesture with its own end (a node drag) passes
+// Infinity and a key that changes with each gesture.
 import { useCallback, useMemo, useRef, useState } from "react";
 
 export const COALESCE_MS = 600;
@@ -17,7 +18,7 @@ interface History<T> {
 
 export interface Undoable<T> {
   value: T;
-  set: (next: T | ((prev: T) => T), key?: string) => void;
+  set: (next: T | ((prev: T) => T), key?: string, windowMs?: number) => void;
   reset: (next: T) => void;
   undo: () => void;
   redo: () => void;
@@ -33,25 +34,35 @@ export function useUndoable<T>(initial: T): Undoable<T> {
   });
   const last = useRef<{ key: string; at: number } | null>(null);
 
-  const set = useCallback((next: T | ((prev: T) => T), key?: string) => {
-    const now = Date.now();
-    setH((cur) => {
-      const value =
-        typeof next === "function" ? (next as (p: T) => T)(cur.present) : next;
-      if (Object.is(value, cur.present)) return cur;
+  const set = useCallback(
+    (
+      next: T | ((prev: T) => T),
+      key?: string,
+      windowMs: number = COALESCE_MS,
+    ) => {
+      // decided here, not inside the updater: React may call an updater twice (Strict Mode) and it must be pure
+      const now = Date.now();
       const merge =
         key !== undefined &&
         last.current?.key === key &&
-        now - last.current.at < COALESCE_MS;
+        now - last.current.at < windowMs;
       last.current = key !== undefined ? { key, at: now } : null;
-      if (merge) return { past: cur.past, present: value, future: [] };
-      return {
-        past: [...cur.past, cur.present].slice(-LIMIT),
-        present: value,
-        future: [],
-      };
-    });
-  }, []);
+      setH((cur) => {
+        const value =
+          typeof next === "function"
+            ? (next as (p: T) => T)(cur.present)
+            : next;
+        if (Object.is(value, cur.present)) return cur;
+        if (merge) return { past: cur.past, present: value, future: [] };
+        return {
+          past: [...cur.past, cur.present].slice(-LIMIT),
+          present: value,
+          future: [],
+        };
+      });
+    },
+    [],
+  );
 
   const reset = useCallback((next: T) => {
     last.current = null;

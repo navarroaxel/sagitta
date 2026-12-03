@@ -66,4 +66,31 @@ describe("Popover keyboard", () => {
     fireEvent.keyDown(four, { key: "Tab" });
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
+
+  test("Home / End on a slider are left to the slider", () => {
+    const trigger = setup();
+    fireEvent.click(trigger);
+    const slider = screen.getByLabelText("Slider");
+    slider.focus();
+    expect(fireEvent.keyDown(slider, { key: "Home" })).toBe(true);
+    expect(fireEvent.keyDown(slider, { key: "End" })).toBe(true);
+    expect(document.activeElement).toBe(slider);
+  });
+
+  test("focus moving out of the wrapper closes it; moving inside does not", () => {
+    render(
+      <div>
+        <button>Before</button>
+        <Popover label="Menu">
+          <button>One</button>
+        </Popover>
+      </div>,
+    );
+    const trigger = screen.getByRole("button", { name: /Menu/ });
+    fireEvent.click(trigger);
+    fireEvent.blur(trigger, { relatedTarget: screen.getByRole("button", { name: "One" }) });
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.blur(trigger, { relatedTarget: screen.getByRole("button", { name: "Before" }) });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  });
 });

@@ -42,6 +42,8 @@ interface Props {
   solved: SolveOutput | null;
   viewOpts: ViewOptions;
   onNodeMove: (id: string, x: number, y: number) => void;
+  /** A node drag finished (mouse released or left the canvas). */
+  onNodeDragEnd?: () => void;
   svgRef?: React.RefObject<SVGSVGElement | null>;
   highlightedLoadId?: string | null;
   svgOverlay?: React.ReactNode;
@@ -53,6 +55,7 @@ export default function FrameCanvas({
   solved,
   viewOpts,
   onNodeMove,
+  onNodeDragEnd,
   svgRef,
   highlightedLoadId,
   svgOverlay,
@@ -256,6 +259,7 @@ export default function FrameCanvas({
   };
 
   const onMouseUp = () => {
+    if (dragging.current) onNodeDragEnd?.();
     dragging.current = null;
     panning.current = null;
     if (ref.current) ref.current.style.cursor = "crosshair";
