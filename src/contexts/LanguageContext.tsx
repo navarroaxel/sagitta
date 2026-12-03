@@ -2209,7 +2209,7 @@ const EN = {
   "nav.contents": "Contents",
   "home.title": "Sagitta",
   "home.intro":
-    "A study platform for the Estabilidad course at UTN FRBA. It has:",
+    "A study platform for the Estabilidad course at UTN FRBA.",
   "home.r.sim":
     "Simulators with internal force diagrams: 2D Frames and Trusses (N, Q, M diagrams) and 3D (stresses on a section).",
   "home.r.guides":
@@ -4617,7 +4617,7 @@ const ES: Record<TranslationKey, string> = {
   "nav.contents": "Contenido",
   "home.title": "Sagitta",
   "home.intro":
-    "Una plataforma de estudio para Estabilidad, UTN FRBA. Tiene:",
+    "Una plataforma de estudio para Estabilidad, UTN FRBA.",
   "home.r.sim":
     "Simuladores con Diagramas de Esfuerzos Característicos: Pórticos y Reticulados 2D (diagramas N, Q, M) y 3D (tensiones en una sección).",
   "home.r.guides":
