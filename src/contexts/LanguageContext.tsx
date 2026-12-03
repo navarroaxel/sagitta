@@ -1842,6 +1842,112 @@ const EN = {
     "Two details of the notes. The torque is written with a plus sign, (τ_xy·{z} + τ_xz·{y}); with {y} and {z} the coordinates of {dF}, the moment of the shear forces about x is a difference. And {M}_y and {M}_z are written with τ, but they are the moments of the normal stresses σ (the signs depend on the axis convention).",
   "mat.footer":
     "Transcribed and ordered from the course notes “Propiedades de los materiales”; the diagrams were redrawn.",
+  "cas.title":
+    "Casio programs",
+  "cas.lead":
+    "Programs compatible with Casio fx-9860G, fx-9750GII and other calculators of the same family that solve support reactions, bar forces, sizing, and the section cut with its stress diagrams.",
+  "cas.footer":
+    "The programs are in the casio-structural-programs repository. Their numbers are checked against this site's solver; the photos show them running on an fx-9860GIII.",
+  "cas.s1.kicker":
+    "The programs",
+  "cas.s1.title":
+    "The eight programs",
+  "cas.s1.intro":
+    "Each one asks for its data, prints the result and, where it helps, draws it on the graph screen. Units are the course's: kg, m, kg·m and kg/cm².",
+  "cas.th.name":
+    "Program",
+  "cas.th.dl":
+    "Download",
+  "cas.dl.all":
+    "Download all (.zip)",
+  "cas.th.does":
+    "What it does",
+  "cas.p.REACC":
+    "Reactions of a statically determinate 3D frame fixed at A, from its loads; the section cut at the base.",
+  "cas.p.SECCION":
+    "The lightest IPB for a given {N}, {M}_x and {M}_y, the face, the neutral axis and the section cut drawn with its stress diagrams.",
+  "cas.p.VIGACAB":
+    "A beam held by a vertical cable: the cable's tension, area and diameter, the lightest IPB and the moment diagram.",
+  "cas.p.TRACCION":
+    "A truss bar in tension: the area it needs and the lightest IPB.",
+  "cas.p.PANDEO":
+    "A truss bar in compression: Euler's {I}_min, the lightest IPB and a warning when σ exceeds σ_adm.",
+  "cas.p.RETIC":
+    "Bar forces of a statically determinate truss, drawn on the graph screen while you load it.",
+  "cas.p.PERFILES":
+    "Lookup of the IPN and IPB of the course table, or the lightest one that reaches a required value.",
+  "cas.p.EXCENTR":
+    "An eccentric axial load on an IPN or IPB: σ at the four corners, the neutral axis and {P}_max.",
+  "cas.s2.kicker":
+    "Using them",
+  "cas.s2.title":
+    "Menus, data and the exam chain",
+  "cas.s2.menus":
+    "Every choice is an arrow-key menu: ▲ ▼ move the > and EXE chooses. Each item ends with a small number, and pressing that number key chooses it at once. EXIT or 0 leaves.",
+  "cas.s2.chain":
+    "A typical chain: VIGACAB (the cable force), then RETIC (the bar forces with that load), then TRACCION or PANDEO (size each bar); and REACC, then SECCION for a 3D column.",
+  "cas.s2.vars":
+    "The programs share the calculator's variables A to Z. Lists 1 to 10 are scratch for all of them except REACC, which keeps its loads in lists 11 to 21, so running another program does not erase them.",
+  "cas.s3.kicker":
+    "SECCION",
+  "cas.s3.title":
+    "The section cut on the calculator",
+  "cas.s3.p1":
+    "Type {N} (kg, positive in tension), {M}_x and {M}_y (kg·m) and σ_adm (0 means 1400). It tries the IPB 100 to 600 from the lightest and stops at the first whose largest |σ| passes. Then a menu shows the data, the face, the two stress diagrams and the resultant cut.",
+  "cas.s3.p2":
+    "It draws as the Estabilidad course (UTN FRBA) does. On face 1 the **X** axis points left and **Y** up; on face 2, **Y** points right and **X** up. The face is chosen by the larger moment: |{M}_x| ≥ |{M}_y| gives face 1. The neutral axis roots are given on the section's own **X** and **Y**. The same rule is in the guide of the section cut.",
+  "cas.s3.ex":
+    "The photos are example #11 of the 3D simulator (a 5 m column fixed at its base, q = 3 kN/m along +**X** and P = 2 kN along +**Y**) in kg, taking 1 kN as 100 kg: {N} = 0, {M}_x = −3750 and {M}_y = 1000 kg·m, σ_adm = 1400 kg/cm². The program picks the IPB 200 on face 1, with σ_max = 1157.89 kg/cm².",
+  "cas.s3.exlink":
+    "Open example #11",
+  "cas.s3.guide":
+    "Section cut guide",
+  "cas.s3.f1":
+    "The face with its axes, the neutral axis, the critical corner and σ at the four corners.",
+  "cas.s3.f2":
+    "σ({M}_x) beside the section: compression hatched, tension only outlined, the values at the ends.",
+  "cas.s3.f3":
+    "The resultant cut: the neutral axis, the two parallels through the extreme corners and the ordinates, as in step 8 of the guide.",
+  "cas.sx.kicker":
+    "EXCENTR",
+  "cas.sx.title":
+    "Eccentric Load",
+  "cas.sx.p1":
+    "Choose IPN or IPB, then the profile with the arrow keys (it starts at the 300) and its face. It asks for the load {P} (positive in tension), the eccentricities {e}_x (⟂ web) and {e}_y (∥ web) in cm, and σ_adm, in kN or in kg (0 takes 14 kN/cm² or 1600 kg/cm²). It shows what the load reduces to at the centroid ({N} = {P}, {M}_x = {P}·{e}_y, {M}_y = {P}·{e}_x), σ at the four corners, the neutral axis and the largest {P} the profile admits, and draws it.",
+  "cas.sx.p2":
+    "The example of this site's page is the default one: an IPN 300 with its strong axis along **X**, {P} = 76 kN in tension, {e}_x = 10 cm, {e}_y = 20 cm and σ_adm = 14 kN/cm². It gives {N} = 76 kN, {M}_x = 15.2 kN·m and {M}_y = 7.6 kN·m; σ_max = 13.96 kN/cm² at the corner (x = +6.25, y = +15 cm), 99.7 % of σ_adm, and {P}_max = 76.22 kN.",
+  "cas.s4.kicker":
+    "RETIC",
+  "cas.s4.title":
+    "Interactive Truss",
+  "cas.s4.p1":
+    "The structure appears on the graph screen as you enter it: nodes, bars, supports and loaded nodes are chosen on the drawing with the arrow keys. The result is a table of the force in each bar, with T for tension and C for compression, and a mark on the bars that need checking.",
+  "cas.s4.f1":
+    "The structure on the graph screen, with its numbered nodes and a pinned support.",
+  "cas.s4.f2":
+    "The force in each bar in kg, tension (T) or compression (C).",
+  "cas.s5.kicker":
+    "PERFILES",
+  "cas.s5.title":
+    "Profile Table",
+  "cas.s5.p1":
+    "Scroll the IPN or IPB series, or ask for the lightest profile that reaches a required A, S or I.",
+  "cas.s5.link":
+    "Web profile search",
+  "cas.s5.f1":
+    "An IPB 200: area, weight, Sx, Sy, Ix and Iy.",
+  "cas.s6.kicker":
+    "Installing",
+  "cas.s6.title":
+    "Getting them onto the calculator",
+  "cas.s6.p1":
+    "Download the .g1m files from the latest release. On the fx-9860GIII, connect the calculator by USB in mass-storage mode and copy them into the @MainMem folder; on other models, transfer them with Casio's FA-124 software as your model's manual describes. Or type a listing by hand in PRGM mode: the repository has each one as plain text.",
+  "cas.s6.release":
+    "Latest release on GitHub",
+  "cas.s6.repo":
+    "casio-structural-programs on GitHub",
+  "cas.s6.note":
+    "The numbers are checked against this site's solver in the repository's tests. The drawings are positioned for the calculator's 21 by 7 text screen, so a different model may need adjustments.",
   "rs.link":
     "Course summary",
   "rs.title":
@@ -4250,6 +4356,112 @@ const ES: Record<TranslationKey, string> = {
     "Dos detalles del apunte. El torsor está escrito con signo más, (τ_xy·{z} + τ_xz·{y}); con {y} y {z} las coordenadas de {dF}, el momento de las fuerzas de corte respecto de x es una diferencia. Y {M}_y y {M}_z están escritos con τ, pero son los momentos de las tensiones normales σ (los signos dependen de la convención de ejes).",
   "mat.footer":
     "Transcripto y ordenado del apunte “Propiedades de los materiales” de la cátedra; los diagramas se redibujaron.",
+  "cas.title":
+    "Programas para la Casio",
+  "cas.lead":
+    "Programas compatibles con calculadoras Casio fx-9860G, fx-9750GII y otros modelos de la misma familia que resuelven reacciones de vínculo, esfuerzos en barras, dimensionado y el corte de sección con sus diagramas de tensiones.",
+  "cas.footer":
+    "Los programas están en el repositorio casio-structural-programs. Sus números se verifican contra el solver de este sitio; las fotos los muestran corriendo en una fx-9860GIII.",
+  "cas.s1.kicker":
+    "Los programas",
+  "cas.s1.title":
+    "Los ocho programas",
+  "cas.s1.intro":
+    "Cada uno pide sus datos, imprime el resultado y, cuando ayuda, lo dibuja en la pantalla gráfica. Las unidades son las del curso: kg, m, kg·m y kg/cm².",
+  "cas.th.name":
+    "Programa",
+  "cas.th.dl":
+    "Descarga",
+  "cas.dl.all":
+    "Descargar todos (.zip)",
+  "cas.th.does":
+    "Qué hace",
+  "cas.p.REACC":
+    "Reacciones de un pórtico 3D isostático empotrado en A, a partir de sus cargas; el corte en la base.",
+  "cas.p.SECCION":
+    "El IPB más liviano para {N}, {M}_x y {M}_y dados, la cara, el eje neutro y el corte de sección dibujado con sus diagramas de tensiones.",
+  "cas.p.VIGACAB":
+    "Una viga sostenida por un cable vertical: tensión, área y diámetro del cable, el IPB más liviano y el diagrama de momentos.",
+  "cas.p.TRACCION":
+    "Una barra de reticulado a tracción: el área que necesita y el IPB más liviano.",
+  "cas.p.PANDEO":
+    "Una barra de reticulado a compresión: {I}_min de Euler, el IPB más liviano y un aviso si σ supera σ_adm.",
+  "cas.p.RETIC":
+    "Esfuerzos en las barras de un reticulado isostático, dibujado en la pantalla gráfica mientras lo cargás.",
+  "cas.p.PERFILES":
+    "Consulta de los IPN e IPB de la tabla del curso, o del más liviano que alcanza un valor pedido.",
+  "cas.p.EXCENTR":
+    "Una carga axial excéntrica sobre un IPN o IPB: σ en las cuatro esquinas, el eje neutro y {P}_máx.",
+  "cas.s2.kicker":
+    "Cómo se usan",
+  "cas.s2.title":
+    "Menús, datos y la cadena del examen",
+  "cas.s2.menus":
+    "Cada elección es un menú con flechas: ▲ ▼ mueven el > y EXE elige. Cada ítem termina con un número chico, y apretar esa tecla lo elige de una. EXIT o 0 salen.",
+  "cas.s2.chain":
+    "Una cadena típica: VIGACAB (la fuerza del cable), después RETIC (los esfuerzos en las barras con esa carga), después TRACCION o PANDEO (dimensionar cada barra); y REACC, después SECCION para una columna 3D.",
+  "cas.s2.vars":
+    "Los programas comparten las variables A a Z de la calculadora. Las listas 1 a 10 son borrador para todos menos REACC, que guarda sus cargas en las listas 11 a 21, así que correr otro programa no las borra.",
+  "cas.s3.kicker":
+    "SECCION",
+  "cas.s3.title":
+    "El corte de sección en la calculadora",
+  "cas.s3.p1":
+    "Se ingresan {N} (kg, positivo en tracción), {M}_x y {M}_y (kg·m) y σ_adm (0 significa 1400). Prueba los IPB 100 a 600 desde el más liviano y se queda con el primero cuyo |σ| máximo pasa. Después un menú muestra los datos, la cara, los dos diagramas de tensiones y el corte resultante.",
+  "cas.s3.p2":
+    "Dibuja según la cátedra de Estabilidad de UTN FRBA. En la cara 1 el eje **X** apunta a la izquierda y el **Y** hacia arriba; en la cara 2, **Y** apunta a la derecha y **X** hacia arriba. La cara la decide el momento mayor: |{M}_x| ≥ |{M}_y| da la cara 1. Las raíces del eje neutro se dan en los **X** e **Y** propios de la sección. La misma regla está en la guía del corte de sección.",
+  "cas.s3.ex":
+    "Las fotos son el ejemplo #11 del simulador 3D (una columna de 5 m empotrada en la base, q = 3 kN/m según +**X** y P = 2 kN según +**Y**) en kg, tomando 1 kN como 100 kg: {N} = 0, {M}_x = −3750 y {M}_y = 1000 kg·m, σ_adm = 1400 kg/cm². El programa elige el IPB 200 en la cara 1, con σ_máx = 1157.89 kg/cm².",
+  "cas.s3.exlink":
+    "Abrir el ejemplo #11",
+  "cas.s3.guide":
+    "Guía del corte de sección",
+  "cas.s3.f1":
+    "La cara con sus ejes, el eje neutro, la esquina crítica y σ en las cuatro esquinas.",
+  "cas.s3.f2":
+    "σ({M}_x) al costado de la sección: la compresión rayada, la tracción solo contorneada, los valores en los extremos.",
+  "cas.s3.f3":
+    "El corte resultante: el eje neutro, las dos paralelas por las esquinas extremas y las ordenadas, como en el paso 8 de la guía.",
+  "cas.sx.kicker":
+    "EXCENTR",
+  "cas.sx.title":
+    "Carga Excéntrica",
+  "cas.sx.p1":
+    "Se elige IPN o IPB, después el perfil con las flechas (arranca en el 300) y su cara. Pide la carga {P} (positiva en tracción), las excentricidades {e}_x (⟂ alma) y {e}_y (∥ alma) en cm, y σ_adm, en kN o en kg (0 toma 14 kN/cm² o 1600 kg/cm²). Muestra a qué se reduce la carga en el baricentro ({N} = {P}, {M}_x = {P}·{e}_y, {M}_y = {P}·{e}_x), σ en las cuatro esquinas, el eje neutro y la {P} máxima que admite el perfil, y lo dibuja.",
+  "cas.sx.p2":
+    "El ejemplo de la página de este sitio es el que viene por defecto: un IPN 300 con el eje fuerte según **X**, {P} = 76 kN de tracción, {e}_x = 10 cm, {e}_y = 20 cm y σ_adm = 14 kN/cm². Da {N} = 76 kN, {M}_x = 15.2 kN·m y {M}_y = 7.6 kN·m; σ_máx = 13.96 kN/cm² en la esquina (x = +6.25, y = +15 cm), el 99.7 % de σ_adm, y {P}_máx = 76.22 kN.",
+  "cas.s4.kicker":
+    "RETIC",
+  "cas.s4.title":
+    "Reticulado Interactivo",
+  "cas.s4.p1":
+    "La estructura aparece en la pantalla gráfica a medida que la ingresás: nudos, barras, apoyos y nudos cargados se eligen sobre el dibujo con las flechas. El resultado es una tabla con la fuerza de cada barra, con T para tracción y C para compresión, y una marca en las barras que hay que verificar.",
+  "cas.s4.f1":
+    "La estructura en la pantalla gráfica, con sus nudos numerados y un apoyo fijo.",
+  "cas.s4.f2":
+    "La fuerza en cada barra en kg, tracción (T) o compresión (C).",
+  "cas.s5.kicker":
+    "PERFILES",
+  "cas.s5.title":
+    "Tabla de Perfiles",
+  "cas.s5.p1":
+    "Se recorre la serie IPN o IPB, o se pide el perfil más liviano que alcanza una A, S o I requerida.",
+  "cas.s5.link":
+    "Buscador de perfiles web",
+  "cas.s5.f1":
+    "Un IPB 200: área, peso, Sx, Sy, Ix e Iy.",
+  "cas.s6.kicker":
+    "Instalación",
+  "cas.s6.title":
+    "Cómo bajarlos a la calculadora",
+  "cas.s6.p1":
+    "Bajá los archivos .g1m de la última release. En la fx-9860GIII, conectá la calculadora por USB en modo almacenamiento masivo y copialos en la carpeta @MainMem; en otros modelos, pasalos con el software FA-124 de Casio, como indica el manual de tu modelo. O escribí un listado a mano en el modo PRGM: el repositorio tiene cada uno como texto plano.",
+  "cas.s6.release":
+    "Última release en GitHub",
+  "cas.s6.repo":
+    "casio-structural-programs en GitHub",
+  "cas.s6.note":
+    "Los números se verifican contra el solver de este sitio en los tests del repositorio. Los dibujos están ubicados para la pantalla de texto de 21 por 7 de la calculadora, así que otro modelo puede necesitar ajustes.",
   "rs.link":
     "Resumen del curso",
   "rs.title":
