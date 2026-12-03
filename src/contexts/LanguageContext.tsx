@@ -1895,7 +1895,7 @@ const EN = {
   "cas.s3.p1":
     "Type {N} (kg, positive in tension), {M}_x and {M}_y (kg·m) and σ_adm (0 means 1400). It tries the IPB 100 to 600 from the lightest and stops at the first whose largest |σ| passes. Then a menu shows the data, the face, the two stress diagrams and the resultant cut.",
   "cas.s3.p2":
-    "It draws as the Estabilidad course (UTN FRBA) does. On face 1 the x axis points left and y up; on face 2, y points right and x up. The face is chosen by the larger moment: |{M}_x| ≥ |{M}_y| gives face 1. The neutral axis roots are given on the section's own x and y. The same rule is in the guide of the section cut.",
+    "It draws as the Estabilidad course (UTN FRBA) does. On face 1 the **X** axis points left and **Y** up; on face 2, **Y** points right and **X** up. The face is chosen by the larger moment: |{M}_x| ≥ |{M}_y| gives face 1. The neutral axis roots are given on the section's own **X** and **Y**. The same rule is in the guide of the section cut.",
   "cas.s3.ex":
     "The photos are example #11 of the 3D simulator (a 5 m column fixed at its base, q = 3 kN/m along +X and P = 2 kN along +Y) in kg, taking 1 kN as 100 kg: {N} = 0, {M}_x = −3750 and {M}_y = 1000 kg·m, σ_adm = 1400 kg/cm². The program picks the IPB 200 on face 1, with σ_max = 1157.89 kg/cm².",
   "cas.s3.exlink":
@@ -4409,7 +4409,7 @@ const ES: Record<TranslationKey, string> = {
   "cas.s3.p1":
     "Se ingresan {N} (kg, positivo en tracción), {M}_x y {M}_y (kg·m) y σ_adm (0 significa 1400). Prueba los IPB 100 a 600 desde el más liviano y se queda con el primero cuyo |σ| máximo pasa. Después un menú muestra los datos, la cara, los dos diagramas de tensiones y el corte resultante.",
   "cas.s3.p2":
-    "Dibuja según la cátedra de Estabilidad de UTN FRBA. En la cara 1 el eje x apunta a la izquierda y el y hacia arriba; en la cara 2, y apunta a la derecha y x hacia arriba. La cara la decide el momento mayor: |{M}_x| ≥ |{M}_y| da la cara 1. Las raíces del eje neutro se dan en los x e y propios de la sección. La misma regla está en la guía del corte de sección.",
+    "Dibuja según la cátedra de Estabilidad de UTN FRBA. En la cara 1 el eje **X** apunta a la izquierda y el **Y** hacia arriba; en la cara 2, **Y** apunta a la derecha y **X** hacia arriba. La cara la decide el momento mayor: |{M}_x| ≥ |{M}_y| da la cara 1. Las raíces del eje neutro se dan en los **X** e **Y** propios de la sección. La misma regla está en la guía del corte de sección.",
   "cas.s3.ex":
     "Las fotos son el ejemplo #11 del simulador 3D (una columna de 5 m empotrada en la base, q = 3 kN/m según +X y P = 2 kN según +Y) en kg, tomando 1 kN como 100 kg: {N} = 0, {M}_x = −3750 y {M}_y = 1000 kg·m, σ_adm = 1400 kg/cm². El programa elige el IPB 200 en la cara 1, con σ_máx = 1157.89 kg/cm².",
   "cas.s3.exlink":
