@@ -1942,6 +1942,8 @@ const EN = {
     "Getting them onto the calculator",
   "cas.s6.p1":
     "Download the .g1m files from the repository, connect the calculator by USB in mass-storage mode and copy them into the @MainMem folder. Or type a listing by hand in PRGM mode: the repository has each one as plain text.",
+  "cas.s6.release":
+    "Latest release on GitHub",
   "cas.s6.repo":
     "casio-structural-programs on GitHub",
   "cas.s6.note":
@@ -4454,6 +4456,8 @@ const ES: Record<TranslationKey, string> = {
     "Cómo bajarlos a la calculadora",
   "cas.s6.p1":
     "Bajá los archivos .g1m del repositorio, conectá la calculadora por USB en modo almacenamiento masivo y copialos en la carpeta @MainMem. O escribí un listado a mano en el modo PRGM: el repositorio tiene cada uno como texto plano.",
+  "cas.s6.release":
+    "Última release en GitHub",
   "cas.s6.repo":
     "casio-structural-programs en GitHub",
   "cas.s6.note":

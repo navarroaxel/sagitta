@@ -18,6 +18,7 @@ describe("/casio-structural-programs", () => {
     render(<CasioProgramsPage />);
     const base = "https://github.com/navarroaxel/casio-structural-programs/releases/latest/download";
     expect(screen.getByTestId("cas-zip").getAttribute("href")).toBe(`${base}/casio-structural-programs.zip`);
+    expect(screen.getByTestId("cas-release").getAttribute("href")).toBe("https://github.com/navarroaxel/casio-structural-programs/releases/latest");
     for (const p of ["REACC", "SECCION", "VIGACAB", "TRACCION", "PANDEO", "RETIC", "PERFILES", "EXCENTR"])
       expect(screen.getByRole("link", { name: `${p}.g1m` }).getAttribute("href")).toBe(`${base}/${p}.g1m`);
   });

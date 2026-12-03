@@ -127,7 +127,9 @@ export default function CasioProgramsPage() {
           </a>
         </p>
         <p className="mb-4">
-          <RepoLink />
+          <a href={`${REPO}/releases/latest`} target="_blank" rel="noopener noreferrer" data-testid="cas-release" className="font-medium text-teal-700 hover:underline dark:text-teal-300">
+            {t("cas.s6.release")} ↗
+          </a>
         </p>
         <Para k="cas.s6.note" />
       </Section>
