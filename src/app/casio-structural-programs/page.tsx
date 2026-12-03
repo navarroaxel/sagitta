@@ -70,7 +70,12 @@ export default function CasioProgramsPage() {
       <Section kicker="cas.s3.kicker" title="cas.s3.title">
         <Para k="cas.s3.p1" />
         <Para k="cas.s3.p2" />
+        <Para k="cas.s3.ex" />
         <p className="mb-4">
+          <Link href="/frame3d?preset=11" className="font-medium text-teal-700 hover:underline dark:text-teal-300">
+            {t("cas.s3.exlink")}
+          </Link>
+          {" · "}
           <Link href="/corte-de-seccion" className="font-medium text-teal-700 hover:underline dark:text-teal-300">
             {t("cas.s3.guide")}
           </Link>
