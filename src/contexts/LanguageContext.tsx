@@ -363,6 +363,7 @@ const EN = {
 
   "quiz.link": "Quiz",
   "prof.link": "Steel profiles",
+  "cas.link": "Casio programs",
   "ecc.link": "Compound bending: eccentric load",
   "cut.link": "Section Cut",
   "cut.kicker": "Oblique compound bending · section cut",
@@ -2328,7 +2329,7 @@ const EN = {
   "explore.simulator": "Internal Force Diagrams",
   "explore.guides.desc": "Step-by-step study guides, one per topic of the course.",
   "explore.exams.desc": "Practice exams and quizzes, graded instantly with justified answers.",
-  "explore.tools.desc": "Simulators and the profile table.",
+  "explore.tools.desc": "Simulators, the profile table and the Casio programs.",
   "explore.study.desc": "Summary, glossary and theory questions for the exam.",
   "def.f.cpuro":
     "Two plates joined by a rivet and pulled apart by P: the rivet is cut along the plane between the plates (Q = P) and the stress is taken as uniform over its cross-section A, τ = Q / A.",
@@ -2874,6 +2875,7 @@ const ES: Record<TranslationKey, string> = {
 
   "quiz.link": "Quiz",
   "prof.link": "Perfiles de acero",
+  "cas.link": "Programas para la Casio",
   "ecc.link": "Flexión compuesta: carga excéntrica",
   "cut.link": "Corte de Sección",
   "cut.kicker": "Flexión compuesta oblicua · corte de sección",
@@ -4842,7 +4844,7 @@ const ES: Record<TranslationKey, string> = {
   "explore.simulator": "Diagramas de Esfuerzos Característicos",
   "explore.guides.desc": "Guías de estudio paso a paso, una por tema de la materia.",
   "explore.exams.desc": "Exámenes y quizzes de práctica, con corrección inmediata y respuestas justificadas.",
-  "explore.tools.desc": "Simuladores y tabla de perfiles.",
+  "explore.tools.desc": "Simuladores, tabla de perfiles y programas para la Casio.",
   "explore.study.desc": "Resumen, glosario y preguntas de teoría para el examen.",
   "def.f.cpuro":
     "Dos chapas unidas por un remache y estiradas por P: el remache se corta por el plano entre las chapas (Q = P) y la tensión se toma uniforme sobre su sección A, τ = Q / A.",
