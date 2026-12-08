@@ -15,6 +15,7 @@ export const NAV_GROUPS: {
       { href: "/frame2d", labelKey: "explore.simulator" },
       { href: "/frame3d", labelKey: "f3d.link" },
       { href: "/perfiles", labelKey: "prof.link" },
+      { href: "/casio-structural-programs", labelKey: "cas.link" },
     ],
   },
   {

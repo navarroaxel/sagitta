@@ -34,7 +34,8 @@ describe("/casio-structural-programs", () => {
     }
   });
 
-  test("is not in the menu yet", () => {
-    for (const { links } of NAV_GROUPS) for (const l of links) expect(l.href).not.toBe("/casio-structural-programs");
+  test("is listed on the home page, under Tools", () => {
+    const tools = NAV_GROUPS.find((g) => g.headingKey === "nav.tools")!;
+    expect(tools.links.map((l) => l.href)).toContain("/casio-structural-programs");
   });
 });
